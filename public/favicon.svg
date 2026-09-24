@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Omar Bougamha">
+  <!-- An aperture opening: the Focus idea reduced to 32 pixels. -->
+  <style>
+    .ground { fill: #0a0a0c; }
+    .mark { fill: none; stroke: #f1eee8; stroke-width: 1.6; }
+    @media (prefers-color-scheme: light) {
+      .ground { fill: #edeae3; }
+      .mark { stroke: #16161a; }
+    }
+  </style>
+  <rect class="ground" width="32" height="32" rx="6" />
+  <circle class="mark" cx="16" cy="16" r="8.4" />
+  <path class="mark" d="M16 7.6 L23 12 M23 12 L23 20 M23 20 L16 24.4 M16 24.4 L9 20 M9 20 L9 12 M9 12 L16 7.6" stroke-width="0.9" opacity="0.65" />
+  <circle class="mark" cx="16" cy="16" r="2.6" stroke-width="1.2" />
+</svg>

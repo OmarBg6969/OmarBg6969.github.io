@@ -1,0 +1,555 @@
+/** Shell: header, mobile sheet, footer, buttons, chips, and the intro overlay. */
+
+.main {
+  display: block;
+  min-block-size: 60svh;
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-block-end: 1px solid var(--line);
+}
+
+.header__skip {
+  position: absolute;
+  inset-inline-start: var(--space-md);
+  inset-block-start: -100px;
+  z-index: 1;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--fg);
+  color: var(--paper);
+  font-size: var(--step--1);
+  transition: inset-block-start var(--dur-short) var(--ease-out);
+}
+
+.header__skip:focus {
+  inset-block-start: var(--space-xs);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-block-size: 64px;
+  padding-block: var(--space-xs);
+}
+
+.header__logo {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__links {
+  display: flex;
+  gap: clamp(var(--space-md), 2.2vw, var(--space-xl));
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.header__links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--fg-dim);
+  border-block-end: 1px solid transparent;
+  transition: color var(--dur-micro) linear, border-color var(--dur-micro) linear;
+}
+
+.header__links a:hover,
+.header__links a.is-active {
+  color: var(--fg);
+  border-block-end-color: var(--line-strong);
+}
+
+.header__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ---------- Language + theme ---------- */
+
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+}
+
+.lang__current {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  color: var(--fg);
+}
+
+.lang__sep {
+  color: var(--fg-mute);
+}
+
+.lang__other {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  min-block-size: 40px;
+  color: var(--fg-mute);
+  text-decoration: none;
+  transition: color var(--dur-micro) linear;
+}
+
+.lang__other:hover {
+  color: var(--fg);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-block-size: 40px;
+  min-inline-size: 40px;
+  padding-inline: var(--space-sm);
+  background: transparent;
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--dur-micro) linear, border-color var(--dur-micro) linear;
+}
+
+.chip:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+
+.chip--icon {
+  padding-inline: 0;
+}
+
+.chip__glyph {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.chip--link {
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  padding-inline: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.chip__label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+
+.chip__note {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--fg-mute);
+}
+
+/* ---------- Mobile navigation ----------
+   A full sheet with its own scale and large targets, not the desktop bar
+   squeezed down. The language and theme controls stay visible inside it. */
+
+.header__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.header__burger-bars {
+  display: grid;
+  gap: 5px;
+  inline-size: 17px;
+}
+
+.header__burger-bars span {
+  display: block;
+  block-size: 1px;
+  background: var(--fg);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.header__burger-bars[data-open] span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.header__burger-bars[data-open] span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.mobile-nav {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: var(--z-nav-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-2xl) var(--gutter)
+    calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  overflow-y: auto;
+  animation: ob-fade-up var(--dur-short) var(--ease-out);
+}
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+.mobile-nav__links {
+  display: grid;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-nav__links a {
+  display: block;
+  padding-block: var(--space-md);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+  border-block-end: 1px solid var(--line);
+}
+
+.mobile-nav__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block-start: var(--space-lg);
+  border-block-start: 1px solid var(--line);
+}
+
+@media (min-width: 860px) {
+  .header__nav {
+    display: block;
+  }
+
+  .header__burger,
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-block-size: 46px;
+  padding: 0 var(--space-lg);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.button--solid {
+  background: var(--fg);
+  color: var(--paper);
+  border: 1px solid var(--fg);
+}
+
+.button--solid:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.button--line {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+}
+
+.button--line:hover {
+  border-color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-block-start: var(--space-4xl);
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+}
+
+.footer__name {
+  font-size: var(--step-2);
+}
+
+.footer__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  font-size: var(--step--1);
+  color: var(--fg-dim);
+  text-decoration: none;
+}
+
+.footer__nav a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.footer__meta {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.footer__credit {
+  font-size: var(--step--2);
+  color: var(--fg-mute);
+}
+
+@media (min-width: 860px) {
+  .footer__inner {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .footer__meta {
+    grid-column: 1 / -1;
+    padding-block-start: var(--space-lg);
+    border-block-start: 1px solid var(--line);
+  }
+}
+
+/* ---------- Section heads ---------- */
+
+.section-head {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.section-head__title {
+  font-size: var(--step-4);
+}
+
+.section-head__note {
+  max-inline-size: var(--measure);
+  color: var(--fg-dim);
+  font-size: var(--step-0);
+}
+
+@media (min-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.empty {
+  padding-block: var(--space-2xl);
+  color: var(--fg-dim);
+}
+
+.page {
+  padding-block-end: var(--space-3xl);
+}
+
+/* ---------- Intro ----------
+   An overlay over a hero that is already painted. Never a gate. */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  pointer-events: none;
+}
+
+:root[data-intro='running'] .intro {
+  display: block;
+}
+
+.intro__ground {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  animation: intro-ground var(--dur-intro) var(--ease-exposure) forwards;
+}
+
+@keyframes intro-ground {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.intro__bar {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 18vh;
+  background: var(--paper);
+  animation: intro-bar var(--dur-intro) var(--ease-out) forwards;
+}
+
+.intro__bar--top {
+  inset-block-start: 0;
+  transform-origin: top;
+}
+
+.intro__bar--bottom {
+  inset-block-end: 0;
+  transform-origin: bottom;
+}
+
+@keyframes intro-bar {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+.intro__reticle {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: min(52vmin, 420px);
+  block-size: min(52vmin, 420px);
+  translate: -50% -50%;
+  animation: intro-reticle var(--dur-intro) var(--ease-out) forwards;
+}
+
+@keyframes intro-reticle {
+  0% {
+    opacity: 0;
+    scale: 1.18;
+  }
+  22% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+.intro__corner {
+  position: absolute;
+  inline-size: 22px;
+  block-size: 22px;
+  border: 1px solid var(--fg);
+  opacity: 0.7;
+}
+
+.intro__corner--tl {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-inline-end: 0;
+  border-block-end: 0;
+}
+
+.intro__corner--tr {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border-inline-start: 0;
+  border-block-end: 0;
+}
+
+.intro__corner--bl {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-inline-end: 0;
+  border-block-start: 0;
+}
+
+.intro__corner--br {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-inline-start: 0;
+  border-block-start: 0;
+}
+
+/* The hero resolves from soft to sharp underneath the overlay. */
+:root[data-intro='running'] .hero__inner {
+  animation: ob-focus-in var(--dur-intro) var(--ease-out);
+}
+
+/* ---------- Exposure wash for the theme switch ---------- */
+
+/* The wash is driven entirely by the Web Animations API. It rests at opacity 0
+   so that if one is ever left behind — a tab backgrounded mid-transition will
+   pause the animation and delay its own cleanup — it is invisible rather than a
+   full-screen block of colour. */
+.ob-exposure {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-exposure);
+  opacity: 0;
+  pointer-events: none;
+}

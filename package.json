@@ -1,0 +1,46 @@
+{
+  "name": "omar-bougamha-website",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Portfolio of Omar Bougamha — Videographer, Tunis.",
+  "scripts": {
+    "dev": "vite",
+    "media": "node scripts/build-media.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "content:check": "node --experimental-strip-types scripts/validate-content.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr entry-server.tsx --outDir ../dist-ssr",
+    "build": "npm run content:check && npm run build:client && npm run build:server && node scripts/prerender.mjs",
+    "publish:pages": "node scripts/publish-to-root.mjs",
+    "release": "npm run build && npm run publish:pages",
+    "serve": "node scripts/serve-static.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "eslint": "^10.11.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.12.0",
+    "jsdom": "^30.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.1",
+    "vite": "^8.3.1",
+    "vitest": "^5.0.1",
+    "zod": "^4.6.5"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^7.18.4"
+  }
+}

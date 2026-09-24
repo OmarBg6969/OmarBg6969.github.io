@@ -1,0 +1,320 @@
+/** /work and the three category experiences. */
+
+.work__formats ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-2xl);
+}
+
+/* ---------- /work: one grid, mixed formats ---------- */
+
+.grid--work {
+  display: grid;
+  gap: var(--space-xl) var(--space-lg);
+  grid-template-columns: 1fr;
+}
+
+.card__link {
+  display: grid;
+  gap: var(--space-md);
+  text-decoration: none;
+}
+
+.card__media {
+  overflow: hidden;
+  background: var(--image-ground);
+  border: var(--image-frame);
+  aspect-ratio: 16 / 9;
+}
+
+/* Vertical work keeps portrait proportions even in the mixed grid. */
+.card[data-format='9-16'] .card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.card[data-format='photography'] .card__media {
+  aspect-ratio: 5 / 4;
+}
+
+.card__media img,
+.card__media video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+  transition: scale var(--dur-long) var(--ease-out);
+}
+
+.card__link:hover .card__media img {
+  scale: 1.03;
+}
+
+.card__title {
+  font-size: var(--step-2);
+}
+
+.card__meta {
+  margin-block-start: var(--space-2xs);
+}
+
+@media (min-width: 700px) {
+  .grid--work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .grid--work {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 16:9 — editorial index ---------- */
+
+.index {
+  display: grid;
+  gap: var(--space-3xl);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-2xl);
+  counter-reset: none;
+}
+
+.index__link {
+  display: grid;
+  gap: var(--space-md);
+  text-decoration: none;
+}
+
+.index__number {
+  color: var(--fg-mute);
+}
+
+.index__media {
+  overflow: hidden;
+  background: var(--image-ground);
+  border: var(--image-frame);
+  aspect-ratio: 16 / 9;
+}
+
+.index__media img,
+.index__media video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+  transition: scale var(--dur-long) var(--ease-out);
+}
+
+.index__link:hover .index__media img {
+  scale: 1.025;
+}
+
+.index__title {
+  font-size: var(--step-3);
+}
+
+.index__facts {
+  margin-block-start: var(--space-xs);
+  color: var(--fg-dim);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.index__count {
+  margin-block-start: var(--space-2xs);
+}
+
+@media (min-width: 900px) {
+  .index__link {
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(190px, 18rem);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  /* Three scales, cycling, so the page has a rhythm without losing structure. */
+  .index__row[data-scale='lg'] .index__media {
+    max-inline-size: 100%;
+  }
+
+  .index__row[data-scale='md'] .index__media {
+    max-inline-size: 86%;
+  }
+
+  .index__row[data-scale='sm'] .index__media {
+    max-inline-size: 70%;
+  }
+
+  .index__row[data-side='b'] .index__media {
+    margin-inline-start: auto;
+  }
+
+  .index__body {
+    padding-block-start: var(--space-sm);
+  }
+}
+
+/* ---------- 9:16 — built for portrait ---------- */
+
+.verticals {
+  display: grid;
+  gap: var(--space-2xl);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-2xl);
+  grid-template-columns: 1fr;
+}
+
+.verticals__link {
+  display: grid;
+  gap: var(--space-md);
+  text-decoration: none;
+}
+
+.verticals__media {
+  overflow: hidden;
+  background: var(--image-ground);
+  border: var(--image-frame);
+  aspect-ratio: 9 / 16;
+  /* On a phone the portrait frame gets room to breathe rather than filling
+     the full column edge to edge. */
+  max-inline-size: 72%;
+  margin-inline: auto;
+}
+
+.verticals__media img,
+.verticals__media video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+.verticals__body {
+  text-align: center;
+}
+
+.verticals__title {
+  font-size: var(--step-2);
+}
+
+.verticals__note {
+  margin-block-start: var(--space-xs);
+  color: var(--fg-dim);
+  font-size: var(--step--1);
+  max-inline-size: 38ch;
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .verticals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .verticals__media {
+    max-inline-size: 100%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .verticals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xl) var(--space-xl);
+  }
+
+  .verticals__body {
+    text-align: start;
+  }
+
+  .verticals__note {
+    margin-inline: 0;
+  }
+}
+
+/* ---------- Photography — shoots ---------- */
+
+.shoots {
+  display: grid;
+  gap: var(--space-4xl);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-2xl);
+}
+
+.shoots__link {
+  display: grid;
+  gap: var(--space-lg);
+  text-decoration: none;
+}
+
+.shoots__lead {
+  background: var(--image-ground);
+  border: var(--image-frame);
+  overflow: hidden;
+}
+
+.shoots__lead img {
+  filter: var(--image-filter);
+  transition: scale var(--dur-long) var(--ease-out);
+}
+
+.shoots__link:hover .shoots__lead img {
+  scale: 1.02;
+}
+
+.shoots__title {
+  font-size: var(--step-3);
+}
+
+.shoots__note {
+  margin-block-start: var(--space-xs);
+  max-inline-size: var(--measure);
+  color: var(--fg-dim);
+}
+
+.shoots__strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.shoots__strip-frame {
+  aspect-ratio: 1 / 1;
+  background: var(--image-ground);
+  border: var(--image-frame);
+  overflow: hidden;
+}
+
+.shoots__strip-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+@media (min-width: 900px) {
+  .shoots__link {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas:
+      'lead body'
+      'lead strip';
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .shoots__lead {
+    grid-area: lead;
+  }
+
+  .shoots__body {
+    grid-area: body;
+  }
+
+  .shoots__strip {
+    grid-area: strip;
+    align-self: end;
+  }
+}

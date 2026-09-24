@@ -1,0 +1,85 @@
+/**
+ * Shared media behaviour: preview frames, image treatment, and the
+ * orientation/size rules that are easier to reason about in one place.
+ */
+
+.preview {
+  position: relative;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.preview__poster {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.preview__poster img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+/* The loop sits over the poster and fades in once it is actually playing, so a
+   preview that never starts leaves the poster untouched. */
+.preview__video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: preview-in var(--dur-med) var(--ease-out) 120ms forwards;
+}
+
+@keyframes preview-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Light theme treats images as prints: a hairline frame and a paper ground
+   behind anything still loading. Set on the tokens so it applies everywhere. */
+picture {
+  background: var(--image-ground);
+}
+
+/*
+ * Landscape and portrait orientation on a phone.
+ *
+ * In landscape on a short viewport, tall media would otherwise push everything
+ * else off screen, so cap it against viewport height rather than width.
+ */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero {
+    padding-block: var(--space-xl);
+  }
+
+  .hero__inner {
+    min-block-size: 0;
+  }
+
+  .hero__portrait {
+    max-inline-size: 260px;
+  }
+
+  .verticals__media {
+    max-inline-size: 46%;
+  }
+
+  .lightbox__figure img {
+    max-block-size: calc(100svh - 120px);
+  }
+}
+
+/* Nothing on the page may scroll sideways; media that would is contained. */
+.player__frame,
+.index__media,
+.card__media,
+.verticals__media,
+.feature__media {
+  max-inline-size: 100%;
+}

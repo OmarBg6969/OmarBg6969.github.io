@@ -1,0 +1,517 @@
+/** Homepage: hero, selected work, format selector, context, contact. */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding-block: clamp(var(--space-2xl), 6vh, var(--space-4xl)) var(--space-3xl);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: end;
+}
+
+.hero__name {
+  /* Two lines, each rising out of its own frame. */
+  font-size: var(--step-hero);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  margin-block-end: var(--space-lg);
+}
+
+.hero__name .ob-mask:nth-child(2) > span {
+  --reveal-delay: 90ms;
+}
+
+.hero__role {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg);
+  padding-block-end: var(--space-md);
+  border-block-end: 1px solid var(--line);
+}
+
+.hero__support {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-block-start: var(--space-md);
+  color: var(--fg-dim);
+  font-size: var(--step-0);
+}
+
+.hero__dot {
+  color: var(--fg-mute);
+}
+
+@media (max-width: 540px) {
+  .hero__support {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .hero__dot {
+    display: none;
+  }
+}
+
+.hero__place {
+  margin-block-start: var(--space-xs);
+}
+
+.hero__cta {
+  margin-block-start: var(--space-xl);
+}
+
+.hero__portrait {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+  inline-size: 100%;
+  max-inline-size: 460px;
+  /* Tiny, capped pointer parallax; the variables default to zero and are only
+     ever set on a large screen with a fine pointer. */
+  translate: var(--depth-x, 0) var(--depth-y, 0);
+  transition: translate 500ms var(--ease-out);
+}
+
+/* The frame keeps its shape whether or not the photograph arrives, so a slow
+   or failed portrait leaves a composed hero rather than a collapsed column. */
+.hero__portrait picture {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 800 / 1290;
+  background: var(--image-ground);
+  border: var(--image-frame);
+}
+
+.hero__portrait img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+/* In flow, not absolutely positioned: an absolute label can escape a box that
+   has collapsed, and that is exactly when it would be least welcome. */
+.hero__frame-mark {
+  font-size: var(--step--2);
+}
+
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: var(--space-4xl);
+    align-items: center;
+    min-block-size: 72svh;
+  }
+
+  .hero__portrait {
+    justify-self: end;
+  }
+}
+
+/* ---------- Selected work ---------- */
+
+.selected__list {
+  display: grid;
+  gap: var(--space-4xl);
+  padding-block: var(--space-xl);
+}
+
+.feature {
+  --feature-span: 1;
+}
+
+.feature__link {
+  display: grid;
+  gap: var(--space-lg);
+  text-decoration: none;
+  padding-inline: var(--gutter);
+  inline-size: min(100%, var(--container));
+  margin-inline: auto;
+}
+
+.feature__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--image-ground);
+  border: var(--image-frame);
+}
+
+.feature__media img {
+  filter: var(--image-filter);
+  transition: scale var(--dur-long) var(--ease-out);
+}
+
+.feature__link:hover .feature__media img {
+  scale: 1.02;
+}
+
+.feature__title {
+  font-size: var(--step-3);
+  margin-block: var(--space-2xs);
+}
+
+.feature__index,
+.feature__count {
+  color: var(--fg-mute);
+}
+
+@media (min-width: 860px) {
+  /* Alternating width and alignment: an editorial rhythm rather than a row of
+     identical cards, while every entry keeps one large click target. */
+  .feature__link {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 250px);
+    gap: var(--space-xl);
+    align-items: end;
+  }
+
+  .feature[data-side='right'] .feature__link {
+    grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  }
+
+  .feature[data-side='right'] .feature__media {
+    order: 2;
+  }
+
+  .feature:nth-child(3n + 2) .feature__link {
+    inline-size: min(100%, calc(var(--container) * 0.76));
+  }
+
+  .feature:nth-child(3n + 3) .feature__link {
+    inline-size: min(100%, calc(var(--container) * 0.88));
+  }
+}
+
+.selected__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block-start: var(--space-xl);
+  border-block-start: 1px solid var(--line);
+}
+
+/* ---------- Format selector ---------- */
+
+.formats-section {
+  padding-block: var(--space-2xl);
+}
+
+.formats {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block-end: var(--space-2xl);
+}
+
+.formats__list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.formats__item {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-md);
+  border-block-start: 1px solid var(--line);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.formats__item[data-selected] {
+  border-block-start-color: var(--line-strong);
+}
+
+.formats__trigger {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-xs) 0;
+  background: transparent;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+  min-block-size: 48px;
+}
+
+.formats__index {
+  grid-row: span 3;
+  color: var(--fg-mute);
+}
+
+.formats__label {
+  font-size: var(--step-3);
+  color: var(--fg-dim);
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.formats__item[data-selected] .formats__label {
+  color: var(--fg);
+}
+
+.formats__name {
+  font-size: var(--step-0);
+  color: var(--fg-dim);
+}
+
+.formats__count {
+  font-size: var(--step--2);
+}
+
+.formats__enter {
+  justify-self: start;
+  gap: 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  min-block-size: 40px;
+  display: inline-flex;
+  align-items: center;
+  border-block-end: 1px solid var(--line-strong);
+}
+
+.formats__enter:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 899px) {
+  .formats__enter {
+    padding-inline: var(--space-md);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--fg);
+  }
+}
+
+/* The preview stage. Its frame changes shape with the format — the Frame idea
+   applied literally. Base rules first, desktop overrides after, so the cascade
+   order matches the intent. */
+.stage {
+  display: grid;
+  place-items: center;
+}
+
+/* Inline under the selected option on touch and narrow screens, where there is
+   no room beside the list and no hover to trigger it. */
+.stage--inline {
+  justify-items: start;
+  margin-block: var(--space-md) var(--space-xs);
+  inline-size: min(100%, 300px);
+}
+
+.stage__media {
+  position: relative;
+  overflow: hidden;
+  inline-size: 100%;
+  background: var(--image-ground);
+  border: var(--image-frame);
+  transition: max-inline-size var(--dur-med) var(--ease-out),
+    aspect-ratio var(--dur-med) var(--ease-out);
+}
+
+.stage__media[data-aspect='16:9'] {
+  aspect-ratio: 16 / 9;
+}
+
+.stage__media[data-aspect='9:16'] {
+  aspect-ratio: 9 / 16;
+  max-inline-size: 180px;
+}
+
+.stage__media[data-aspect='sheet'] {
+  aspect-ratio: 4 / 3;
+}
+
+.stage__poster,
+.stage__video,
+.stage__sheet-frame {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.stage__poster img,
+.stage__sheet-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+.stage__video {
+  object-fit: cover;
+}
+
+.stage__sheet-frame {
+  transition: opacity var(--dur-med) var(--ease-in-out);
+}
+
+@media (min-width: 900px) {
+  .formats {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--space-4xl);
+    align-items: center;
+  }
+
+  .stage {
+    min-block-size: 46svh;
+  }
+
+  .stage__media[data-aspect='16:9'] {
+    max-inline-size: 100%;
+  }
+
+  .stage__media[data-aspect='9:16'] {
+    max-inline-size: 46%;
+  }
+
+  .stage__media[data-aspect='sheet'] {
+    max-inline-size: 88%;
+  }
+}
+
+/* ---------- Context ---------- */
+
+.context {
+  padding-block: var(--space-2xl);
+  border-block-start: 1px solid var(--line);
+}
+
+.context__title {
+  font-size: var(--step-4);
+  margin-block: var(--space-xs) var(--space-xl);
+}
+
+.context__grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.context__lead {
+  max-inline-size: var(--measure);
+  font-size: var(--step-1);
+  color: var(--fg-dim);
+}
+
+.context__disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.context__discipline {
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 900px) {
+  .context__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-4xl);
+  }
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  padding-block: var(--space-3xl) var(--space-2xl);
+  border-block-start: 1px solid var(--line);
+}
+
+.contact__inner {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.contact__title {
+  font-size: var(--step-4);
+  margin-block: var(--space-xs) var(--space-md);
+}
+
+.contact__lead {
+  max-inline-size: var(--measure);
+  color: var(--fg-dim);
+}
+
+.contact__list {
+  display: grid;
+  gap: var(--space-lg);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact__item {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-block-end: var(--space-md);
+  border-block-end: 1px solid var(--line);
+}
+
+.contact__link {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  text-decoration: none;
+  word-break: break-word;
+  /* Comfortable to hit with a thumb. */
+  padding-block: var(--space-2xs);
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact__link:hover {
+  text-decoration: underline;
+}
+
+.contact__copy {
+  justify-self: start;
+  background: transparent;
+  border: 0;
+  padding: var(--space-2xs) 0;
+  min-block-size: 36px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  cursor: pointer;
+}
+
+.contact__copy:hover {
+  color: var(--fg);
+}
+
+@media (min-width: 900px) {
+  .contact__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: var(--space-4xl);
+  }
+
+  .contact__cv {
+    grid-column: 2;
+  }
+}

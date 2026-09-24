@@ -1,0 +1,479 @@
+/** Project detail pages and the 404. */
+
+.project__head {
+  padding-block: var(--space-xl) var(--space-lg);
+}
+
+.project__back a {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+}
+
+.project__back a:hover {
+  color: var(--fg);
+}
+
+.project__back-arrow {
+  display: inline-block;
+  margin-inline-end: 0.55em;
+}
+
+.project__title {
+  font-size: var(--step-5);
+  margin-block: var(--space-xs) var(--space-md);
+}
+
+.project__description {
+  max-inline-size: var(--measure);
+  font-size: var(--step-1);
+  color: var(--fg-dim);
+}
+
+.project__notice {
+  margin-block-start: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  max-inline-size: var(--measure);
+  font-size: var(--step--1);
+  color: var(--fg-dim);
+  border-inline-start: 2px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.project__body {
+  display: grid;
+  gap: var(--space-2xl);
+  padding-block: var(--space-lg);
+}
+
+/* The information column only appears beside the media once there is genuinely
+   room for both; below that it stacks under it. The media always leads. */
+@media (min-width: 1040px) {
+  .project__body {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 20rem);
+    gap: var(--space-4xl);
+    align-items: start;
+  }
+
+  .project__aside {
+    position: sticky;
+    inset-block-start: 96px;
+  }
+}
+
+/* ---------- Player ---------- */
+
+.player__frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--image-ground);
+  border: var(--image-frame);
+}
+
+.player__poster {
+  position: absolute;
+  inset: 0;
+}
+
+.player__poster img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+.player__activate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-sm);
+  justify-items: center;
+  inline-size: 100%;
+  background: linear-gradient(to bottom, transparent, var(--scrim));
+  border: 0;
+  color: #f1eee8;
+  cursor: pointer;
+}
+
+.player__activate-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 68px;
+  block-size: 68px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: rgba(5, 5, 6, 0.42);
+  backdrop-filter: blur(3px);
+  transition: scale var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.player__activate:hover .player__activate-icon {
+  scale: 1.06;
+  background: rgba(241, 238, 232, 0.12);
+}
+
+.player__activate-label {
+  padding: 0.35em 0.7em;
+  background: rgba(5, 5, 6, 0.52);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.player__video,
+.player__embed {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  background: #000;
+}
+
+.player__fallback {
+  margin-block-start: var(--space-sm);
+  font-size: var(--step--2);
+  color: var(--fg-mute);
+}
+
+/* The explanatory half of the fallback is for the case where the embed does
+   not appear; the link beside it is always useful, so only the note is muted. */
+.player__fallback-note {
+  display: none;
+}
+
+.player__fallback a {
+  color: var(--fg-dim);
+}
+
+.player__fallback a:hover {
+  color: var(--fg);
+}
+
+/* A 9:16 player should not span a desktop column. */
+.project__video .player__frame {
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .page--project [data-category='9-16'] .player__frame {
+    max-inline-size: 420px;
+  }
+}
+
+.project__selector-label {
+  margin-block: var(--space-lg) var(--space-sm);
+}
+
+.selector {
+  display: grid;
+  gap: var(--space-2xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.selector__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-md);
+  align-items: baseline;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: var(--space-sm) var(--space-md);
+  text-align: start;
+  background: transparent;
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--dur-micro) linear, border-color var(--dur-micro) linear,
+    background-color var(--dur-micro) linear;
+}
+
+.selector__item:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+
+.selector__item[aria-current='true'] {
+  color: var(--fg);
+  border-color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.selector__index {
+  color: inherit;
+}
+
+.selector__label {
+  font-size: var(--step--1);
+}
+
+.project__original {
+  margin-block-start: var(--space-lg);
+  font-size: var(--step--1);
+  color: var(--fg-mute);
+}
+
+.project__original-text {
+  font-family: var(--font-arabic);
+  font-size: var(--step-0);
+  color: var(--fg-dim);
+}
+
+/* ---------- Metadata ---------- */
+
+.meta {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.project__aside-title {
+  padding-block-end: var(--space-sm);
+  border-block-end: 1px solid var(--line);
+  margin-block-end: var(--space-md);
+}
+
+.meta__row {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.meta__key {
+  margin: 0;
+}
+
+.meta__value {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--fg);
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery {
+  display: grid;
+  gap: var(--space-lg);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  grid-template-columns: 1fr;
+}
+
+.gallery__trigger {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  background: var(--image-ground);
+  border: var(--image-frame);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.gallery__trigger img {
+  filter: var(--image-filter);
+  transition: scale var(--dur-long) var(--ease-out);
+}
+
+.gallery__trigger:hover img {
+  scale: 1.02;
+}
+
+@media (min-width: 760px) {
+  /* Two columns, with landscape frames allowed to run full width — a reading
+     order that follows the photographs rather than a masonry algorithm. */
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .gallery__item[data-orientation='landscape']:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  animation: ob-fade-up var(--dur-short) var(--ease-out);
+  touch-action: pan-y;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  backdrop-filter: blur(24px);
+  border: 0;
+  cursor: zoom-out;
+}
+
+.lightbox__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--gutter);
+}
+
+.lightbox__close {
+  inline-size: 48px;
+  block-size: 48px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.lightbox__close:hover {
+  border-color: var(--fg);
+}
+
+.lightbox__figure {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: var(--space-md);
+  padding: 0 var(--gutter) calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  min-block-size: 0;
+}
+
+.lightbox__figure img {
+  max-block-size: calc(100svh - 190px);
+  max-inline-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  animation: ob-focus-in var(--dur-med) var(--ease-out);
+}
+
+.lightbox__figure[data-dragging] img {
+  transition: none;
+}
+
+.lightbox__caption {
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--fg-dim);
+}
+
+.lightbox__nav {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 52px;
+  block-size: 52px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.lightbox__nav:hover {
+  border-color: var(--fg);
+}
+
+.lightbox__nav--prev {
+  inset-inline-start: var(--space-xs);
+}
+
+.lightbox__nav--next {
+  inset-inline-end: var(--space-xs);
+}
+
+@media (min-width: 900px) {
+  .lightbox__nav--prev {
+    inset-inline-start: var(--space-lg);
+  }
+
+  .lightbox__nav--next {
+    inset-inline-end: var(--space-lg);
+  }
+}
+
+/* ---------- Pager ---------- */
+
+.project__pager {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-2xl);
+  margin-block-start: var(--space-xl);
+  border-block-start: 1px solid var(--line);
+}
+
+.project__pager-link {
+  display: grid;
+  gap: var(--space-2xs);
+  text-decoration: none;
+  padding-block: var(--space-xs);
+}
+
+.project__pager-title {
+  font-size: var(--step-2);
+}
+
+.project__pager-link:hover .project__pager-title {
+  text-decoration: underline;
+}
+
+@media (min-width: 700px) {
+  .project__pager {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .project__pager-link--next {
+    text-align: end;
+  }
+}
+
+/* ---------- 404 ---------- */
+
+.page--404 {
+  display: grid;
+  place-items: center;
+  min-block-size: 64svh;
+}
+
+.notfound {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+  padding-block: var(--space-3xl);
+}
+
+.notfound__title {
+  font-size: var(--step-4);
+}
+
+.notfound__lead {
+  max-inline-size: var(--measure);
+  color: var(--fg-dim);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md);
+}

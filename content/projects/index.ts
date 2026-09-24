@@ -1,0 +1,132 @@
+/**
+ * The public project collection.
+ *
+ * Only records in this file reach the browser. Work that is not ready to be
+ * seen lives in content/intake.ts, which nothing in src/ imports — so draft
+ * titles, review notes and provenance never end up in a public HTML page or in
+ * the client bundle.
+ *
+ * TO PUBLISH a project: create content/projects/<slug>.ts, import it here, and
+ * add it to `projects` below. See docs/EDITING.md.
+ */
+import type { Category, Locale, Project } from '../types.ts'
+
+import { arbiBougamhaVertical } from './arbi-bougamha-vertical.ts'
+import { drift } from './drift.ts'
+import { esperanceDeTunis } from './esperance-de-tunis.ts'
+import { freeshVertical } from './freesh-vertical.ts'
+import { hadraPodcast } from './hadra-podcast.ts'
+import { ramFighting } from './ram-fighting.ts'
+import { selectedStills } from './selected-stills.ts'
+import { sosChildrensVillages } from './sos-childrens-villages.ts'
+import { thabetAcademyVertical } from './thabet-academy-vertical.ts'
+import { tunisianCourtStories } from './tunisian-court-stories.ts'
+
+export const projects: Project[] = [
+  hadraPodcast,
+  tunisianCourtStories,
+  ramFighting,
+  esperanceDeTunis,
+  sosChildrensVillages,
+  freeshVertical,
+  arbiBougamhaVertical,
+  thabetAcademyVertical,
+  drift,
+  selectedStills,
+]
+
+/**
+ * Homepage running order, by project id. Reorder these lines to reorder the
+ * homepage. A project listed here still only appears if it is `published`,
+ * `featured`, and has media — the three conditions are checked, not assumed.
+ *
+ * Provisional curation, chosen to open on the strongest verified work and to
+ * alternate formats. Omar should reorder this to taste.
+ */
+export const featuredOrder: string[] = [
+  'freesh-hadra-podcast',
+  'photo-drift',
+  'freesh-court-stories',
+  'freesh-vertical',
+  'freesh-ram-fighting',
+  'photo-selected-stills',
+]
+
+export const CATEGORIES: Category[] = ['16-9', '9-16', 'photography']
+
+function hasDisplayMedia(project: Project): boolean {
+  if (project.contentKind === 'photography') return (project.gallery?.length ?? 0) > 0
+  if (project.contentKind === 'mixed') {
+    return (project.videos?.length ?? 0) > 0 || (project.gallery?.length ?? 0) > 0
+  }
+  return (project.videos?.length ?? 0) > 0
+}
+
+export function isPublic(project: Project): boolean {
+  return project.status === 'published' && hasDisplayMedia(project)
+}
+
+/** Every project that may be listed publicly, in category-then-order sequence. */
+export const publishedProjects: Project[] = projects
+  .filter(isPublic)
+  .sort((a, b) => a.order - b.order)
+
+export function projectsInCategory(category: Category): Project[] {
+  return publishedProjects
+    .filter((p) => p.categories.includes(category))
+    .sort((a, b) => a.order - b.order)
+}
+
+export function findProject(slug: string): Project | undefined {
+  return publishedProjects.find((p) => p.slug === slug)
+}
+
+export const featuredProjects: Project[] = featuredOrder
+  .map((id) => publishedProjects.find((p) => p.id === id && p.featured === true))
+  .filter((p): p is Project => p !== undefined)
+
+/**
+ * Previous/next runs through the project's primary category, so "next" always
+ * means the next thing of the same kind. A project that is the only one in its
+ * category simply has neither.
+ */
+export function siblings(project: Project): { previous?: Project; next?: Project } {
+  const list = projectsInCategory(project.primaryCategory)
+  const i = list.findIndex((p) => p.id === project.id)
+  if (i === -1) return {}
+  return {
+    ...(i > 0 ? { previous: list[i - 1] } : {}),
+    ...(i < list.length - 1 ? { next: list[i + 1] } : {}),
+  }
+}
+
+/** How many pieces a project shows, for the count under its title. */
+export function pieceCount(project: Project): number {
+  return (project.videos?.length ?? 0) + (project.gallery?.length ?? 0)
+}
+
+/**
+ * The cover image for a project in a listing. Photography projects lead with
+ * their first photograph, video projects with their first poster.
+ */
+export function coverImage(project: Project) {
+  if (project.contentKind === 'photography') return project.gallery?.[0]?.image
+  return project.videos?.[0]?.poster ?? project.gallery?.[0]?.image
+}
+
+/**
+ * French copy may legitimately be missing on a project. Rather than shipping a
+ * machine translation or an untagged English page, the UI falls back to English
+ * and says so.
+ */
+export function localizedText(
+  value: { en: string; fr?: string } | undefined,
+  locale: Locale,
+): { text: string; isFallback: boolean } | undefined {
+  if (!value) return undefined
+  if (locale === 'fr') {
+    if (value.fr) return { text: value.fr, isFallback: false }
+    return { text: value.en, isFallback: true }
+  }
+  return { text: value.en, isFallback: false }
+}

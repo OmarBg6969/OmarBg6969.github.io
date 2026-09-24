@@ -1,0 +1,151 @@
+/**
+ * Design tokens.
+ *
+ * Everything the interface is made of is declared here once. Components refer
+ * to tokens; they do not invent values.
+ *
+ * Colour follows the Exposure idea: dark is the principal art direction, light
+ * is a separate art direction — a printed contact sheet rather than an inverted
+ * screen. The two are defined as complete palettes, never as one palette with
+ * a few overrides.
+ */
+
+:root {
+  /* ---- Light: warm paper, ink, and a printed edge on every image ---- */
+  --paper: #edeae3;
+  --surface: #f7f5f1;
+  --surface-raised: #ffffff;
+  --sunken: #e2ded5;
+  --fg: #16161a;
+  --fg-dim: #56534d;
+  --fg-mute: #656158;
+  --line: rgba(22, 22, 26, 0.16);
+  --line-strong: rgba(22, 22, 26, 0.34);
+  --focus-ring: #16161a;
+  --overlay: rgba(237, 234, 227, 0.94);
+  --scrim: rgba(22, 22, 26, 0.55);
+
+  /* Images print onto the page: a hairline frame and a touch more contrast. */
+  --image-frame: 1px solid rgba(22, 22, 26, 0.18);
+  --image-filter: contrast(1.04) saturate(0.96);
+  --image-ground: #dcd8cf;
+
+  --shadow-raise: 0 1px 2px rgba(22, 22, 26, 0.07), 0 12px 32px rgba(22, 22, 26, 0.09);
+
+  /* ---- Type ---- */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Arabic original titles fall through to whatever the reader's system has. */
+  --font-arabic: 'Segoe UI', 'Noto Naskh Arabic', 'Geeza Pro', 'Times New Roman', serif;
+
+  /* Fluid scale. Each step is clamp(min, preferred, max) against a 380–1600px
+     viewport, so there is no step where text stops adapting. */
+  --step--2: clamp(0.69rem, 0.67rem + 0.09vw, 0.75rem);
+  --step--1: clamp(0.8rem, 0.77rem + 0.14vw, 0.88rem);
+  --step-0: clamp(0.94rem, 0.9rem + 0.18vw, 1.05rem);
+  --step-1: clamp(1.1rem, 1.02rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.35rem, 1.18rem + 0.72vw, 1.85rem);
+  --step-3: clamp(1.7rem, 1.35rem + 1.5vw, 2.7rem);
+  --step-4: clamp(2.1rem, 1.5rem + 2.6vw, 3.9rem);
+  --step-5: clamp(2.6rem, 1.5rem + 4.7vw, 5.8rem);
+  --step-hero: clamp(2.9rem, 0.9rem + 8.6vw, 9.5rem);
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-label: 0.14em;
+  --tracking-wide: 0.26em;
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.22;
+  --leading-normal: 1.55;
+
+  /* ---- Space: a 4px base, named so layouts stay on the same rhythm ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5.5rem;
+  --space-4xl: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  --gutter: clamp(1.125rem, 0.6rem + 2.6vw, 3.5rem);
+  --measure: 62ch;
+  --container: 1560px;
+  --container-narrow: 940px;
+
+  /* ---- Shape ---- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --dur-micro: 110ms;
+  --dur-short: 240ms;
+  --dur-med: 420ms;
+  --dur-long: 720ms;
+  --dur-intro: 1100ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exposure: cubic-bezier(0.4, 0, 0.1, 1);
+
+  /* ---- Layering ---- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-nav-panel: 300;
+  --z-dialog: 400;
+  --z-intro: 500;
+  --z-exposure: 600;
+}
+
+/* Dark is the default art direction: it applies unless the reader has
+   explicitly asked for light. Declared twice — once for system preference,
+   once for the explicit toggle — so both directions of the switch win. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #0a0a0c;
+    --surface: #111114;
+    --surface-raised: #17171b;
+    --sunken: #050506;
+    --fg: #f1eee8;
+    --fg-dim: #a29e96;
+    --fg-mute: #8a867e;
+    --line: rgba(241, 238, 232, 0.15);
+    --line-strong: rgba(241, 238, 232, 0.36);
+    --focus-ring: #f1eee8;
+    --overlay: rgba(10, 10, 12, 0.94);
+    --scrim: rgba(5, 5, 6, 0.82);
+
+    --image-frame: 1px solid rgba(241, 238, 232, 0.1);
+    --image-filter: none;
+    --image-ground: #17171b;
+
+    --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 48px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #0a0a0c;
+  --surface: #111114;
+  --surface-raised: #17171b;
+  --sunken: #050506;
+  --fg: #f1eee8;
+  --fg-dim: #a29e96;
+  --fg-mute: #8a867e;
+  --line: rgba(241, 238, 232, 0.15);
+  --line-strong: rgba(241, 238, 232, 0.36);
+  --focus-ring: #f1eee8;
+  --overlay: rgba(10, 10, 12, 0.94);
+  --scrim: rgba(5, 5, 6, 0.82);
+
+  --image-frame: 1px solid rgba(241, 238, 232, 0.1);
+  --image-filter: none;
+  --image-ground: #17171b;
+
+  --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 48px rgba(0, 0, 0, 0.55);
+}

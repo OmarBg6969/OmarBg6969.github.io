@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Redirecting — Omar Bougamha</title>
+    <link rel="canonical" href="https://omar-bougamha.website/work" />
+    <style>
+      :root { color-scheme: dark light; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-content: center;
+        gap: 1rem;
+        padding: 2rem;
+        text-align: center;
+        background: #0a0a0c;
+        color: #f1eee8;
+        font: 400 1rem/1.6 ui-sans-serif, system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: light) {
+        body { background: #edeae3; color: #16161a; }
+      }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <!--
+      The old site was a single Gallery.html whose three sections were reached
+      by fragment: #video_youtube, #reels and #photo. A server never receives a
+      fragment, so those links cannot be redirected server-side — this page maps
+      them in the browser instead, and anything else lands on /work.
+
+      Small, self-contained, and noindex: it exists only so existing links and
+      bookmarks keep working.
+    -->
+    <p>Redirecting to <a href="/work">omar-bougamha.website/work</a>…</p>
+
+    <script>
+      (function () {
+        var map = {
+          '#video_youtube': '/work/16-9',
+          '#youtube': '/work/16-9',
+          '#reels': '/work/9-16',
+          '#photo': '/work/photography',
+          '#photos': '/work/photography',
+        }
+        var target = map[window.location.hash.toLowerCase()] || '/work'
+        window.location.replace(target)
+      })()
+    </script>
+
+    <noscript>
+      <p>
+        <a href="/work/16-9">16:9 — Horizontal film</a> ·
+        <a href="/work/9-16">9:16 — Vertical film</a> ·
+        <a href="/work/photography">Photography</a>
+      </p>
+    </noscript>
+  </body>
+</html>
