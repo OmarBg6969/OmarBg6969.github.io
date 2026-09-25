@@ -34,6 +34,7 @@ export function buildRows(
     [t.project.fields.camera, join(credits?.camera)],
     [t.project.fields.lens, join(credits?.lens)],
     [t.project.fields.lighting, join(credits?.lighting)],
+    [t.project.fields.stabilisation, join(credits?.stabilisation)],
     [t.project.fields.audio, join(credits?.audio)],
     [t.project.fields.editing, join(credits?.editing)],
     [t.project.fields.credits, join(credits?.additional?.map((c) => c[locale]))],

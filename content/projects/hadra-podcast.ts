@@ -39,6 +39,7 @@ export const hadraPodcast: Project = {
   authorship: 'contributor',
   credits: {
     production: 'Freesh',
+    productionPublished: true,
     roles: [ROLE.camera, ROLE.lighting, ROLE.editing],
   },
   featured: true,

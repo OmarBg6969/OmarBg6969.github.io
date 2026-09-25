@@ -62,8 +62,8 @@ picture {
     min-block-size: 0;
   }
 
-  .hero__portrait {
-    max-inline-size: 200px;
+  .hero__inner {
+    --portrait-size: 200px;
   }
 
   .verticals__media {

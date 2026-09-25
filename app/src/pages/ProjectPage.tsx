@@ -271,9 +271,18 @@ function ProjectView({ project }: { project: Project }) {
 
   const attribution = attributionLine(project, locale)
 
+  /*
+   * The share card and the search result get the credit line and the context
+   * together: on its own "Shot in studio." says nothing about whose work this
+   * is, and the credit line on its own leaves out where it was made.
+   */
+  const metaDescription =
+    [attribution, descriptionValue?.text].filter(Boolean).join(' ') ||
+    seo.defaultDescription[locale]
+
   useHead({
     title: `${flatName} — ${identity.name}`,
-    description: descriptionValue?.text ?? attribution ?? seo.defaultDescription[locale],
+    description: metaDescription,
     pathname,
     locale,
     ogType: videos.length > 0 ? 'video.other' : 'article',

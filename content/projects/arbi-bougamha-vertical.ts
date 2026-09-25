@@ -35,6 +35,7 @@ export const arbiBougamhaVertical: Project = {
   authorship: 'contributor',
   credits: {
     production: 'Arbi Bougamha',
+    productionPublished: true,
     roles: [ROLE.camera, ROLE.lighting],
     ...IPHONE_UMBRELLA,
   },

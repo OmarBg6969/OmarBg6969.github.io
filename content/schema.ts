@@ -7,6 +7,8 @@
  */
 import { z } from 'zod'
 
+import { aspectFor } from './aspect.ts'
+
 const localized = z.object({ en: z.string().min(1), fr: z.string().min(1) })
 const localizedOptional = z.object({ en: z.string().min(1), fr: z.string().min(1).optional() })
 
@@ -37,10 +39,12 @@ const role = z.object({ label: localized, phrase: localized })
 const credits = z.object({
   client: nonEmpty.optional(),
   production: nonEmpty.optional(),
+  productionPublished: z.boolean().optional(),
   roles: z.array(role).min(1).optional(),
   camera: z.array(nonEmpty).min(1).optional(),
   lens: z.array(nonEmpty).min(1).optional(),
   lighting: z.array(nonEmpty).min(1).optional(),
+  stabilisation: z.array(nonEmpty).min(1).optional(),
   audio: z.array(nonEmpty).min(1).optional(),
   editing: z.array(nonEmpty).min(1).optional(),
   additional: z.array(localized).min(1).optional(),
@@ -53,6 +57,9 @@ const videoMedia = z.object({
   source: nonEmpty,
   watchUrl: z.url().optional(),
   aspect: z.enum(['16:9', '9:16', '4:5', '1:1']),
+  dimensions: z
+    .object({ width: z.number().int().positive(), height: z.number().int().positive() })
+    .optional(),
   poster: responsiveImage,
   preview: nonEmpty.optional(),
   label: localizedOptional.optional(),
@@ -60,6 +67,18 @@ const videoMedia = z.object({
   durationSeconds: z.number().positive().optional(),
   credits: credits.optional(),
 }).refine(
+  // The stated shape has to be the source's shape. Catching this here is what
+  // stops a portrait advertisement from being laid out in a landscape frame
+  // because someone assumed a YouTube link meant 16:9.
+  (v) => !v.dimensions || v.aspect === aspectFor(v.dimensions.width, v.dimensions.height),
+  { message: 'aspect does not match the recorded dimensions', path: ['aspect'] },
+).refine(
+  // A poster that is not the shape of its video letterboxes or crops itself.
+  (v) =>
+    !v.dimensions ||
+    aspectFor(v.poster.width, v.poster.height) === aspectFor(v.dimensions.width, v.dimensions.height),
+  { message: 'the poster is not the same shape as the video', path: ['poster'] },
+).refine(
   (v) => v.provider !== 'file' || v.source.startsWith('/'),
   { message: 'a file-provider video needs a site-root-relative path', path: ['source'] },
 ).refine(
@@ -74,10 +93,20 @@ const photoMedia = z.object({
   caption: localizedOptional.optional(),
 })
 
+const pendingMedia = z.object({
+  provider: z.enum(['youtube', 'vimeo', 'file']),
+  source: nonEmpty,
+  watchUrl: z.url(),
+  originalTitle: nonEmpty,
+  intendedId: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  reason: nonEmpty,
+})
+
 const internal = z.object({
   source: nonEmpty.optional(),
   reviewNotes: z.array(nonEmpty).optional(),
   confidence: z.enum(['verified', 'probable', 'unverified']).optional(),
+  pending: z.array(pendingMedia).min(1).optional(),
 })
 
 export const projectSchema = z.object({

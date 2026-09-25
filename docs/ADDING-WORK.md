@@ -78,6 +78,8 @@ These videos are:   (episodes / videos / reels / films)
 Videos — one block per video:
    Vimeo or YouTube URL:
    Exact published title (copy and paste it, do not retype):
+   Is it horizontal or vertical? (Claude reads the real size off the platform
+   and will correct this, so a guess here is harmless):
    What it is about, in English (optional):
    What it is about, in French (optional):
    Poster filename:
@@ -114,6 +116,19 @@ remember:
 and records you in the page's machine-readable data as a *contributor* to their
 production — not as its creator. Only work that is genuinely yours is credited
 to you as creator. This is the single most important field on the form.
+
+**Horizontal or vertical.** You do not have to work this out. Claude reads the
+finished video's real pixel size off YouTube or Vimeo and records it, and the
+player, the poster, the playlist thumbnail and the listing all follow from that
+one measurement. A `/shorts/` link does not prove a video is vertical and a
+`youtu.be` link does not prove it is horizontal, so neither is ever used as
+evidence.
+
+**Videos that are still uploading.** A video the platform has not finished
+processing has no size to read and no frame to take a poster from. Claude keeps
+it in `content/intake.ts` with its link and the reason, publishes the rest of
+the project around it, and tells you which ones to come back for. Nothing you
+send is ever dropped.
 
 **What the videos are.** `episodes` for a series, `reels` for vertical social
 films, `videos` or `films` otherwise. The interface uses your answer for the

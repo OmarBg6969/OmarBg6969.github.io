@@ -135,6 +135,45 @@ for (const [n, posterFile] of Object.entries(REEL_POSTER)) {
   })
 }
 
+/*
+ * Please.tn posters.
+ *
+ * One real frame per playable video, pulled from that video's own YouTube
+ * thumbnail: the true-aspect `oar*.jpg` for vertical work, `maxresdefault`
+ * for horizontal. Nothing is cropped or padded here — a 9:16 advertisement
+ * keeps its 9:16 poster, which is what lets the player, the playlist thumbnail
+ * and the listing all reserve the right box before the file arrives.
+ *
+ * Add a name here after dropping <name>.jpg into media/video/please/.
+ */
+console.log('please.tn posters')
+const PLEASE = [
+  'padel-01', 'padel-03',
+  'frigotechnique-01',
+  'safari-01', 'safari-02', 'safari-03', 'safari-04',
+  'castrol-01',
+  'nociceptol-01', 'nociceptol-02', 'nociceptol-03', 'nociceptol-04',
+  'nociceptol-05', 'nociceptol-06', 'nociceptol-07',
+  'derma-padella-01', 'derma-padella-02',
+]
+for (const name of PLEASE) {
+  const src = join(ROOT, 'media', 'video', 'please', name + '.jpg')
+  const { width, height } = probe(src)
+  const portrait = height > width
+  const widths = (portrait ? [360, 720, 1080] : [640, 1280]).filter((w) => w <= width * 1.02)
+  for (const w of widths) {
+    image(src, join(OUT, 'please', name + '-' + w + '.webp'), w, { quality: 76 })
+  }
+  image(src, join(OUT, 'please', name + '-fallback.jpg'), Math.min(portrait ? 720 : 1280, width), {
+    quality: 72,
+  })
+  record('please/' + name, {
+    widths,
+    fallback: '/m/please/' + name + '-fallback.jpg',
+    ...probe(join(OUT, 'please', name + '-' + last(widths) + '.webp')),
+  })
+}
+
 console.log('portrait')
 {
   const src = join(ROOT, 'media', 'portrait', 'omar-bougamha.jpeg')

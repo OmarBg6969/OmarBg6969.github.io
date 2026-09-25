@@ -25,6 +25,10 @@ export const SIZES = {
   vertical: '(min-width: 1100px) 300px, (min-width: 700px) 34vw, 62vw',
   /** Playlist thumbnails beside the player. */
   thumb: '(min-width: 1040px) 140px, 200px',
+  /** The project-page player, landscape. Capped at --media-wide. */
+  player: '(min-width: 1040px) 900px, 96vw',
+  /** The project-page player, portrait. Capped much harder — see project.css. */
+  playerTall: '(min-width: 700px) 360px, 92vw',
   /** Photography gallery, two to three across. */
   gallery: '(min-width: 1100px) 44vw, (min-width: 700px) 48vw, 94vw',
   /** Small preview stage on the homepage format selector. */

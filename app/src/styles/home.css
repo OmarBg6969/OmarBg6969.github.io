@@ -81,40 +81,50 @@
  *
  * Keep these in step with SIZES.portrait in app/src/lib/media.ts.
  */
-.hero__portrait {
-  display: grid;
-  gap: var(--space-xs);
-  justify-items: start;
-  inline-size: 100%;
-  max-inline-size: 190px;
-  /* Tiny, capped pointer parallax; the variables default to zero and are only
-     ever set on a large screen with a fine pointer. */
-  translate: var(--depth-x, 0) var(--depth-y, 0);
-  transition: translate 500ms var(--ease-out);
+/*
+ * The size is a variable rather than a max-width because the desktop hero puts
+ * the portrait in its own grid column. An `auto` track sizes itself from its
+ * content, and a picture whose only width is `100%` gives it nothing to
+ * measure — which silently collapsed the portrait to 192px. The column is
+ * given this value directly instead, so the declared size is the rendered one.
+ */
+.hero__inner {
+  --portrait-size: 190px;
 }
 
 @media (min-width: 400px) {
-  .hero__portrait {
-    max-inline-size: 210px;
+  .hero__inner {
+    --portrait-size: 210px;
   }
 }
 
 @media (min-width: 700px) {
-  .hero__portrait {
-    max-inline-size: 260px;
+  .hero__inner {
+    --portrait-size: 260px;
   }
 }
 
 @media (min-width: 1100px) {
-  .hero__portrait {
-    max-inline-size: 300px;
+  .hero__inner {
+    --portrait-size: 300px;
   }
 }
 
 @media (min-width: 1440px) {
-  .hero__portrait {
-    max-inline-size: 340px;
+  .hero__inner {
+    --portrait-size: 340px;
   }
+}
+
+.hero__portrait {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+  inline-size: min(100%, var(--portrait-size));
+  /* Tiny, capped pointer parallax; the variables default to zero and are only
+     ever set on a large screen with a fine pointer. */
+  translate: var(--depth-x, 0) var(--depth-y, 0);
+  transition: translate 500ms var(--ease-out);
 }
 
 /* The frame keeps its shape whether or not the photograph arrives, so a slow
@@ -147,7 +157,7 @@
    * 72svh floor was padding an already complete composition.
    */
   .hero__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) var(--portrait-size);
     gap: var(--space-3xl);
     align-items: end;
   }
@@ -246,10 +256,22 @@
     inline-size: min(100%, calc(var(--container-feature) * 0.93));
   }
 
-  /* A portrait entry must not become a tower: the 9:16 frame is capped and the
-     composition stays landscape. */
+}
+
+/*
+ * A portrait entry must not become a tower. Above phone width the 9:16 frame is
+ * capped outright; on a phone it keeps a share of the column, which is the one
+ * place a tall frame actually belongs.
+ */
+@media (min-width: 600px) {
   .feature[data-format='9-16'] .feature__media {
     max-inline-size: var(--media-tall);
+  }
+}
+
+@media (max-width: 599px) {
+  .feature[data-format='9-16'] .feature__media {
+    max-inline-size: min(100%, 68vw);
   }
 }
 

@@ -26,6 +26,7 @@ export const ramFighting: Project = {
   authorship: 'contributor',
   credits: {
     production: 'Freesh',
+    productionPublished: true,
     roles: [ROLE.camera, ROLE.lighting],
     camera: ['Sony A7III'],
     lens: ['Sigma 24-70mm'],

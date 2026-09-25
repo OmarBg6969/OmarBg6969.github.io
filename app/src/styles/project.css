@@ -189,7 +189,12 @@
   display: none;
 }
 
+/* The one link that every video carries, so it is a real target rather than a
+   12px line of text. */
 .player__fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   color: var(--fg-dim);
 }
 
@@ -207,9 +212,28 @@
   max-inline-size: min(100%, var(--media-wide));
 }
 
+/*
+ * A portrait player is capped on the video's own shape, not on the category the
+ * project sits in: a 9:16 advertisement inside a mostly-landscape project must
+ * still not become a 1000px tower.
+ */
 @media (min-width: 700px) {
-  .page--project[data-category='9-16'] .player__frame {
-    max-inline-size: 360px;
+  /*
+   * A portrait player is capped twice: by width, and by how much of the screen
+   * it is allowed to occupy. The second cap is what keeps a 9:16 advertisement
+   * from filling a 768px-tall laptop from the header to below the fold — the
+   * width is derived back from the height so the frame keeps its shape.
+   */
+  .project__video .player__frame[data-aspect='9:16'] {
+    max-inline-size: min(360px, calc(62svh * 9 / 16));
+  }
+
+  .project__video .player__frame[data-aspect='4:5'] {
+    max-inline-size: min(420px, calc(62svh * 4 / 5));
+  }
+
+  .project__video .player__frame[data-aspect='1:1'] {
+    max-inline-size: min(560px, 62svh);
   }
 }
 

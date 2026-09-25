@@ -77,6 +77,11 @@ export const boucheeFine: Project = {
         fr: 'Ce que montre réellement l’image.',
       },
       originalTitle: 'The title exactly as published',
+      // The finished video's real size, read off the platform. The aspect
+      // ratio is derived from it, so the player and the poster can never
+      // disagree with the source; `npm run content:check` rejects a mismatch.
+      dimensions: { width: 3840, height: 2160 },
+      durationSeconds: 43,
     }),
   ],
 }

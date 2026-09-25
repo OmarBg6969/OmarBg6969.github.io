@@ -72,8 +72,9 @@ describe('prerendered route table', () => {
   })
 
   it('never lists a draft project', () => {
-    expect(routes.some((r) => r.url.includes('/movenpick'))).toBe(false)
-    expect(routes.some((r) => r.url.includes('/nociceptol'))).toBe(false)
+    expect(routes.some((r) => r.url.includes('/movenpick-spa'))).toBe(false)
+    expect(routes.some((r) => r.url.includes('/avene-reels'))).toBe(false)
+    expect(routes.some((r) => r.url.includes('/padel-reels-pending'))).toBe(false)
   })
 })
 
@@ -131,7 +132,7 @@ describe('pages render at their routes', () => {
   })
 
   it('renders a 404 for a draft slug rather than a thin page', () => {
-    at('/work/movenpick')
+    at('/work/movenpick-spa')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/not found/i)
   })
 

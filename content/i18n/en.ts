@@ -124,9 +124,19 @@ export const en = {
      * claim authorship of someone else's production.
      */
     attribution: {
-      /** "Two videos produced and published by Freesh." */
+      /** "Two reels produced by Please.tn." */
       producedBy: (n: number, grouping: MediaGrouping, producer: string) =>
+        `${COUNT_WORD[n] ?? n} ${noun(grouping, n)} produced by ${producer}.`,
+      /** "Two videos produced and published by Freesh" — a channel's own work. */
+      producedAndPublishedBy: (n: number, grouping: MediaGrouping, producer: string) =>
         `${COUNT_WORD[n] ?? n} ${noun(grouping, n)} produced and published by ${producer}.`,
+      /**
+       * "Four films produced by Please.tn for Safari Voyage." — used where a
+       * production company made the work for a named brand, so neither the
+       * agency nor the client is mistaken for the other.
+       */
+      producedFor: (n: number, grouping: MediaGrouping, producer: string, client: string) =>
+        `${COUNT_WORD[n] ?? n} ${noun(grouping, n)} produced by ${producer} for ${client}.`,
       /** "One reel commissioned by Thabet Academy." */
       commissionedBy: (n: number, grouping: MediaGrouping, client: string) =>
         `${COUNT_WORD[n] ?? n} ${noun(grouping, n)} commissioned by ${client}.`,
@@ -145,6 +155,7 @@ export const en = {
       camera: 'Camera',
       lens: 'Lens',
       lighting: 'Lighting',
+      stabilisation: 'Stabiliser',
       audio: 'Audio',
       editing: 'Editing',
       credits: 'Credits',

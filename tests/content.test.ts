@@ -149,9 +149,14 @@ describe('urls', () => {
   })
 
   it('keeps the Padel video and photography records separate', () => {
-    const padel = intake.filter((p) => p.slug.includes('padel'))
-    expect(padel).toHaveLength(2)
-    expect(new Set(padel.map((p) => p.id)).size).toBe(2)
+    // The video project is published; the photography shoot and the two held
+    // reels are not. All three stay distinct records.
+    expect(findProject('padel-reels')).toBeDefined()
+    const padelDrafts = intake.filter((p) => p.slug.includes('padel'))
+    expect(padelDrafts.map((p) => p.id).sort()).toEqual([
+      'photo-padel',
+      'please-padel-reels-pending',
+    ])
   })
 })
 

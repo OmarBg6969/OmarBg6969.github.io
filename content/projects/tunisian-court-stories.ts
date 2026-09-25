@@ -39,6 +39,7 @@ export const tunisianCourtStories: Project = {
   authorship: 'contributor',
   credits: {
     production: 'Freesh',
+    productionPublished: true,
     roles: [ROLE.camera, ROLE.lighting],
     ...SINGLE_CAMERA,
   },

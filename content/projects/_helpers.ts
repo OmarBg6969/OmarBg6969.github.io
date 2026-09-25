@@ -4,9 +4,11 @@
  * what — while widths, intrinsic sizes and URL shapes come from the generated
  * media manifest.
  */
+import { aspectFor } from '../aspect.ts'
 import { mediaManifest, type MediaKey } from '../media-manifest.ts'
 import { official } from '../title.ts'
 import type {
+  Dimensions,
   Localized,
   LocalizedOptional,
   OfficialTitle,
@@ -47,6 +49,13 @@ interface YoutubeInput {
    * string and the script is detected; pass an object to state it yourself.
    */
   originalTitle: string | OfficialTitle
+  /**
+   * The finished video's real pixel size, read off the platform. Supply it and
+   * the aspect is derived from it; omit it only for records made before it was
+   * checked, which then fall back to 16:9.
+   */
+  dimensions?: Dimensions
+  durationSeconds?: number
   label?: LocalizedOptional
   credits?: VideoMedia['credits']
 }
@@ -58,10 +67,14 @@ export function youtube(input: YoutubeInput): VideoMedia {
     provider: 'youtube',
     source: input.videoId,
     watchUrl: 'https://www.youtube.com/watch?v=' + input.videoId,
-    aspect: '16:9',
+    aspect: input.dimensions
+      ? aspectFor(input.dimensions.width, input.dimensions.height)
+      : '16:9',
+    ...(input.dimensions ? { dimensions: input.dimensions } : {}),
     poster: img(input.posterKey, input.posterAlt),
     originalTitle:
       typeof input.originalTitle === 'string' ? official(input.originalTitle) : input.originalTitle,
+    ...(input.durationSeconds ? { durationSeconds: input.durationSeconds } : {}),
     ...(input.label ? { label: input.label } : {}),
     ...(input.credits ? { credits: input.credits } : {}),
   }
@@ -111,6 +124,19 @@ export const ROLE = {
   editing: {
     label: { en: 'Editing & grading', fr: 'Montage & étalonnage' },
     phrase: { en: 'editing', fr: 'le montage' },
+  },
+  /**
+   * The cut only. Kept separate from `editing` because claiming a grade Omar
+   * did not do would be inventing a credit.
+   */
+  videoEditing: {
+    label: { en: 'Video editing', fr: 'Montage vidéo' },
+    phrase: { en: 'video editing', fr: 'le montage vidéo' },
+  },
+  /** Camera work done on a gimbal, where that is what was confirmed. */
+  cameraGimbal: {
+    label: { en: 'Camera & gimbal', fr: 'Cadrage & stabilisateur' },
+    phrase: { en: 'camera and gimbal operation', fr: 'le cadrage au stabilisateur' },
   },
   photography: {
     label: { en: 'Photography', fr: 'Photographie' },

@@ -29,6 +29,7 @@ export const sosChildrensVillages: Project = {
   authorship: 'contributor',
   credits: {
     production: 'Freesh',
+    productionPublished: true,
     roles: [ROLE.editing],
     editing: ['Adobe Premiere Pro'],
   },

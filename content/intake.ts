@@ -15,6 +15,7 @@
  * `unverified` until the actual files are in hand. None of it is asserted
  * anywhere a visitor can see.
  */
+import { ROLE } from './projects/_helpers.ts'
 import type { Project } from './types.ts'
 
 export const intake: Project[] = [
@@ -42,112 +43,214 @@ export const intake: Project[] = [
   },
 
   // ---------------------------------------------------------------------
-  // Named by Omar, media not yet supplied. Counts and formats UNVERIFIED.
+  // Please.tn, 2026. Held back only because YouTube had not finished
+  // processing the video when the record was written: there is no playable
+  // stream, no real dimensions and no frame to take a poster from, and
+  // publishing any of those as a guess would be worse than waiting.
+  //
+  // Each record below is otherwise complete. To publish one: re-check the
+  // watch URL, read the finished dimensions, fetch its poster into
+  // media/video/please/, run `npm run media`, move the record into its own
+  // content/projects/<slug>.ts with the `order` noted on it, drop `internal`,
+  // and register it in content/projects/index.ts.
   // ---------------------------------------------------------------------
   {
-    id: 'padel-video',
-    slug: 'padel',
+    id: 'please-padel-reels-pending',
+    slug: 'padel-reels-pending',
     status: 'draft',
-    title: { en: 'Padel' },
+    title: { en: 'Padel Reels — held pieces' },
     categories: ['9-16'],
     primaryCategory: '9-16',
     contentKind: 'video',
-    order: 100,
+    order: 120,
     internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
+      source: 'Supplied by Omar with the YouTube links; checked 2026-09-25.',
+      confidence: 'verified',
       reviewNotes: [
-        'Reported as one project containing four reels. Verify the count and confirm the files really are 9:16 before setting the category.',
-        'A Padel photography shoot is also listed below. Do NOT merge them on the strength of the shared name — only if the source files show they are the same commission.',
+        'These two belong to the published project content/projects/padel-reels.ts, which already carries the other two.',
+        'Add each one back at the id noted below so Omar’s running order and the shareable ?video= links both stay as he gave them.',
+      ],
+      pending: [
+        {
+          provider: 'youtube',
+          source: 'oqMw-M8Wwks',
+          watchUrl: 'https://www.youtube.com/watch?v=oqMw-M8Wwks',
+          originalTitle: 'padel AMIRA HANDOUS',
+          intendedId: '02',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
+        {
+          provider: 'youtube',
+          source: 'z7YrggFSqSQ',
+          watchUrl: 'https://www.youtube.com/watch?v=z7YrggFSqSQ',
+          originalTitle: 'padel MCM x ITF training',
+          intendedId: '04',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
       ],
     },
   },
   {
-    id: 'frigotechnique',
-    slug: 'frigotechnique',
+    id: 'please-movenpick-spa',
+    slug: 'movenpick-spa',
     status: 'draft',
-    title: { en: 'Frigotechnique' },
+    title: { en: 'Mövenpick Spa' },
     categories: ['16-9'],
     primaryCategory: '16-9',
     contentKind: 'video',
-    order: 101,
+    mediaGrouping: 'films',
+    authorship: 'contributor',
+    credits: {
+      client: 'Mövenpick Spa',
+      production: 'Please.tn',
+      roles: [ROLE.cameraGimbal],
+      camera: ['Sony FX3'],
+      stabilisation: ['DJI RS 3 Pro'],
+    },
+    year: 2026,
+    order: 121,
     internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
+      source: 'Supplied by Omar; watch page checked 2026-09-25.',
+      confidence: 'probable',
       reviewNotes: [
-        'One video. Format unknown — the 16:9 category above is a placeholder, not a finding.',
-        'Confirm the spelling and whether Frigotechnique is the client or the project name.',
+        'Third in Omar’s homepage order. The commented line is already in featuredOrder; publish with order -80 and featured: true.',
+        'The category above is a PLACEHOLDER, not a finding: the finished dimensions could not be read while the video was processing. Read them before publishing and let the aspect follow them.',
+      ],
+      pending: [
+        {
+          provider: 'youtube',
+          source: 'gz6PZEuVvRY',
+          watchUrl: 'https://www.youtube.com/watch?v=gz6PZEuVvRY',
+          originalTitle: 'Movenpick SPA PUB',
+          intendedId: '01',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
       ],
     },
   },
   {
-    id: 'nociceptol',
-    slug: 'nociceptol',
+    id: 'please-avene-event',
+    slug: 'avene-event',
     status: 'draft',
-    title: { en: 'Nociceptol' },
+    title: { en: 'Avène Event' },
     categories: ['16-9'],
     primaryCategory: '16-9',
     contentKind: 'video',
-    order: 102,
+    mediaGrouping: 'videos',
+    authorship: 'contributor',
+    credits: {
+      client: 'Avène',
+      production: 'Please.tn',
+      roles: [ROLE.camera],
+      camera: ['Sony FX3'],
+    },
+    year: 2026,
+    order: 122,
     internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
+      source: 'Supplied by Omar; watch page checked 2026-09-25.',
+      confidence: 'probable',
       reviewNotes: [
-        'Reported as roughly five or six videos. Exact count and per-item format both need checking.',
-        'Confirm the spelling and the client relationship before publishing.',
+        'Publish with order -40, featured: false.',
+        'The category above is a PLACEHOLDER. Read the finished dimensions before publishing.',
+        '“Avène Event” is a grouping label, not a published title — set titleRole: \'collection\' when publishing.',
+      ],
+      pending: [
+        {
+          provider: 'youtube',
+          source: 'z_OxJMDizPI',
+          watchUrl: 'https://www.youtube.com/watch?v=z_OxJMDizPI',
+          originalTitle: 'Avène event',
+          intendedId: '01',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
       ],
     },
   },
   {
-    id: 'safari-voyage',
-    slug: 'safari-voyage',
-    status: 'draft',
-    title: { en: 'Safari Voyage' },
-    categories: ['16-9'],
-    primaryCategory: '16-9',
-    contentKind: 'video',
-    order: 103,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: [
-        'Four videos, formats reported as possibly differing per item. If some are 9:16, add both categories and keep one canonical slug.',
-      ],
-    },
-  },
-  {
-    id: 'movenpick',
-    slug: 'movenpick',
-    status: 'draft',
-    title: { en: 'Mövenpick' },
-    categories: ['16-9'],
-    primaryCategory: '16-9',
-    contentKind: 'video',
-    order: 104,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: [
-        'Project exists; nothing else is known — not the count, the format, the role, or the year.',
-        'Mövenpick is a hotel and food brand: confirm whether the client is the brand, a specific property, or an agency, and get the capitalisation and umlaut right.',
-      ],
-    },
-  },
-  {
-    id: 'bouchee-fine',
+    id: 'please-bouchee-fine',
     slug: 'bouchee-fine',
     status: 'draft',
     title: { en: 'Bouchée Fine' },
-    categories: ['16-9'],
-    primaryCategory: '16-9',
+    categories: ['9-16'],
+    primaryCategory: '9-16',
     contentKind: 'video',
-    order: 105,
+    mediaGrouping: 'videos',
+    authorship: 'contributor',
+    credits: {
+      client: 'Bouchée Fine',
+      production: 'Please.tn',
+      roles: [ROLE.camera, ROLE.lighting],
+      camera: ['Sony FX3'],
+      lighting: ['Amaran'],
+    },
+    year: 2026,
+    order: 123,
     internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
+      source: 'Supplied by Omar; watch page checked 2026-09-25.',
+      confidence: 'probable',
       reviewNotes: [
-        'One project containing four videos, reported as likely horizontal. Verify the format.',
-        'Confirm the accents in the name.',
+        'Publish with order -20, featured: false.',
+        'Intended 9:16, but the link is a Shorts URL and that proves nothing about the finished file. Read the real dimensions before publishing.',
+        'One video only. An earlier intake note guessed four; that guess is withdrawn.',
+      ],
+      pending: [
+        {
+          provider: 'youtube',
+          source: 'r6IVYfCW1JU',
+          watchUrl: 'https://www.youtube.com/watch?v=r6IVYfCW1JU',
+          originalTitle: 'BOUCHEE FINE',
+          intendedId: '01',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
+      ],
+    },
+  },
+  {
+    id: 'please-avene-reels',
+    slug: 'avene-reels',
+    status: 'draft',
+    title: { en: 'Avène Reels' },
+    categories: ['9-16'],
+    primaryCategory: '9-16',
+    contentKind: 'video',
+    mediaGrouping: 'reels',
+    authorship: 'contributor',
+    credits: {
+      client: 'Avène',
+      production: 'Please.tn',
+      roles: [ROLE.camera, ROLE.lighting],
+      camera: ['Sony FX3'],
+      lighting: ['Amaran tube light', 'Amaran lights'],
+      audio: ['RØDE microphone'],
+    },
+    year: 2026,
+    order: 124,
+    internal: {
+      source: 'Supplied by Omar; watch pages checked 2026-09-25.',
+      confidence: 'probable',
+      reviewNotes: [
+        'Publish with order -10, featured: false.',
+        'Both videos are unavailable, so the whole project is held rather than published half-empty.',
+        '“Avène Reels” is a grouping label, not a published title — set titleRole: \'collection\' when publishing.',
+        'The microphone model was not supplied; “RØDE microphone” is all that is known and nothing more should be written.',
+      ],
+      pending: [
+        {
+          provider: 'youtube',
+          source: 'pOCcJrbXSv0',
+          watchUrl: 'https://www.youtube.com/watch?v=pOCcJrbXSv0',
+          originalTitle: 'Avène x Raja jomni',
+          intendedId: '01',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
+        {
+          provider: 'youtube',
+          source: 'hApqioXJB0M',
+          watchUrl: 'https://www.youtube.com/watch?v=hApqioXJB0M',
+          originalTitle: 'Avène x Heni Chaker',
+          intendedId: '02',
+          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+        },
       ],
     },
   },

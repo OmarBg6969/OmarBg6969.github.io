@@ -12,17 +12,32 @@
 import type { Category, Locale, MediaGrouping, Project } from '../types.ts'
 
 import { arbiBougamhaVertical } from './arbi-bougamha-vertical.ts'
+import { castrolAdvertisement } from './castrol-advertisement.ts'
+import { dermaPadella } from './derma-padella.ts'
 import { drift } from './drift.ts'
 import { esperanceDeTunis } from './esperance-de-tunis.ts'
 import { freeshVertical } from './freesh-vertical.ts'
+import { frigotechnique } from './frigotechnique.ts'
 import { hadraPodcast } from './hadra-podcast.ts'
+import { nociceptolCampaign } from './nociceptol-campaign.ts'
+import { padelReels } from './padel-reels.ts'
 import { ramFighting } from './ram-fighting.ts'
+import { safariVoyage } from './safari-voyage.ts'
 import { selectedStills } from './selected-stills.ts'
 import { sosChildrensVillages } from './sos-childrens-villages.ts'
 import { thabetAcademyVertical } from './thabet-academy-vertical.ts'
 import { tunisianCourtStories } from './tunisian-court-stories.ts'
 
 export const projects: Project[] = [
+  // Please.tn. Negative `order` values, so this work leads every listing
+  // without renumbering anything that was already here.
+  padelReels,
+  frigotechnique,
+  safariVoyage,
+  castrolAdvertisement,
+  nociceptolCampaign,
+  dermaPadella,
+
   hadraPodcast,
   tunisianCourtStories,
   ramFighting,
@@ -40,10 +55,18 @@ export const projects: Project[] = [
  * homepage. A project listed here still only appears if it is `published`,
  * `featured`, and has media — the three conditions are checked, not assumed.
  *
- * Provisional curation, chosen to open on the strongest verified work and to
- * alternate formats. Omar should reorder this to taste.
+ * The first entries are the order Omar asked for. Mövenpick Spa belongs third
+ * and is missing only because YouTube is still processing its single video;
+ * the line is left in place, commented, so restoring it is one edit once the
+ * record moves out of intake.
  */
 export const featuredOrder: string[] = [
+  'please-padel-reels',
+  'please-frigotechnique',
+  // 'please-movenpick-spa',  <- third, as soon as its video is playable
+  'please-safari-voyage',
+  'please-castrol',
+
   'freesh-hadra-podcast',
   'photo-drift',
   'freesh-court-stories',

@@ -69,6 +69,15 @@ export type Status = 'draft' | 'published' | 'archived'
 
 export type VideoProvider = 'youtube' | 'vimeo' | 'file'
 
+/** The shapes the layout has real rules for. */
+export type VideoAspect = '16:9' | '9:16' | '4:5' | '1:1'
+
+/** A finished video's real published pixel size. */
+export interface Dimensions {
+  width: number
+  height: number
+}
+
 export interface VideoMedia {
   kind: 'video'
   /** Stable, unique within its project. Also the `?video=` query value. */
@@ -81,7 +90,17 @@ export interface VideoMedia {
   source: string
   /** Canonical public watch page, used as the fallback when embedding fails. */
   watchUrl?: string
-  aspect: '16:9' | '9:16' | '4:5' | '1:1'
+  /**
+   * Derived from `dimensions` where those are recorded, so it cannot
+   * contradict the source. Never guessed from the URL: a /shorts/ link can
+   * hold a landscape film and a youtu.be link a portrait one.
+   */
+  aspect: VideoAspect
+  /**
+   * The finished video's real pixel size, read from the platform rather than
+   * assumed. Absent only on records made before it was checked.
+   */
+  dimensions?: Dimensions
   /** Site-root-relative poster path, without extension suffixes. */
   poster: ResponsiveImage
   /** Small muted loop for deliberate hover/focus previews. Optional. */
@@ -118,11 +137,20 @@ export interface Credits {
   client?: string
   /** Production company, channel, or the person credited with the project. */
   production?: string
+  /**
+   * True when that production is also who published the work — a channel that
+   * makes its own programmes. False, and by default absent, for a production
+   * company that made something a brand then ran itself: saying it published
+   * the work would be an invented fact.
+   */
+  productionPublished?: boolean
   /** Omar's roles on this specific piece. */
   roles?: Role[]
   camera?: string[]
   lens?: string[]
   lighting?: string[]
+  /** Gimbals and other stabilisation rigs. */
+  stabilisation?: string[]
   audio?: string[]
   editing?: string[]
   /** Free-form collaborator credits that must be preserved. */
@@ -133,12 +161,36 @@ export interface Credits {
  * Provenance and review notes. Build-time only: stripped before anything is
  * written into a public HTML page or the client bundle.
  */
+/**
+ * A video that has been supplied but cannot be published yet — most often one
+ * the platform is still processing, so there is no playable stream, no real
+ * dimensions and no poster frame to be had.
+ *
+ * It is held here, inside `internal`, so the link is never lost and a broken
+ * player is never shipped. Published projects may not carry `internal` at all,
+ * which is what keeps these out of the browser.
+ */
+export interface PendingMedia {
+  provider: VideoProvider
+  /** The provider's id, exactly as supplied. */
+  source: string
+  watchUrl: string
+  /** The title exactly as it stands on the platform. */
+  originalTitle: string
+  /** The id this will take inside its project, so `?video=` stays stable. */
+  intendedId?: string
+  /** Why it is not published yet. */
+  reason: string
+}
+
 export interface Internal {
   /** Where this record came from, e.g. `legacy/original-site/Gallery.html`. */
   source?: string
   /** What still needs checking before this can be published. */
   reviewNotes?: string[]
   confidence?: 'verified' | 'probable' | 'unverified'
+  /** Supplied media that is not publishable yet. Never rendered. */
+  pending?: PendingMedia[]
 }
 
 export interface Project {

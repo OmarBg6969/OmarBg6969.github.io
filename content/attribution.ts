@@ -70,14 +70,26 @@ export function attributionLine(project: Project, locale: Locale): string | unde
 
   if (!producer) return roles.length > 0 ? t.contributed('Omar Bougamha', roles) : undefined
 
-  // Photography has no media grouping of its own; the count sentence is only
-  // written for video, where "two episodes" is a fact a reader needs.
+  /*
+   * Photography has no media grouping of its own; the count sentence is only
+   * written for video, where "two episodes" is a fact a reader needs.
+   *
+   * Three shapes, because conflating them misattributes the work: a channel
+   * that produced and published its own programme, a production company that
+   * made something for a named brand, and a client who commissioned Omar with
+   * no production company in between.
+   */
+  const client = project.credits?.client
   const origin =
     project.contentKind === 'photography' || count === 0
       ? undefined
-      : producer.kind === 'production'
-        ? t.producedBy(count, groupingOf(project), producer.name)
-        : t.commissionedBy(count, groupingOf(project), producer.name)
+      : producer.kind !== 'production'
+        ? t.commissionedBy(count, groupingOf(project), producer.name)
+        : client
+          ? t.producedFor(count, groupingOf(project), producer.name, client)
+          : project.credits?.productionPublished
+            ? t.producedAndPublishedBy(count, groupingOf(project), producer.name)
+            : t.producedBy(count, groupingOf(project), producer.name)
 
   const contribution = roles.length > 0 ? t.contributed('Omar Bougamha', roles) : undefined
   return [origin, contribution].filter(Boolean).join(' ') || undefined
@@ -99,19 +111,23 @@ export function structuredCredits(project: Project, locale: Locale): Record<stri
     return { creator: person, ...(roles.length > 0 ? { creditText: roles.join(', ') } : {}) }
   }
 
+  const client = project.credits?.client
   return {
     contributor: {
       ...person,
       ...(roles.length > 0 ? { jobTitle: roles.join(', ') } : {}),
     },
     ...(producer?.kind === 'production'
-      ? {
-          producer: { '@type': 'Organization', name: producer.name },
-          publisher: { '@type': 'Organization', name: producer.name },
-        }
+      ? { producer: { '@type': 'Organization', name: producer.name } }
       : {}),
-    ...(producer?.kind === 'client'
-      ? { sponsor: { '@type': 'Organization', name: producer.name } }
+    /*
+     * `publisher` is only claimed for a channel that both made and published
+     * the work. A production company that made an advertisement for a brand did
+     * not publish it, and saying so would be an invented fact.
+     */
+    ...(producer?.kind === 'production' && !client && project.credits?.productionPublished
+      ? { publisher: { '@type': 'Organization', name: producer.name } }
       : {}),
+    ...(client ? { sponsor: { '@type': 'Organization', name: client } } : {}),
   }
 }

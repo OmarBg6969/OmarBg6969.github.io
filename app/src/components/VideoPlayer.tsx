@@ -63,13 +63,13 @@ export function VideoPlayer({ video, locale, title, className }: Props) {
 
   return (
     <div className={['player', className].filter(Boolean).join(' ')} ref={frameRef}>
-      <div className="player__frame" style={{ aspectRatio: ratio }}>
+      <div className="player__frame" data-aspect={video.aspect} style={{ aspectRatio: ratio }}>
         {!activated && (
           <>
             <Image
               image={video.poster}
               locale={locale}
-              sizeKey={video.aspect === '9:16' ? 'stage' : 'full'}
+              sizeKey={video.aspect === '16:9' || video.aspect === '1:1' ? 'player' : 'playerTall'}
               cover
               className="player__poster"
             />

@@ -124,7 +124,11 @@ export const fr: Dictionary = {
       'Ce projet n’a pas encore été rédigé en français. Les informations vérifiées sont affichées telles quelles.',
     attribution: {
       producedBy: (n: number, grouping: MediaGrouping, producer: string) =>
+        `${count(grouping, n)} ${noun(grouping, n)} ${agree(grouping, n, 'produit')} par ${producer}.`,
+      producedAndPublishedBy: (n: number, grouping: MediaGrouping, producer: string) =>
         `${count(grouping, n)} ${noun(grouping, n)} ${agree(grouping, n, 'produit')} et ${agree(grouping, n, 'publié')} par ${producer}.`,
+      producedFor: (n: number, grouping: MediaGrouping, producer: string, client: string) =>
+        `${count(grouping, n)} ${noun(grouping, n)} ${agree(grouping, n, 'produit')} par ${producer} pour ${client}.`,
       commissionedBy: (n: number, grouping: MediaGrouping, client: string) =>
         `${count(grouping, n)} ${noun(grouping, n)} ${agree(grouping, n, 'commandé')} par ${client}.`,
       contributed: (name: string, roles: string[]) => `${name} a assuré ${list(roles)}.`,
@@ -140,6 +144,7 @@ export const fr: Dictionary = {
       camera: 'Caméra',
       lens: 'Optique',
       lighting: 'Éclairage',
+      stabilisation: 'Stabilisateur',
       audio: 'Son',
       editing: 'Montage',
       credits: 'Crédits',
