@@ -94,7 +94,7 @@ describe('pages render at their routes', () => {
   it('renders a category page with one h1 and its projects', () => {
     at('/work/16-9')
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByText('HADRA Podcast')).toBeTruthy()
+    expect(screen.getByText('HADRA PODCAST')).toBeTruthy()
   })
 
   it('renders a project page with the selected piece’s own metadata', () => {
@@ -141,45 +141,149 @@ describe('pages render at their routes', () => {
   })
 })
 
-describe('multi-video selection', () => {
-  it('shows a numbered selector with one entry per piece', () => {
+describe('the playlist inside a multi-video project', () => {
+  /*
+   * The playlist is the correction these tests were written for: a visitor who
+   * lands on a five-episode project must be told that from the first screen,
+   * and every entry must carry the title the episode was actually published
+   * under rather than a generated "Episode 2".
+   */
+  const playlist = () => screen.getByRole('list', { name: /episodes in this project/i })
+
+  it('names what the project holds, with the count', () => {
     at('/work/hadra-podcast')
-    const list = screen.getByRole('list', { name: /select a piece/i })
-    expect(within(list).getAllByRole('button')).toHaveLength(5)
+    expect(screen.getByText('Episodes · 5')).toBeTruthy()
+  })
+
+  it('counts episodes rather than "pieces"', () => {
+    at('/work/16-9')
+    expect(screen.getByText('5 episodes')).toBeTruthy()
+    expect(screen.queryByText(/pieces/i)).toBeNull()
+  })
+
+  it('lists one entry per piece', () => {
+    at('/work/hadra-podcast')
+    expect(within(playlist()).getAllByRole('button')).toHaveLength(5)
+  })
+
+  it('shows each episode’s own published title in the list', () => {
+    at('/work/hadra-podcast')
+    const buttons = within(playlist()).getAllByRole('button')
+    expect(buttons[0]?.textContent).toContain(
+      'HADRA PODCAST #1 | تاثير قانون الشيكات الجديد على الاقتصاد في تونس | مع خلود التومي',
+    )
+    expect(buttons[2]?.textContent).toContain('HADRA PODCAST #3')
+  })
+
+  it('numbers the entries by what they are', () => {
+    at('/work/hadra-podcast')
+    expect(within(playlist()).getAllByRole('button')[0]?.textContent).toContain('EP 01')
+    at('/work/freesh-vertical')
+    const reels = screen.getByRole('list', { name: /reels in this project/i })
+    expect(within(reels).getAllByRole('button')[0]?.textContent).toContain('REEL 01')
   })
 
   it('marks the first piece current when no video is requested', () => {
     at('/work/hadra-podcast')
-    const list = screen.getByRole('list', { name: /select a piece/i })
-    const current = within(list)
+    const current = within(playlist())
       .getAllByRole('button')
       .filter((b) => b.getAttribute('aria-current') === 'true')
     expect(current).toHaveLength(1)
-    expect(current[0]?.textContent).toContain('Episode 1')
+    expect(current[0]?.textContent).toContain('EP 01')
   })
 
   it('honours a valid ?video= value', () => {
     at('/work/hadra-podcast?video=03')
-    const list = screen.getByRole('list', { name: /select a piece/i })
-    const current = within(list)
+    const current = within(playlist())
       .getAllByRole('button')
       .filter((b) => b.getAttribute('aria-current') === 'true')
-    expect(current[0]?.textContent).toContain('Episode 3')
+    expect(current[0]?.textContent).toContain('HADRA PODCAST #3')
   })
 
   it('falls back to the first piece for an invalid ?video= value', () => {
     at('/work/hadra-podcast?video=does-not-exist')
-    const list = screen.getByRole('list', { name: /select a piece/i })
-    const current = within(list)
+    const current = within(playlist())
       .getAllByRole('button')
       .filter((b) => b.getAttribute('aria-current') === 'true')
     expect(current).toHaveLength(1)
-    expect(current[0]?.textContent).toContain('Episode 1')
+    expect(current[0]?.textContent).toContain('EP 01')
   })
 
-  it('shows no selector for a single-video project', () => {
+  it('shows no playlist for a single-video project', () => {
     at('/work/ram-fighting')
-    expect(screen.queryByRole('list', { name: /select a piece/i })).toBeNull()
+    expect(screen.queryByRole('list', { name: /in this project/i })).toBeNull()
+  })
+
+  it('states a single film’s published title exactly once', () => {
+    /*
+     * These films are published under the title the heading now shows, so the
+     * old low-contrast "Published as" line would only repeat it. The row still
+     * exists for a film whose published title differs from its project title.
+     */
+    at('/work/ram-fighting')
+    expect(screen.getAllByText('نطيح الأكباش - غرام و لا حرام ؟')).toHaveLength(1)
+    expect(screen.queryByText('Published as')).toBeNull()
+  })
+
+  it('does not repeat every published title under a playlist', () => {
+    // The redundant low-contrast "Published as" paragraph is only for the
+    // single-video case; the playlist already carries the titles.
+    at('/work/hadra-podcast')
+    expect(screen.queryByText('Published as')).toBeNull()
+  })
+})
+
+describe('official titles survive', () => {
+  it('leads a project page with the Arabic title and translates underneath', () => {
+    at('/work/tunisian-court-stories')
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.textContent).toBe('حكايات محاكم تونسية')
+    expect(heading.getAttribute('lang')).toBe('ar')
+    expect(heading.getAttribute('dir')).toBe('rtl')
+    expect(screen.getByText('Tunisian Court Stories')).toBeTruthy()
+  })
+
+  it('keeps the Arabic title primary on the French page too', () => {
+    at('/fr/work/tunisian-court-stories')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('حكايات محاكم تونسية')
+    expect(screen.getByText('Histoires de tribunaux tunisiens')).toBeTruthy()
+  })
+
+  it('carries the official title into the listing', () => {
+    at('/work/16-9')
+    expect(screen.getByText('حكايات محاكم تونسية')).toBeTruthy()
+    expect(screen.getByText('نطيح الأكباش - غرام و لا حرام ؟')).toBeTruthy()
+  })
+
+  it('does not print a translation that only restates the official title', () => {
+    at('/work/hadra-podcast')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('HADRA PODCAST')
+    expect(screen.queryByText('HADRA Podcast')).toBeNull()
+  })
+})
+
+describe('contribution is stated, not implied', () => {
+  it('says who produced the work and what Omar did', () => {
+    at('/work/tunisian-court-stories')
+    expect(
+      screen.getByText(
+        'Two episodes produced and published by Freesh. Omar Bougamha contributed camera and lighting.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('writes the same fact in French', () => {
+    at('/fr/work/tunisian-court-stories')
+    expect(
+      screen.getByText(
+        'Deux épisodes produits et publiés par Freesh. Omar Bougamha a assuré le cadrage et la lumière.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('names Omar the creator only of his own work', () => {
+    at('/work/drift')
+    expect(screen.getByText('A personal project. Photography by Omar Bougamha.')).toBeTruthy()
   })
 })
 

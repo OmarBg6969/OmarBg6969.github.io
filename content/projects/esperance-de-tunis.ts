@@ -1,4 +1,5 @@
 import type { Project } from '../types.ts'
+import { official } from '../title.ts'
 import { ROLE, youtube } from './_helpers.ts'
 
 /**
@@ -9,6 +10,7 @@ export const esperanceDeTunis: Project = {
   id: 'freesh-esperance-report',
   slug: 'esperance-de-tunis-report',
   status: 'published',
+  officialTitle: official('الحقيقة الكاملة حول حل الترجي التونسي و هبوطو للقسم الثاني'),
   title: {
     en: 'Espérance de Tunis — The Full Story',
     fr: 'Espérance de Tunis — toute l’histoire',
@@ -20,6 +22,8 @@ export const esperanceDeTunis: Project = {
   categories: ['16-9'],
   primaryCategory: '16-9',
   contentKind: 'video',
+  mediaGrouping: 'films',
+  authorship: 'contributor',
   credits: {
     production: 'Freesh',
     roles: [ROLE.camera, ROLE.lighting],

@@ -13,20 +13,30 @@ export function srcSet(image: ResponsiveImage): string {
 export const SIZES = {
   /** Full-bleed hero media. */
   full: '100vw',
-  /** Homepage selected-work entries: full width on a phone, ~two-thirds wide. */
-  feature: '(min-width: 1100px) 62vw, (min-width: 700px) 74vw, 94vw',
+  /**
+   * Homepage selected-work entries. Capped in pixels above the breakpoint
+   * where the composition itself is capped (~920px of media inside an 1120px
+   * entry), so a 4K screen does not pull a file twice the size it will show.
+   */
+  feature: '(min-width: 1200px) 900px, (min-width: 700px) 66vw, 94vw',
   /** Editorial index rows on /work/16-9. */
-  index: '(min-width: 1100px) 56vw, (min-width: 700px) 70vw, 94vw',
+  index: '(min-width: 1200px) 860px, (min-width: 700px) 62vw, 94vw',
   /** Portrait tiles on /work/9-16. */
-  vertical: '(min-width: 1100px) 24vw, (min-width: 700px) 38vw, 68vw',
+  vertical: '(min-width: 1100px) 300px, (min-width: 700px) 34vw, 62vw',
+  /** Playlist thumbnails beside the player. */
+  thumb: '(min-width: 1040px) 140px, 200px',
   /** Photography gallery, two to three across. */
   gallery: '(min-width: 1100px) 44vw, (min-width: 700px) 48vw, 94vw',
   /** Small preview stage on the homepage format selector. */
   stage: '(min-width: 1100px) 40vw, 80vw',
   /** Lightbox. */
   lightbox: '(min-width: 1100px) 88vw, 100vw',
-  /** The portrait. */
-  portrait: '(min-width: 1100px) 34vw, (min-width: 700px) 46vw, 72vw',
+  /**
+   * The portrait. It is deliberately a supporting element, so these are the
+   * real rendered widths from home.css — not a fraction of the viewport.
+   */
+  portrait:
+    '(min-width: 1440px) 340px, (min-width: 1100px) 300px, (min-width: 700px) 260px, (min-width: 400px) 210px, 190px',
 } as const
 
 export type SizeKey = keyof typeof SIZES

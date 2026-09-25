@@ -28,7 +28,7 @@ export function buildRows(
   const candidates: [string, string | undefined][] = [
     [t.project.fields.client, credits?.client],
     [t.project.fields.production, credits?.production],
-    [t.project.fields.role, join(credits?.roles?.map((r) => r[locale]))],
+    [t.project.fields.role, join(credits?.roles?.map((r) => r.label[locale]))],
     [t.project.fields.year, extra.year ? String(extra.year) : undefined],
     [t.project.fields.format, extra.format],
     [t.project.fields.camera, join(credits?.camera)],

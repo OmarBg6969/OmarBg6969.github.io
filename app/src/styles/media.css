@@ -63,11 +63,11 @@ picture {
   }
 
   .hero__portrait {
-    max-inline-size: 260px;
+    max-inline-size: 200px;
   }
 
   .verticals__media {
-    max-inline-size: 46%;
+    max-inline-size: 42%;
   }
 
   .lightbox__figure img {
@@ -75,11 +75,3 @@ picture {
   }
 }
 
-/* Nothing on the page may scroll sideways; media that would is contained. */
-.player__frame,
-.index__media,
-.card__media,
-.verticals__media,
-.feature__media {
-  max-inline-size: 100%;
-}

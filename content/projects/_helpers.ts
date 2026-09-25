@@ -5,11 +5,14 @@
  * media manifest.
  */
 import { mediaManifest, type MediaKey } from '../media-manifest.ts'
+import { official } from '../title.ts'
 import type {
   Localized,
   LocalizedOptional,
+  OfficialTitle,
   PhotoMedia,
   ResponsiveImage,
+  Role,
   VideoMedia,
 } from '../types.ts'
 
@@ -39,8 +42,11 @@ interface YoutubeInput {
   videoId: string
   posterKey: MediaKey
   posterAlt: Localized
-  /** The title exactly as published on YouTube, in its own script. */
-  originalTitle: string
+  /**
+   * The title exactly as published on YouTube, in its own script. Pass the
+   * string and the script is detected; pass an object to state it yourself.
+   */
+  originalTitle: string | OfficialTitle
   label?: LocalizedOptional
   credits?: VideoMedia['credits']
 }
@@ -54,7 +60,8 @@ export function youtube(input: YoutubeInput): VideoMedia {
     watchUrl: 'https://www.youtube.com/watch?v=' + input.videoId,
     aspect: '16:9',
     poster: img(input.posterKey, input.posterAlt),
-    originalTitle: input.originalTitle,
+    originalTitle:
+      typeof input.originalTitle === 'string' ? official(input.originalTitle) : input.originalTitle,
     ...(input.label ? { label: input.label } : {}),
     ...(input.credits ? { credits: input.credits } : {}),
   }
@@ -85,10 +92,28 @@ export function reel(input: ReelInput): VideoMedia {
   }
 }
 
-/** Roles Omar performed, written once so they read identically everywhere. */
+/**
+ * Roles Omar performed, written once so they read identically everywhere.
+ *
+ * Each role carries two forms. `label` heads a metadata row; `phrase` is the
+ * same role written to sit inside a sentence, which French needs articles for
+ * and English does not.
+ */
 export const ROLE = {
-  camera: { en: 'Camera', fr: 'Cadrage' },
-  lighting: { en: 'Lighting', fr: 'Lumière' },
-  editing: { en: 'Editing & grading', fr: 'Montage & étalonnage' },
-  photography: { en: 'Photography', fr: 'Photographie' },
-} satisfies Record<string, Localized>
+  camera: {
+    label: { en: 'Camera', fr: 'Cadrage' },
+    phrase: { en: 'camera', fr: 'le cadrage' },
+  },
+  lighting: {
+    label: { en: 'Lighting', fr: 'Lumière' },
+    phrase: { en: 'lighting', fr: 'la lumière' },
+  },
+  editing: {
+    label: { en: 'Editing & grading', fr: 'Montage & étalonnage' },
+    phrase: { en: 'editing', fr: 'le montage' },
+  },
+  photography: {
+    label: { en: 'Photography', fr: 'Photographie' },
+    phrase: { en: 'photography', fr: 'la photographie' },
+  },
+} satisfies Record<string, Role>

@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 
-import { findProject, siblings } from '@content/projects/index.ts'
+import { attributionLine, eyebrow, structuredCredits } from '@content/attribution.ts'
+import { findProject, mediaGroupingOf, siblings } from '@content/projects/index.ts'
 import { SITE_URL, identity, seo } from '@content/site.config.ts'
+import { sameName, titleAttrs } from '@content/title.ts'
 import type { PhotoMedia, Project, VideoMedia } from '@content/types.ts'
 import { Image } from '@/components/Image.tsx'
 import { Lightbox } from '@/components/Lightbox.tsx'
+import { MediaPlaylist } from '@/components/MediaPlaylist.tsx'
 import { ProjectMeta, buildRows } from '@/components/ProjectMeta.tsx'
+import { ProjectTitle, projectTitle, projectTitleText } from '@/components/ProjectTitle.tsx'
 import { VideoPlayer } from '@/components/VideoPlayer.tsx'
 import { useHead } from '@/lib/head.tsx'
 import { pickOptional, text, useLocale } from '@/lib/locale.tsx'
@@ -22,75 +26,47 @@ const FORMAT_LABEL: Record<VideoMedia['aspect'], string> = {
 }
 
 /**
- * Video side of a project.
+ * The player, and only the player.
  *
- * One video plays on its own. Several get a visible numbered selector;
- * switching tears the previous player down (VideoPlayer resets on id change),
- * swaps the poster, and records the choice in `?video=` so a specific piece can
- * be linked. An unknown or out-of-range value falls back to the first piece
- * rather than rendering nothing.
+ * Which piece is playing is decided above and arrives as `video`; the list of
+ * pieces lives in `MediaPlaylist`, which sits beside the player on a wide
+ * screen and above it on a phone. Switching tears the previous player down
+ * (`key` on the id) and swaps the poster.
+ *
+ * The heading under the player names the piece that is actually playing, in
+ * the script it was published in, so the complete title is always available
+ * even when the playlist had to clamp it to two lines.
  */
 function VideoSection({
-  project,
-  videos,
-  index,
-  onSelect,
+  video,
+  accessibleTitle,
+  activeLabel,
+  showTitle,
 }: {
-  project: Project
-  videos: VideoMedia[]
-  index: number
-  onSelect: (video: VideoMedia, index: number) => void
+  video: VideoMedia
+  accessibleTitle: string
+  activeLabel?: string
+  showTitle: boolean
 }) {
   const { locale, t } = useLocale()
-
-  const video = videos[index]
-  if (!video) return null
-
-  const title = text(project.title, locale) ?? project.slug
-  const label = text(video.label, locale)
-  const accessibleTitle = label ? `${title} — ${label}` : title
+  const attrs = video.originalTitle ? titleAttrs(video.originalTitle) : undefined
 
   return (
-    <section className="project__video" aria-label={t.project.selectPiece}>
+    <section className="project__video" aria-label={t.project.details}>
       <VideoPlayer key={video.id} video={video} locale={locale} title={accessibleTitle} />
 
-      {videos.length > 1 && (
-        <>
-          <p className="u-label project__selector-label" id="piece-selector">
-            {t.project.selectPiece}
-          </p>
-          <ul className="selector" aria-labelledby="piece-selector">
-            {videos.map((item, i) => {
-              const itemLabel = text(item.label, locale)
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    className="selector__item"
-                    aria-current={i === index ? 'true' : undefined}
-                    onClick={() => onSelect(item, i)}
-                  >
-                    <span className="u-label selector__index">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="selector__label">
-                      {itemLabel ?? `${t.project.piece} ${String(i + 1).padStart(2, '0')}`}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </>
-      )}
-
-      {video.originalTitle && (
-        <p className="project__original">
-          <span className="u-label">{t.project.fields.originalTitle}</span>{' '}
-          <span className="project__original-text" dir="auto" lang="ar">
-            {video.originalTitle}
-          </span>
-        </p>
+      {showTitle && video.originalTitle && (
+        <div className="project__now">
+          <h2
+            className="project__now-title"
+            lang={attrs?.lang}
+            dir={attrs?.dir}
+            data-script={attrs?.dir === 'rtl' ? 'rtl' : undefined}
+          >
+            {video.originalTitle.text}
+          </h2>
+          {activeLabel && <p className="project__now-translation">{activeLabel}</p>}
+        </div>
       )}
     </section>
   )
@@ -188,14 +164,16 @@ function ProjectView({ project }: { project: Project }) {
   const [params, setParams] = useSearchParams()
   const reveal = useReveal<HTMLDivElement>()
 
+  const title = projectTitle(project, locale)
+  const flatName = projectTitleText(project, locale)
   const titleValue = pickOptional(project.title, locale)
   const descriptionValue = pickOptional(project.description, locale)
-  const title = titleValue?.text ?? project.slug
   const videos = project.videos ?? []
   const gallery = project.gallery ?? []
   const { previous, next } = siblings(project)
   const category = t.categories[project.primaryCategory]
   const cover = videos[0]?.poster ?? gallery[0]?.image
+  const grouping = mediaGroupingOf(project)
 
   // An invalid or missing ?video= falls back to the first piece rather than
   // rendering nothing.
@@ -203,6 +181,7 @@ function ProjectView({ project }: { project: Project }) {
   const requestedIndex = videos.findIndex((v) => v.id === requested)
   const activeIndex = requestedIndex >= 0 ? requestedIndex : 0
   const activeVideo = videos[activeIndex]
+  const activeLabel = text(activeVideo?.label, locale)
 
   const selectVideo = (next: VideoMedia, nextIndex: number) => {
     const search = new URLSearchParams(params)
@@ -232,18 +211,37 @@ function ProjectView({ project }: { project: Project }) {
 
   const isPartialFrench = locale === 'fr' && (titleValue?.isFallback || descriptionValue?.isFallback)
 
+  /*
+   * Authorship, not ownership. Most of this work belongs to the company that
+   * produced it, with Omar credited for named technical roles.
+   * `structuredCredits` decides which of the two this is from the recorded
+   * credits, so no project can silently claim a programme someone else made.
+   */
+  const credits = structuredCredits(project, locale)
+  const accessibleTitle = activeVideo?.originalTitle
+    ? `${flatName} — ${activeVideo.originalTitle.text}`
+    : flatName
+
+  /*
+   * A single-film project is usually published under the film's own title, and
+   * the heading is already showing it. The "Published as" row only earns its
+   * place when it says something the heading does not.
+   */
+  const showPublishedRow =
+    videos.length === 1 &&
+    activeVideo?.originalTitle !== undefined &&
+    !sameName(activeVideo.originalTitle.text, title.primary)
+
   const jsonLd: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
-      name: title,
+      name: title.primary,
+      ...(title.secondary ? { alternateName: title.secondary } : {}),
       url: absolute(SITE_URL, pathname),
       inLanguage: locale,
-      creator: { '@type': 'Person', name: identity.name },
+      ...credits,
       ...(descriptionValue ? { description: descriptionValue.text } : {}),
-      ...(project.credits?.production
-        ? { producer: { '@type': 'Organization', name: project.credits.production } }
-        : {}),
     },
   ]
 
@@ -253,8 +251,9 @@ function ProjectView({ project }: { project: Project }) {
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
-      name: video.originalTitle ?? title,
+      name: video.originalTitle?.text ?? title.primary,
       thumbnailUrl: absolute(SITE_URL, video.poster.fallback),
+      ...credits,
       ...(video.watchUrl ? { url: video.watchUrl } : {}),
       ...(video.durationSeconds ? { duration: `PT${video.durationSeconds}S` } : {}),
     })
@@ -270,9 +269,11 @@ function ProjectView({ project }: { project: Project }) {
     })
   }
 
+  const attribution = attributionLine(project, locale)
+
   useHead({
-    title: `${title} — ${identity.name}`,
-    description: descriptionValue?.text ?? seo.defaultDescription[locale],
+    title: `${flatName} — ${identity.name}`,
+    description: descriptionValue?.text ?? attribution ?? seo.defaultDescription[locale],
     pathname,
     locale,
     ogType: videos.length > 0 ? 'video.other' : 'article',
@@ -292,11 +293,24 @@ function ProjectView({ project }: { project: Project }) {
           </Link>
         </nav>
 
-        <h1 className="project__title u-display">
-          <span className="ob-mask">
-            <span>{title}</span>
-          </span>
-        </h1>
+        <ProjectTitle
+          as="h1"
+          title={title}
+          className="title--project"
+          eyebrow={
+            <>
+              {project.titleRole === 'collection' && (
+                <>
+                  <span>{t.project.collection}</span>
+                  <span aria-hidden="true"> · </span>
+                </>
+              )}
+              {eyebrow(project, locale)}
+            </>
+          }
+        />
+
+        {attribution && <p className="project__attribution">{attribution}</p>}
 
         {descriptionValue && <p className="project__description">{descriptionValue.text}</p>}
 
@@ -307,25 +321,59 @@ function ProjectView({ project }: { project: Project }) {
         )}
       </div>
 
+      {/*
+        Three blocks, in mobile reading order: what is in the project, the
+        player, then the details of the piece playing. On a wide screen the grid
+        puts the player on the left and stacks the list and the details beside
+        it — see project.css.
+      */}
       <div className="u-container project__body">
-        {/* Media leads. Information sits beside it on a wide screen and stacks
-            beneath it when there is not room for both. */}
-        <div className="project__main">
-          {videos.length > 0 && (
-            <VideoSection
-              project={project}
+        {videos.length > 1 && (
+          <div className="project__playlist">
+            <MediaPlaylist
               videos={videos}
+              grouping={grouping}
               index={activeIndex}
+              locale={locale}
               onSelect={selectVideo}
+            />
+          </div>
+        )}
+
+        <div className="project__main">
+          {activeVideo && (
+            <VideoSection
+              video={activeVideo}
+              accessibleTitle={accessibleTitle}
+              {...(activeLabel ? { activeLabel } : {})}
+              showTitle={videos.length > 1}
             />
           )}
           {gallery.length > 0 && <GallerySection gallery={gallery} />}
         </div>
 
-        {rows.length > 0 && (
+        {(rows.length > 0 || showPublishedRow) && (
           <aside className="project__aside" aria-label={t.project.details}>
             <h2 className="u-label project__aside-title">{t.project.details}</h2>
             <ProjectMeta rows={rows} />
+
+            {/* One video: there is no playlist to carry the published title,
+                so it stays here as a compact row. */}
+            {showPublishedRow && activeVideo?.originalTitle && (
+              <p className="project__original">
+                <span className="u-label">{t.project.fields.originalTitle}</span>{' '}
+                <span
+                  className="project__original-text"
+                  lang={titleAttrs(activeVideo.originalTitle).lang}
+                  dir={titleAttrs(activeVideo.originalTitle).dir}
+                  data-script={
+                    titleAttrs(activeVideo.originalTitle).dir === 'rtl' ? 'rtl' : undefined
+                  }
+                >
+                  {activeVideo.originalTitle.text}
+                </span>
+              </p>
+            )}
           </aside>
         )}
       </div>
@@ -335,9 +383,12 @@ function ProjectView({ project }: { project: Project }) {
           {previous ? (
             <Link className="project__pager-link" to={path.project(locale, previous.slug)}>
               <span className="u-label">{t.work.previousProject}</span>
-              <span className="project__pager-title u-display">
-                {text(previous.title, locale) ?? previous.slug}
-              </span>
+              <ProjectTitle
+                as="span"
+                title={projectTitle(previous, locale)}
+                className="title--pager"
+                primaryOnly
+              />
             </Link>
           ) : (
             <span />
@@ -348,9 +399,12 @@ function ProjectView({ project }: { project: Project }) {
               to={path.project(locale, next.slug)}
             >
               <span className="u-label">{t.work.nextProject}</span>
-              <span className="project__pager-title u-display">
-                {text(next.title, locale) ?? next.slug}
-              </span>
+              <ProjectTitle
+                as="span"
+                title={projectTitle(next, locale)}
+                className="title--pager"
+                primaryOnly
+              />
             </Link>
           )}
         </nav>

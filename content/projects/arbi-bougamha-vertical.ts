@@ -23,6 +23,7 @@ export const arbiBougamhaVertical: Project = {
     en: 'Arbi Bougamha — Vertical Films',
     fr: 'Arbi Bougamha — Films verticaux',
   },
+  titleRole: 'collection',
   description: {
     en: 'Two pieces to camera, lit with a single umbrella and shot on a phone.',
     fr: 'Deux prises de parole face caméra, éclairées avec un seul parapluie et tournées au téléphone.',
@@ -30,6 +31,8 @@ export const arbiBougamhaVertical: Project = {
   categories: ['9-16'],
   primaryCategory: '9-16',
   contentKind: 'video',
+  mediaGrouping: 'reels',
+  authorship: 'contributor',
   credits: {
     production: 'Arbi Bougamha',
     roles: [ROLE.camera, ROLE.lighting],

@@ -1,4 +1,5 @@
 import type { Project } from '../types.ts'
+import { official } from '../title.ts'
 import { ROLE, youtube } from './_helpers.ts'
 
 /**
@@ -9,6 +10,7 @@ export const ramFighting: Project = {
   id: 'freesh-ram-fighting',
   slug: 'ram-fighting',
   status: 'published',
+  officialTitle: official('نطيح الأكباش - غرام و لا حرام ؟'),
   title: {
     en: 'Ram Fighting — Passion or Sin?',
     fr: 'Combats de béliers — passion ou péché ?',
@@ -20,6 +22,8 @@ export const ramFighting: Project = {
   categories: ['16-9'],
   primaryCategory: '16-9',
   contentKind: 'video',
+  mediaGrouping: 'films',
+  authorship: 'contributor',
   credits: {
     production: 'Freesh',
     roles: [ROLE.camera, ROLE.lighting],

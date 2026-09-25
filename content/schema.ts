@@ -25,10 +25,19 @@ const responsiveImage = z.object({
   alt: localized,
 })
 
+/** A published name, plus the script it is written in. Never translated. */
+const officialTitle = z.object({
+  text: nonEmpty,
+  lang: nonEmpty.optional(),
+  dir: z.enum(['ltr', 'rtl']).optional(),
+})
+
+const role = z.object({ label: localized, phrase: localized })
+
 const credits = z.object({
   client: nonEmpty.optional(),
   production: nonEmpty.optional(),
-  roles: z.array(localized).min(1).optional(),
+  roles: z.array(role).min(1).optional(),
   camera: z.array(nonEmpty).min(1).optional(),
   lens: z.array(nonEmpty).min(1).optional(),
   lighting: z.array(nonEmpty).min(1).optional(),
@@ -47,7 +56,7 @@ const videoMedia = z.object({
   poster: responsiveImage,
   preview: nonEmpty.optional(),
   label: localizedOptional.optional(),
-  originalTitle: nonEmpty.optional(),
+  originalTitle: officialTitle.optional(),
   durationSeconds: z.number().positive().optional(),
   credits: credits.optional(),
 }).refine(
@@ -75,13 +84,17 @@ export const projectSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   slug: z.string().regex(/^[a-z0-9-]+$/, 'slugs form /work/:slug and must be url-safe'),
   status: z.enum(['draft', 'published', 'archived']),
+  officialTitle: officialTitle.optional(),
   title: localizedOptional,
+  titleRole: z.literal('collection').optional(),
   description: localizedOptional.optional(),
   categories: z.array(z.enum(['16-9', '9-16', 'photography'])).min(1),
   primaryCategory: z.enum(['16-9', '9-16', 'photography']),
   contentKind: z.enum(['video', 'photography', 'mixed']),
+  mediaGrouping: z.enum(['episodes', 'videos', 'reels', 'films']).optional(),
   videos: z.array(videoMedia).min(1).optional(),
   gallery: z.array(photoMedia).min(1).optional(),
+  authorship: z.enum(['creator', 'contributor']).optional(),
   credits: credits.optional(),
   year: z.number().int().min(2000).max(2100).optional(),
   featured: z.boolean().optional(),
@@ -122,6 +135,24 @@ export const publishedProjectSchema = projectSchema.superRefine((p, ctx) => {
       ctx.addIssue({ code: 'custom', path: ['videos'], message: `duplicate media id "${id}"` })
     }
     seen.add(id)
+  }
+
+  if (videos.length > 1 && !p.mediaGrouping) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['mediaGrouping'],
+      message:
+        'a project with several videos must say what they are: episodes, videos, reels or films',
+    })
+  }
+
+  if (p.authorship === 'creator' && (p.credits?.production || p.credits?.client)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['authorship'],
+      message:
+        'a project credited to a production or a client cannot also name Omar as its creator — use "contributor"',
+    })
   }
 
   for (const v of videos) {

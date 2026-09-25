@@ -1,4 +1,5 @@
 import type { Project } from '../types.ts'
+import { official } from '../title.ts'
 import { ROLE, youtube } from './_helpers.ts'
 
 /**
@@ -21,17 +22,21 @@ export const hadraPodcast: Project = {
   id: 'freesh-hadra-podcast',
   slug: 'hadra-podcast',
   status: 'published',
+  /* Published under this name on the Freesh channel, in Latin script. */
+  officialTitle: official('HADRA PODCAST'),
   title: {
     en: 'HADRA Podcast',
     fr: 'HADRA Podcast',
   },
   description: {
-    en: 'A Tunisian interview podcast on economics, law and public life. Five episodes across two seasons, shot on a three-camera set-up.',
-    fr: 'Un podcast d’entretiens tunisien consacré à l’économie, au droit et à la vie publique. Cinq épisodes sur deux saisons, tournés à trois caméras.',
+    en: 'An interview podcast, recorded on a three-camera set-up across two seasons.',
+    fr: 'Un podcast d’entretiens, enregistré à trois caméras sur deux saisons.',
   },
   categories: ['16-9'],
   primaryCategory: '16-9',
   contentKind: 'video',
+  mediaGrouping: 'episodes',
+  authorship: 'contributor',
   credits: {
     production: 'Freesh',
     roles: [ROLE.camera, ROLE.lighting, ROLE.editing],
@@ -50,8 +55,8 @@ export const hadraPodcast: Project = {
       originalTitle:
         'HADRA PODCAST #1 | تاثير قانون الشيكات الجديد على الاقتصاد في تونس | مع خلود التومي',
       label: {
-        en: 'Episode 1 — The new cheque law and the Tunisian economy',
-        fr: 'Épisode 1 — La nouvelle loi sur les chèques et l’économie tunisienne',
+        en: 'The new cheque law and the Tunisian economy',
+        fr: 'La nouvelle loi sur les chèques et l’économie tunisienne',
       },
       credits: { ...THREE_CAMERA, roles: [ROLE.camera, ROLE.lighting, ROLE.editing] },
     }),
@@ -66,8 +71,8 @@ export const hadraPodcast: Project = {
       originalTitle:
         'HADRA PODCAST #2 | شنوا بش يأثر تنقيح مجلّة الشغل على الاقتصاد في تونس ؟| مع كريم الطرابلسي',
       label: {
-        en: 'Episode 2 — Reforming the labour code',
-        fr: 'Épisode 2 — La révision du code du travail',
+        en: 'Reforming the labour code',
+        fr: 'La révision du code du travail',
       },
       credits: { ...THREE_CAMERA, roles: [ROLE.camera, ROLE.lighting, ROLE.editing] },
     }),
@@ -81,8 +86,8 @@ export const hadraPodcast: Project = {
       },
       originalTitle: 'HADRA PODCAST #3 | المحكمة الدستورية في تونس | مع منى كريم',
       label: {
-        en: 'Episode 3 — The Constitutional Court in Tunisia',
-        fr: 'Épisode 3 — La Cour constitutionnelle en Tunisie',
+        en: 'The Constitutional Court in Tunisia',
+        fr: 'La Cour constitutionnelle en Tunisie',
       },
       credits: { ...THREE_CAMERA, roles: [ROLE.camera, ROLE.lighting] },
     }),
@@ -96,8 +101,8 @@ export const hadraPodcast: Project = {
       },
       originalTitle: 'HADRA PODCAST #4 | الشركات الأهلية في تونس | مع لطفي بن عيسى',
       label: {
-        en: 'Episode 4 — Community companies in Tunisia',
-        fr: 'Épisode 4 — Les sociétés communautaires en Tunisie',
+        en: 'Community companies in Tunisia',
+        fr: 'Les sociétés communautaires en Tunisie',
       },
       credits: { ...THREE_CAMERA, roles: [ROLE.camera, ROLE.lighting] },
     }),
@@ -112,8 +117,8 @@ export const hadraPodcast: Project = {
       originalTitle:
         'HADRA PODCAST S02 #1| الجامعة في تونس موش كيما تتوقعها | مع ريان بوعجاجة',
       label: {
-        en: 'Season 2, episode 1 — University in Tunisia',
-        fr: 'Saison 2, épisode 1 — L’université en Tunisie',
+        en: 'Season 2 — University in Tunisia',
+        fr: 'Saison 2 — L’université en Tunisie',
       },
       credits: { camera: ['3 × Sony A7III'], roles: [ROLE.camera, ROLE.lighting, ROLE.editing] },
     }),

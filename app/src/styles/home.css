@@ -4,13 +4,14 @@
 
 .hero {
   position: relative;
-  padding-block: clamp(var(--space-2xl), 6vh, var(--space-4xl)) var(--space-3xl);
+  padding-block: clamp(var(--space-xl), 4.5vh, var(--space-3xl)) var(--space-2xl);
 }
 
 .hero__inner {
   display: grid;
-  gap: var(--space-2xl);
+  gap: var(--space-xl);
   align-items: end;
+  justify-items: start;
 }
 
 .hero__name {
@@ -69,16 +70,51 @@
   margin-block-start: var(--space-xl);
 }
 
+/*
+ * The portrait is secondary to the name and the title, so it is sized in real
+ * pixels at every breakpoint rather than as a share of the viewport — a
+ * percentage is what let it grow to half a phone screen. Its proportions are
+ * untouched; only the frame gets smaller.
+ *
+ *   ≥1440px  340   ·  ≥1100px  300  ·  ≥700px  260
+ *   ≥400px   210   ·  below    190
+ *
+ * Keep these in step with SIZES.portrait in app/src/lib/media.ts.
+ */
 .hero__portrait {
   display: grid;
   gap: var(--space-xs);
   justify-items: start;
   inline-size: 100%;
-  max-inline-size: 460px;
+  max-inline-size: 190px;
   /* Tiny, capped pointer parallax; the variables default to zero and are only
      ever set on a large screen with a fine pointer. */
   translate: var(--depth-x, 0) var(--depth-y, 0);
   transition: translate 500ms var(--ease-out);
+}
+
+@media (min-width: 400px) {
+  .hero__portrait {
+    max-inline-size: 210px;
+  }
+}
+
+@media (min-width: 700px) {
+  .hero__portrait {
+    max-inline-size: 260px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero__portrait {
+    max-inline-size: 300px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero__portrait {
+    max-inline-size: 340px;
+  }
 }
 
 /* The frame keeps its shape whether or not the photograph arrives, so a slow
@@ -105,11 +141,15 @@
 }
 
 @media (min-width: 900px) {
+  /*
+   * The portrait column is sized by the portrait itself now, so the text keeps
+   * the width it needs and the hero is exactly as tall as its content — the old
+   * 72svh floor was padding an already complete composition.
+   */
   .hero__inner {
-    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-    gap: var(--space-4xl);
-    align-items: center;
-    min-block-size: 72svh;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3xl);
+    align-items: end;
   }
 
   .hero__portrait {
@@ -121,20 +161,26 @@
 
 .selected__list {
   display: grid;
-  gap: var(--space-4xl);
-  padding-block: var(--space-xl);
+  gap: var(--space-3xl);
+  padding-block: var(--space-lg);
 }
 
 .feature {
   --feature-span: 1;
 }
 
+/*
+ * One entry is one composition: media and title read together at a glance,
+ * with the next entry showing at the bottom of the screen. That is what the
+ * capped width buys — above roughly 1120px the title and the picture stop
+ * being one thing.
+ */
 .feature__link {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   text-decoration: none;
   padding-inline: var(--gutter);
-  inline-size: min(100%, var(--container));
+  inline-size: min(100%, var(--container-feature));
   margin-inline: auto;
 }
 
@@ -154,9 +200,18 @@
   scale: 1.02;
 }
 
-.feature__title {
-  font-size: var(--step-3);
-  margin-block: var(--space-2xs);
+.feature .title__primary {
+  font-size: var(--step-2);
+}
+
+.feature .title__secondary {
+  font-size: var(--step--1);
+}
+
+.feature__count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
 }
 
 .feature__index,
@@ -168,25 +223,33 @@
   /* Alternating width and alignment: an editorial rhythm rather than a row of
      identical cards, while every entry keeps one large click target. */
   .feature__link {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 250px);
-    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px);
+    gap: var(--space-lg);
     align-items: end;
   }
 
   .feature[data-side='right'] .feature__link {
-    grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+    grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
   }
 
   .feature[data-side='right'] .feature__media {
     order: 2;
   }
 
+  /* The variation is now inside the reading width rather than across the
+     screen, so the rhythm survives without any entry filling the viewport. */
   .feature:nth-child(3n + 2) .feature__link {
-    inline-size: min(100%, calc(var(--container) * 0.76));
+    inline-size: min(100%, calc(var(--container-feature) * 0.84));
   }
 
   .feature:nth-child(3n + 3) .feature__link {
-    inline-size: min(100%, calc(var(--container) * 0.88));
+    inline-size: min(100%, calc(var(--container-feature) * 0.93));
+  }
+
+  /* A portrait entry must not become a tower: the 9:16 frame is capped and the
+     composition stays landscape. */
+  .feature[data-format='9-16'] .feature__media {
+    max-inline-size: var(--media-tall);
   }
 }
 
@@ -203,7 +266,7 @@
 /* ---------- Format selector ---------- */
 
 .formats-section {
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-xl);
 }
 
 .formats {
@@ -362,24 +425,24 @@
 @media (min-width: 900px) {
   .formats {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    gap: var(--space-4xl);
+    gap: var(--space-3xl);
     align-items: center;
   }
 
   .stage {
-    min-block-size: 46svh;
+    min-block-size: 38svh;
   }
 
   .stage__media[data-aspect='16:9'] {
-    max-inline-size: 100%;
+    max-inline-size: min(100%, 560px);
   }
 
   .stage__media[data-aspect='9:16'] {
-    max-inline-size: 46%;
+    max-inline-size: var(--media-tall);
   }
 
   .stage__media[data-aspect='sheet'] {
-    max-inline-size: 88%;
+    max-inline-size: min(88%, 520px);
   }
 }
 

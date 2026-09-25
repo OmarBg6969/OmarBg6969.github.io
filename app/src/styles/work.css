@@ -1,5 +1,11 @@
 /** /work and the three category experiences. */
 
+/*
+ * Media inside a listing is capped independently of the page width: roughly
+ * 860–900px for a 16:9 frame and 300px for a 9:16 one. Those two numbers are
+ * what stop a single entry from filling a 1920px screen.
+ */
+
 .work__formats ul {
   display: flex;
   flex-wrap: wrap;
@@ -52,8 +58,12 @@
   scale: 1.03;
 }
 
-.card__title {
-  font-size: var(--step-2);
+.card .title__primary {
+  font-size: var(--step-1);
+}
+
+.card .title__secondary {
+  font-size: var(--step--1);
 }
 
 .card__meta {
@@ -76,7 +86,7 @@
 
 .index {
   display: grid;
-  gap: var(--space-3xl);
+  gap: var(--space-2xl);
   list-style: none;
   padding: 0;
   margin: 0 0 var(--space-2xl);
@@ -113,8 +123,12 @@
   scale: 1.025;
 }
 
-.index__title {
-  font-size: var(--step-3);
+.index .title__primary {
+  font-size: var(--step-2);
+}
+
+.index .title__secondary {
+  font-size: var(--step--1);
 }
 
 .index__facts {
@@ -130,22 +144,24 @@
 
 @media (min-width: 900px) {
   .index__link {
-    grid-template-columns: 3rem minmax(0, 1fr) minmax(190px, 18rem);
-    gap: var(--space-xl);
+    grid-template-columns: 2.75rem minmax(0, 1fr) minmax(180px, 16rem);
+    gap: var(--space-lg);
     align-items: start;
   }
 
-  /* Three scales, cycling, so the page has a rhythm without losing structure. */
+  /* Three scales, cycling, so the page has a rhythm without losing structure.
+     All three are measured against --media-wide, so even the largest row is a
+     frame on a page rather than a screen-width slab. */
   .index__row[data-scale='lg'] .index__media {
-    max-inline-size: 100%;
+    max-inline-size: min(100%, var(--media-wide));
   }
 
   .index__row[data-scale='md'] .index__media {
-    max-inline-size: 86%;
+    max-inline-size: min(100%, calc(var(--media-wide) * 0.86));
   }
 
   .index__row[data-scale='sm'] .index__media {
-    max-inline-size: 70%;
+    max-inline-size: min(100%, calc(var(--media-wide) * 0.72));
   }
 
   .index__row[data-side='b'] .index__media {
@@ -161,7 +177,7 @@
 
 .verticals {
   display: grid;
-  gap: var(--space-2xl);
+  gap: var(--space-xl);
   list-style: none;
   padding: 0;
   margin: 0 0 var(--space-2xl);
@@ -179,9 +195,9 @@
   background: var(--image-ground);
   border: var(--image-frame);
   aspect-ratio: 9 / 16;
-  /* On a phone the portrait frame gets room to breathe rather than filling
-     the full column edge to edge. */
-  max-inline-size: 72%;
+  /* A 9:16 frame gets very tall very quickly, so it is capped in pixels rather
+     than given a share of the column. */
+  max-inline-size: min(62%, 240px);
   margin-inline: auto;
 }
 
@@ -197,8 +213,12 @@
   text-align: center;
 }
 
-.verticals__title {
-  font-size: var(--step-2);
+.verticals .title__primary {
+  font-size: var(--step-1);
+}
+
+.verticals .title__secondary {
+  font-size: var(--step--1);
 }
 
 .verticals__note {
@@ -215,14 +235,19 @@
   }
 
   .verticals__media {
-    max-inline-size: 100%;
+    max-inline-size: min(100%, 260px);
   }
 }
 
 @media (min-width: 1100px) {
   .verticals {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2xl) var(--space-xl);
+    gap: var(--space-xl);
+  }
+
+  .verticals__media {
+    max-inline-size: min(100%, var(--media-tall));
+    margin-inline: 0;
   }
 
   .verticals__body {
@@ -238,7 +263,7 @@
 
 .shoots {
   display: grid;
-  gap: var(--space-4xl);
+  gap: var(--space-3xl);
   list-style: none;
   padding: 0;
   margin: 0 0 var(--space-2xl);
@@ -265,8 +290,8 @@
   scale: 1.02;
 }
 
-.shoots__title {
-  font-size: var(--step-3);
+.shoots .title__primary {
+  font-size: var(--step-2);
 }
 
 .shoots__note {
@@ -302,7 +327,11 @@
       'lead body'
       'lead strip';
     align-items: start;
-    gap: var(--space-xl);
+    gap: var(--space-lg);
+  }
+
+  .shoots__lead {
+    max-inline-size: min(100%, var(--media-wide));
   }
 
   .shoots__lead {

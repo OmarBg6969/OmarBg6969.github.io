@@ -19,6 +19,7 @@ export const selectedStills: Project = {
   slug: 'selected-stills',
   status: 'published',
   title: { en: 'Selected Stills', fr: 'Photographies choisies' },
+  titleRole: 'collection',
   description: {
     en: 'A personal selection: façades, corridors, a late sun, and the tools of the job.',
     fr: 'Une sélection personnelle : des façades, des couloirs, un soleil tardif et les outils du métier.',
@@ -26,6 +27,7 @@ export const selectedStills: Project = {
   categories: ['photography'],
   primaryCategory: 'photography',
   contentKind: 'photography',
+  authorship: 'creator',
   credits: {
     roles: [ROLE.photography],
   },

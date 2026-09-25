@@ -1,5 +1,10 @@
 # Editing the site
 
+> **Adding a new project?** Start with
+> **[ADDING-WORK.md](ADDING-WORK.md)** — it has a copy-paste form you can hand
+> straight to Claude Code, and you do not have to write any of the code below
+> yourself. This file is the reference for what that code means.
+
 Everything you will want to change lives in **`content/`**. You never need to
 open anything in `app/`.
 
@@ -52,6 +57,8 @@ export const boucheeFine: Project = {
   categories: ['16-9'],
   primaryCategory: '16-9',
   contentKind: 'video',
+  mediaGrouping: 'videos',         // episodes | videos | reels | films
+  authorship: 'contributor',       // 'creator' only for your own work
   credits: {
     client: 'Bouchée Fine',
     roles: [ROLE.camera, ROLE.lighting],
@@ -75,6 +82,43 @@ export const boucheeFine: Project = {
 }
 ```
 
+### If the work was published under its own name
+
+Give it an `officialTitle`. That name then leads every listing, heading, tab
+title and share card, and `title` becomes the translation underneath it:
+
+```ts
+import { official } from '../title.ts'
+
+  officialTitle: official('حكايات محاكم تونسية'),
+  title: {
+    en: 'Tunisian Court Stories',        // shown as a smaller second line
+    fr: 'Histoires de tribunaux tunisiens',
+  },
+```
+
+The script and reading direction are detected, so an Arabic title is rendered
+with `lang="ar"`, `dir="rtl"`, an Arabic font and its own line height —
+never inside the Latin display serif and never uppercased.
+
+Leave `officialTitle` out when the title is your own grouping label rather
+than a published name, and add `titleRole: 'collection'` to say so.
+
+### Who made it
+
+`authorship` decides both the visible credit line and what the page tells a
+search engine:
+
+| Value           | Means                                    | The page says                                              |
+| --------------- | ---------------------------------------- | ---------------------------------------------------------- |
+| `'contributor'` | Someone else's production you worked on | "Two episodes produced and published by Freesh. Omar Bougamha contributed camera and lighting." |
+| `'creator'`     | Your own work                           | "A personal project. Photography by Omar Bougamha."        |
+
+You do not write either sentence — both are built from `credits`,
+`mediaGrouping` and the number of pieces, in English and in French. A project
+that credits a `production` or a `client` cannot be marked `'creator'`;
+`npm run content:check` rejects it.
+
 **3. Register it** in `content/projects/index.ts`:
 
 ```ts
@@ -93,8 +137,12 @@ sitemap entry and the previous/next links all follow automatically.
 
 ## Add another film to an existing project
 
-Open that project's file and add one more entry to `videos`. The numbered
-selector appears on its own as soon as there is more than one.
+Open that project's file and add one more entry to `videos`. The playlist —
+`EPISODES · 3`, beside the player on a desktop and above it on a phone —
+appears on its own as soon as there is more than one, and each entry shows that
+video's own published title. Set `mediaGrouping` on the project so the
+playlist knows whether it is listing episodes, videos, reels or films;
+`npm run content:check` insists on it once there are two.
 
 ```ts
 videos: [

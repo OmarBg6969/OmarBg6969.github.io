@@ -1,4 +1,5 @@
 import type { Project } from '../types.ts'
+import { official } from '../title.ts'
 import { ROLE, youtube } from './_helpers.ts'
 
 /**
@@ -11,17 +12,21 @@ export const sosChildrensVillages: Project = {
   id: 'freesh-sos-villages',
   slug: 'sos-childrens-villages',
   status: 'published',
+  officialTitle: official('قرى أطفال SOS تونس ... شنيا الحالة وشنوا يستحقوا ؟'),
   title: {
     en: 'SOS Children’s Villages Tunisia',
     fr: 'Villages d’enfants SOS Tunisie',
   },
+  /* The contribution is stated by the credit line, so it is not repeated here. */
   description: {
-    en: 'A report on SOS Children’s Villages in Tunisia. Omar cut and graded the film.',
-    fr: 'Un reportage sur les villages d’enfants SOS en Tunisie. Omar en a assuré le montage et l’étalonnage.',
+    en: 'A report on SOS Children’s Villages in Tunisia.',
+    fr: 'Un reportage sur les villages d’enfants SOS en Tunisie.',
   },
   categories: ['16-9'],
   primaryCategory: '16-9',
   contentKind: 'video',
+  mediaGrouping: 'films',
+  authorship: 'contributor',
   credits: {
     production: 'Freesh',
     roles: [ROLE.editing],

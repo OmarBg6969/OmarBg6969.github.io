@@ -29,6 +29,7 @@ export const drift: Project = {
   categories: ['photography'],
   primaryCategory: 'photography',
   contentKind: 'photography',
+  authorship: 'creator',
   credits: {
     roles: [ROLE.photography],
   },

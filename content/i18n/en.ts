@@ -1,7 +1,31 @@
 /**
  * English UI strings. `fr.ts` must define exactly the same keys — a test
  * (tests/content.test.ts) fails the build if the two ever drift apart.
+ *
+ * Sentences that vary with a number, a list or a grammatical gender are written
+ * as functions, so each language owns its own grammar instead of assembling one
+ * language's word order out of fragments.
  */
+import type { MediaGrouping } from '../types.ts'
+
+/** Singular and plural of each grouping noun. */
+const GROUPING = {
+  episodes: ['episode', 'episodes'],
+  videos: ['video', 'videos'],
+  reels: ['reel', 'reels'],
+  films: ['film', 'films'],
+} satisfies Record<MediaGrouping, [string, string]>
+
+const noun = (grouping: MediaGrouping, n: number) => GROUPING[grouping][n === 1 ? 0 : 1]
+
+const Plural = (grouping: MediaGrouping) =>
+  GROUPING[grouping][1].replace(/^./, (c) => c.toUpperCase())
+
+const list = (values: string[]) =>
+  new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(values)
+
+const COUNT_WORD = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+
 export const en = {
   nav: {
     home: 'Home',
@@ -39,7 +63,8 @@ export const en = {
     lead: 'Video and photography, grouped by project.',
     formats: 'Formats',
     projectCount: (n: number) => (n === 1 ? '1 project' : `${n} projects`),
-    pieceCount: (n: number) => (n === 1 ? '1 piece' : `${n} pieces`),
+    /** "4 reels", "2 episodes" — what this project actually contains. */
+    mediaCount: (grouping: MediaGrouping, n: number) => `${n} ${noun(grouping, n)}`,
     photoCount: (n: number) => (n === 1 ? '1 photograph' : `${n} photographs`),
     empty: 'No published work in this category yet.',
     backToWork: 'Back to all work',
@@ -70,8 +95,19 @@ export const en = {
   },
   project: {
     details: 'Details',
-    selectPiece: 'Select a piece',
-    piece: 'Piece',
+    /** Playlist heading: "EPISODES · 2". */
+    playlistHeading: (grouping: MediaGrouping, n: number) => `${Plural(grouping)} · ${n}`,
+    /** Accessible name for the playlist itself. */
+    playlistLabel: (grouping: MediaGrouping) => `${Plural(grouping)} in this project`,
+    /** Short prefix on a playlist item: "EP 01", "REEL 03". */
+    itemPrefix: (grouping: MediaGrouping, n: number) => {
+      const short = grouping === 'episodes' ? 'EP' : noun(grouping, 1).toUpperCase()
+      return `${short} ${String(n).padStart(2, '0')}`
+    },
+    /** Hint that the mobile strip scrolls sideways. */
+    playlistScrollHint: 'Swipe for more',
+    nowPlaying: 'Now playing',
+    collection: 'Collection',
     watchOn: 'Watch on',
     watchOnYouTube: 'Watch on YouTube',
     watchOnVimeo: 'Watch on Vimeo',
@@ -82,6 +118,24 @@ export const en = {
     openGallery: 'Open gallery',
     partialTranslation:
       'This project has not been written in French yet. Verified details are shown as recorded.',
+    /**
+     * Who made the thing, and what Omar did on it. Built from the recorded
+     * credits rather than written by hand, so a new project cannot accidentally
+     * claim authorship of someone else's production.
+     */
+    attribution: {
+      /** "Two videos produced and published by Freesh." */
+      producedBy: (n: number, grouping: MediaGrouping, producer: string) =>
+        `${COUNT_WORD[n] ?? n} ${noun(grouping, n)} produced and published by ${producer}.`,
+      /** "One reel commissioned by Thabet Academy." */
+      commissionedBy: (n: number, grouping: MediaGrouping, client: string) =>
+        `${COUNT_WORD[n] ?? n} ${noun(grouping, n)} commissioned by ${client}.`,
+      /** "Omar Bougamha contributed camera and lighting." */
+      contributed: (name: string, roles: string[]) => `${name} contributed ${list(roles)}.`,
+      /** Omar's own work: "A personal project. Photography by Omar Bougamha." */
+      ownWork: (name: string, roles: string[]) =>
+        `A personal project. ${list(roles).replace(/^./, (c) => c.toUpperCase())} by ${name}.`,
+    },
     fields: {
       client: 'Client',
       production: 'Production',

@@ -44,17 +44,27 @@ Plus `/Gallery.html` and `/pas.html` as legacy redirects, `/sitemap.xml`
 
 ### Horizontal film (5)
 
-| Project | Pieces | Production | Omar's role |
-| --- | --- | --- | --- |
-| HADRA Podcast | 5 episodes | Freesh | Camera, lighting, editing (varies by episode) |
-| Tunisian Court Stories | 2 episodes | Freesh | Camera, lighting |
-| Ram Fighting — Passion or Sin? | 1 | Freesh | Camera, lighting |
-| Espérance de Tunis — The Full Story | 1 | Freesh | Camera, lighting |
-| SOS Children's Villages Tunisia | 1 | Freesh | Editing only |
+Titles are listed as they are published. Where that title is Arabic, the site
+shows it as the title and puts the translation underneath it.
 
-Every one of the ten videos was confirmed live on YouTube on 2026-09-24, and
-each project page shows the original published title verbatim under
-"Published as".
+| Published as | Also shown as | Contains | Production | Omar's role |
+| --- | --- | --- | --- | --- |
+| HADRA PODCAST | — | 5 episodes | Freesh | Camera, lighting, editing (varies by episode) |
+| حكايات محاكم تونسية | Tunisian Court Stories | 2 episodes | Freesh | Camera, lighting |
+| نطيح الأكباش - غرام و لا حرام ؟ | Ram Fighting — Passion or Sin? | 1 film | Freesh | Camera, lighting |
+| الحقيقة الكاملة حول حل الترجي التونسي و هبوطو للقسم الثاني | Espérance de Tunis — The Full Story | 1 film | Freesh | Camera, lighting |
+| قرى أطفال SOS تونس ... شنيا الحالة وشنوا يستحقوا ؟ | SOS Children's Villages Tunisia | 1 film | Freesh | Editing only |
+
+Every one of the ten videos was confirmed live on YouTube on 2026-09-24. Each
+episode's own published title appears in the project's playlist, and under the
+player while it is the one selected.
+
+**None of this work is presented as Omar's own.** Every project above is marked
+`authorship: 'contributor'`, which produces both the visible credit line
+("Two episodes produced and published by Freesh. Omar Bougamha contributed
+camera and lighting.") and the Schema.org record, where Freesh is the
+`producer` and `publisher` and Omar is a `contributor` with his roles.
+Only the two photography projects, which are his own, claim `creator`.
 
 ### Vertical film (3 projects, 7 films)
 
@@ -198,11 +208,15 @@ the first tap selects and opens the preview inline under that option, with a
 separate always-visible "Enter" link. No hidden gesture, and nothing essential
 revealed only by hover.
 
-**Multi-video projects** get a numbered selector. Switching tears the old player
-down, swaps the poster, and updates `?video=02` so a specific episode can be
-linked. **The metadata panel follows the selected piece** — so the podcast can
-say "3 × Sony A7III" on the episodes that used three without claiming it for the
-others. An invalid `?video=` value falls back to the first piece.
+**Multi-video projects** get a playlist, named for what it holds —
+`EPISODES · 5`, `REELS · 4` — carrying a thumbnail and the published title of
+every entry. It sits beside the player on a wide screen and **above** it on a
+phone, as a snapping horizontal strip, so nobody has to scroll past a whole
+player to discover that there are four more episodes. Switching tears the old
+player down, swaps the poster, and updates `?video=02` so a specific episode
+can be linked. **The metadata panel follows the selected entry** — so the
+podcast can say "3 × Sony A7III" on the episodes that used three without
+claiming it for the others. An invalid `?video=` value falls back to the first.
 
 **Unknown facts render nothing.** Not "Lens —", not "Coming soon" — the row does
 not exist. `npm run content:check` fails the build on an empty string where a

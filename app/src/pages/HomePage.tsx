@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
 
+import { producerOf } from '@content/attribution.ts'
 import {
   coverImage,
   featuredProjects,
-  pieceCount,
+  mediaCountLabel,
   publishedProjects,
 } from '@content/projects/index.ts'
 import { disciplines, identity, portrait, seo, showreel } from '@content/site.config.ts'
@@ -13,9 +14,10 @@ import { FormatSelector } from '@/components/FormatSelector.tsx'
 import { Image } from '@/components/Image.tsx'
 import { Intro } from '@/components/Intro.tsx'
 import { PreviewFrame } from '@/components/PreviewFrame.tsx'
+import { ProjectTitle, projectTitle } from '@/components/ProjectTitle.tsx'
 import { SectionHead } from '@/components/SectionHead.tsx'
 import { useHead } from '@/lib/head.tsx'
-import { useLocale, text } from '@/lib/locale.tsx'
+import { useLocale } from '@/lib/locale.tsx'
 import { usePointerDepth, useReveal } from '@/lib/motion.ts'
 import { path } from '@/lib/routes.ts'
 
@@ -76,12 +78,18 @@ function FeatureEntry({ project, index }: { project: Project; index: number }) {
   const reveal = useReveal<HTMLElement>()
   const cover = coverImage(project)
   const video = project.videos?.[0]
-  const title = text(project.title, locale) ?? project.slug
-  const count = pieceCount(project)
+  const title = projectTitle(project, locale)
+  const producer = producerOf(project)
   const category = t.categories[project.primaryCategory]
 
   return (
-    <article className="feature" ref={reveal} data-reveal="focus" data-side={index % 2 ? 'right' : 'left'}>
+    <article
+      className="feature"
+      ref={reveal}
+      data-reveal="focus"
+      data-format={project.primaryCategory}
+      data-side={index % 2 ? 'right' : 'left'}
+    >
       <Link className="feature__link" to={path.project(locale, project.slug)}>
         <div className="feature__media" data-kind={project.contentKind}>
           {video ? (
@@ -95,11 +103,17 @@ function FeatureEntry({ project, index }: { project: Project; index: number }) {
           <p className="u-label feature__index">
             {String(index + 1).padStart(2, '0')} — {category.label}
           </p>
-          <h3 className="feature__title u-display">{title}</h3>
+          <ProjectTitle as="h3" title={title} className="title--feature" />
+          {/* What it is and whose it is. The roles belong on the project
+              page, where there is room to read them. */}
           <p className="u-label feature__count">
-            {project.contentKind === 'photography'
-              ? t.work.photoCount(count)
-              : t.work.pieceCount(count)}
+            <span>{mediaCountLabel(project, t)}</span>
+            {producer && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span>{producer.name}</span>
+              </>
+            )}
           </p>
         </div>
       </Link>

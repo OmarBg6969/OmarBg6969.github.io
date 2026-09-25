@@ -1,4 +1,5 @@
 import type { Project } from '../types.ts'
+import { official } from '../title.ts'
 import { ROLE, youtube } from './_helpers.ts'
 
 /**
@@ -18,17 +19,24 @@ export const tunisianCourtStories: Project = {
   id: 'freesh-court-stories',
   slug: 'tunisian-court-stories',
   status: 'published',
+  /*
+   * The series is published under this Arabic title and nothing else. The
+   * English and French lines below are translations of it, never replacements.
+   */
+  officialTitle: official('حكايات محاكم تونسية'),
   title: {
     en: 'Tunisian Court Stories',
     fr: 'Histoires de tribunaux tunisiens',
   },
   description: {
-    en: 'A documentary series retelling real Tunisian court cases. Two episodes, shot and lit on location.',
-    fr: 'Une série documentaire qui raconte de véritables affaires judiciaires tunisiennes. Deux épisodes, cadrés et éclairés en décor réel.',
+    en: 'Two episodes, shot and lit on location.',
+    fr: 'Deux épisodes, cadrés et éclairés en décor réel.',
   },
   categories: ['16-9'],
   primaryCategory: '16-9',
   contentKind: 'video',
+  mediaGrouping: 'episodes',
+  authorship: 'contributor',
   credits: {
     production: 'Freesh',
     roles: [ROLE.camera, ROLE.lighting],
@@ -46,7 +54,6 @@ export const tunisianCourtStories: Project = {
         fr: 'Carton-titre du premier épisode d’Histoires de tribunaux tunisiens.',
       },
       originalTitle: 'حكايات محاكم تونسية EP1 - بوليس عمل كمين يخي توقف هو والمجرم؟',
-      label: { en: 'Episode 1', fr: 'Épisode 1' },
       credits: { ...SINGLE_CAMERA, roles: [ROLE.camera, ROLE.lighting] },
     }),
     youtube({
@@ -58,7 +65,6 @@ export const tunisianCourtStories: Project = {
         fr: 'Carton-titre du deuxième épisode d’Histoires de tribunaux tunisiens.',
       },
       originalTitle: 'حكايات محاكم تونسية EP2 - ينجم تعليق على الفايسبوك يدخل للحبس؟',
-      label: { en: 'Episode 2', fr: 'Épisode 2' },
       credits: { ...SINGLE_CAMERA, roles: [ROLE.camera, ROLE.lighting] },
     }),
   ],

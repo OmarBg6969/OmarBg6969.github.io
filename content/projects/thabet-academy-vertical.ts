@@ -19,9 +19,12 @@ export const thabetAcademyVertical: Project = {
     en: 'Thabet Academy — Vertical Films',
     fr: 'Thabet Academy — Films verticaux',
   },
+  titleRole: 'collection',
   categories: ['9-16'],
   primaryCategory: '9-16',
   contentKind: 'video',
+  mediaGrouping: 'reels',
+  authorship: 'contributor',
   credits: {
     client: 'Thabet Academy',
     roles: [ROLE.camera, ROLE.lighting, ROLE.editing],

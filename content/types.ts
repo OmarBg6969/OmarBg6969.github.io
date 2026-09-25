@@ -24,6 +24,46 @@ export type LocalizedOptional = { en: string; fr?: string }
 
 export type Category = '16-9' | '9-16' | 'photography'
 
+/**
+ * A title exactly as its publisher wrote it, in its own script.
+ *
+ * This is never translated and never tidied. `lang` and `dir` are detected
+ * from the text when they are omitted; state them to override the detection.
+ */
+export interface OfficialTitle {
+  text: string
+  /** BCP-47 tag for the rendered `lang` attribute, e.g. `ar`. */
+  lang?: string
+  dir?: 'ltr' | 'rtl'
+}
+
+/**
+ * What a project's several videos are, so the interface can name them as a
+ * reader would. Stated, never inferred: four videos are not automatically a
+ * four-part series.
+ */
+export type MediaGrouping = 'episodes' | 'videos' | 'reels' | 'films'
+
+/**
+ * Omar's relationship to the work as a whole.
+ *
+ * `creator` is his own piece. `contributor` is someone else's production he
+ * worked on, which is most of this portfolio — the difference decides the visible
+ * credit line and the Schema.org role, and getting it wrong would claim
+ * authorship of another company's programme.
+ */
+export type Authorship = 'creator' | 'contributor'
+
+/**
+ * A role, in two forms: the label a metadata row shows, and the same role
+ * written to sit inside a sentence — French needs its articles ('le cadrage'),
+ * English does not.
+ */
+export interface Role {
+  label: Localized
+  phrase: Localized
+}
+
 /** `published` means: listed publicly, indexable, present in the sitemap. */
 export type Status = 'draft' | 'published' | 'archived'
 
@@ -46,9 +86,10 @@ export interface VideoMedia {
   poster: ResponsiveImage
   /** Small muted loop for deliberate hover/focus previews. Optional. */
   preview?: string
+  /** An optional translation or topic line, shown under the published title. */
   label?: LocalizedOptional
   /** Title exactly as published by the source platform, in its own script. */
-  originalTitle?: string
+  originalTitle?: OfficialTitle
   durationSeconds?: number
   credits?: Credits
 }
@@ -78,7 +119,7 @@ export interface Credits {
   /** Production company, channel, or the person credited with the project. */
   production?: string
   /** Omar's roles on this specific piece. */
-  roles?: Localized[]
+  roles?: Role[]
   camera?: string[]
   lens?: string[]
   lighting?: string[]
@@ -106,7 +147,22 @@ export interface Project {
   /** Globally unique across every project. Forms /work/:slug. */
   slug: string
   status: Status
+  /**
+   * The published name of the work, when it has one. It is shown as the
+   * primary title everywhere — listing, page, selector, tab title, share card —
+   * and `title` drops to a translation beneath it.
+   *
+   * Absent for a portfolio grouping that was never published under a single
+   * name, such as a collection of reels made for one channel.
+   */
+  officialTitle?: OfficialTitle
+  /**
+   * The English and French title. Secondary to `officialTitle` when there is
+   * one; otherwise this is the portfolio label and the only title there is.
+   */
   title: LocalizedOptional
+  /** Marks `title` as a grouping label rather than the name of one work. */
+  titleRole?: 'collection'
   /** One or two sentences, only where verified context genuinely helps. */
   description?: LocalizedOptional
   /** Every category this project should be discoverable from. */
@@ -114,8 +170,21 @@ export interface Project {
   /** Where "back to category" and the index numbering come from. */
   primaryCategory: Category
   contentKind: 'video' | 'photography' | 'mixed'
+  /**
+   * What the videos are to a reader, so the interface can say "Episodes · 2"
+   * rather than "2 pieces". Stated per project: several videos published
+   * together are not automatically a series.
+   */
+  mediaGrouping?: MediaGrouping
   videos?: VideoMedia[]
   gallery?: PhotoMedia[]
+  /**
+   * Whether this is Omar's own work or someone else's production he worked on.
+   * Decides the visible credit line and the Schema.org role. Defaults to
+   * `contributor` whenever a production or client is credited, because that is
+   * the safer of the two mistakes to make.
+   */
+  authorship?: Authorship
   credits?: Credits
   year?: number
   /** Eligible for the homepage. Only honoured when status is `published`. */

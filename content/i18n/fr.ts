@@ -1,8 +1,39 @@
 /**
  * French UI strings — authored French, not machine translation.
  * Must carry exactly the same keys as en.ts.
+ *
+ * French agreement is why the counted sentences are functions here rather than
+ * templates filled in by a component: "deux vidéos produites" and "deux épisodes
+ * produits" differ, and only this file can know that.
  */
+import type { MediaGrouping } from '../types.ts'
 import type { Dictionary } from './en.ts'
+
+/** Singular, plural, and grammatical gender of each grouping noun. */
+const GROUPING = {
+  episodes: ['épisode', 'épisodes', 'm'],
+  videos: ['vidéo', 'vidéos', 'f'],
+  reels: ['reel', 'reels', 'm'],
+  films: ['film', 'films', 'm'],
+} satisfies Record<MediaGrouping, [string, string, 'm' | 'f']>
+
+const noun = (grouping: MediaGrouping, n: number) => GROUPING[grouping][n === 1 ? 0 : 1]
+
+const Plural = (grouping: MediaGrouping) =>
+  GROUPING[grouping][1].replace(/^./, (c) => c.toUpperCase())
+
+/** Past participle agreeing with the noun it follows. */
+const agree = (grouping: MediaGrouping, n: number, stem: string) =>
+  stem + (GROUPING[grouping][2] === 'f' ? 'e' : '') + (n === 1 ? '' : 's')
+
+const list = (values: string[]) =>
+  new Intl.ListFormat('fr-FR', { style: 'long', type: 'conjunction' }).format(values)
+
+const COUNT_WORD_M = ['aucun', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf']
+const COUNT_WORD_F = ['aucune', 'Une', ...COUNT_WORD_M.slice(2)]
+
+const count = (grouping: MediaGrouping, n: number) =>
+  (GROUPING[grouping][2] === 'f' ? COUNT_WORD_F : COUNT_WORD_M)[n] ?? String(n)
 
 export const fr: Dictionary = {
   nav: {
@@ -41,7 +72,7 @@ export const fr: Dictionary = {
     lead: 'Vidéo et photographie, regroupées par projet.',
     formats: 'Formats',
     projectCount: (n: number) => (n === 1 ? '1 projet' : `${n} projets`),
-    pieceCount: (n: number) => (n === 1 ? '1 pièce' : `${n} pièces`),
+    mediaCount: (grouping: MediaGrouping, n: number) => `${n} ${noun(grouping, n)}`,
     photoCount: (n: number) => (n === 1 ? '1 photographie' : `${n} photographies`),
     empty: 'Aucun travail publié dans cette catégorie pour le moment.',
     backToWork: 'Retour à tous les travaux',
@@ -72,8 +103,15 @@ export const fr: Dictionary = {
   },
   project: {
     details: 'Détails',
-    selectPiece: 'Choisir une pièce',
-    piece: 'Pièce',
+    playlistHeading: (grouping: MediaGrouping, n: number) => `${Plural(grouping)} · ${n}`,
+    playlistLabel: (grouping: MediaGrouping) => `${Plural(grouping)} de ce projet`,
+    itemPrefix: (grouping: MediaGrouping, n: number) => {
+      const short = grouping === 'episodes' ? 'ÉP' : noun(grouping, 1).toUpperCase()
+      return `${short} ${String(n).padStart(2, '0')}`
+    },
+    playlistScrollHint: 'Faites glisser',
+    nowPlaying: 'En lecture',
+    collection: 'Collection',
     watchOn: 'Regarder sur',
     watchOnYouTube: 'Regarder sur YouTube',
     watchOnVimeo: 'Regarder sur Vimeo',
@@ -84,6 +122,15 @@ export const fr: Dictionary = {
     openGallery: 'Ouvrir la galerie',
     partialTranslation:
       'Ce projet n’a pas encore été rédigé en français. Les informations vérifiées sont affichées telles quelles.',
+    attribution: {
+      producedBy: (n: number, grouping: MediaGrouping, producer: string) =>
+        `${count(grouping, n)} ${noun(grouping, n)} ${agree(grouping, n, 'produit')} et ${agree(grouping, n, 'publié')} par ${producer}.`,
+      commissionedBy: (n: number, grouping: MediaGrouping, client: string) =>
+        `${count(grouping, n)} ${noun(grouping, n)} ${agree(grouping, n, 'commandé')} par ${client}.`,
+      contributed: (name: string, roles: string[]) => `${name} a assuré ${list(roles)}.`,
+      ownWork: (name: string, roles: string[]) =>
+        `Projet personnel. ${name} a assuré ${list(roles)}.`,
+    },
     fields: {
       client: 'Client',
       production: 'Production',

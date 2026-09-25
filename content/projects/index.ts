@@ -9,7 +9,7 @@
  * TO PUBLISH a project: create content/projects/<slug>.ts, import it here, and
  * add it to `projects` below. See docs/EDITING.md.
  */
-import type { Category, Locale, Project } from '../types.ts'
+import type { Category, Locale, MediaGrouping, Project } from '../types.ts'
 
 import { arbiBougamhaVertical } from './arbi-bougamha-vertical.ts'
 import { drift } from './drift.ts'
@@ -103,6 +103,29 @@ export function siblings(project: Project): { previous?: Project; next?: Project
 /** How many pieces a project shows, for the count under its title. */
 export function pieceCount(project: Project): number {
   return (project.videos?.length ?? 0) + (project.gallery?.length ?? 0)
+}
+
+/**
+ * What to call a project's videos.
+ *
+ * Stated in the project file wherever it matters. The fallback is deliberately
+ * the weakest possible claim — "videos", or "reels" for portrait work — because
+ * calling four unrelated films a four-part series would be an invention.
+ */
+export function mediaGroupingOf(project: Project): MediaGrouping {
+  return project.mediaGrouping ?? (project.primaryCategory === '9-16' ? 'reels' : 'videos')
+}
+
+/**
+ * The count a listing shows under a title: "4 reels", "5 episodes",
+ * "7 photographs". Never "pieces" — a reader knows what they are looking at.
+ */
+export function mediaCountLabel(
+  project: Project,
+  t: { work: { mediaCount: (g: MediaGrouping, n: number) => string; photoCount: (n: number) => string } },
+): string {
+  if (project.contentKind === 'photography') return t.work.photoCount(project.gallery?.length ?? 0)
+  return t.work.mediaCount(mediaGroupingOf(project), project.videos?.length ?? 0)
 }
 
 /**

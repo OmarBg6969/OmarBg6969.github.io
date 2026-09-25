@@ -1,7 +1,7 @@
 /** Project detail pages and the 404. */
 
 .project__head {
-  padding-block: var(--space-xl) var(--space-lg);
+  padding-block: var(--space-lg) var(--space-md);
 }
 
 .project__back a {
@@ -25,14 +25,34 @@
   margin-inline-end: 0.55em;
 }
 
-.project__title {
-  font-size: var(--step-5);
-  margin-block: var(--space-xs) var(--space-md);
+.title--project {
+  margin-block: var(--space-sm) var(--space-md);
+  gap: var(--space-xs);
+}
+
+.title--project .title__primary {
+  font-size: var(--step-4);
+}
+
+.title--project .title__secondary {
+  font-size: var(--step-1);
+}
+
+/*
+ * The factual credit line. It says who produced the work, how many pieces are
+ * in it and what Omar did — the one thing a portfolio page most easily implies
+ * without ever stating.
+ */
+.project__attribution {
+  max-inline-size: var(--measure);
+  font-size: var(--step-0);
+  color: var(--fg);
 }
 
 .project__description {
+  margin-block-start: var(--space-sm);
   max-inline-size: var(--measure);
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   color: var(--fg-dim);
 }
 
@@ -46,24 +66,41 @@
   background: var(--surface);
 }
 
+/*
+ * Source order is the phone order: what is in this project, then the player,
+ * then the details of the piece playing. A visitor learns there are five
+ * episodes before scrolling past a single one.
+ *
+ * On a wide screen the same three blocks become a grid — player on the left,
+ * playlist above the details on the right — without moving anything in the
+ * markup, so the reading order and the tab order stay the one order.
+ */
 .project__body {
   display: grid;
-  gap: var(--space-2xl);
-  padding-block: var(--space-lg);
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
 }
 
-/* The information column only appears beside the media once there is genuinely
-   room for both; below that it stacks under it. The media always leads. */
 @media (min-width: 1040px) {
   .project__body {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 20rem);
-    gap: var(--space-4xl);
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 23rem);
+    grid-template-areas:
+      'main playlist'
+      'main aside';
+    gap: var(--space-xl) var(--space-2xl);
     align-items: start;
   }
 
+  .project__main {
+    grid-area: main;
+  }
+
+  .project__playlist {
+    grid-area: playlist;
+  }
+
   .project__aside {
-    position: sticky;
-    inset-block-start: 96px;
+    grid-area: aside;
   }
 }
 
@@ -160,37 +197,115 @@
   color: var(--fg);
 }
 
-/* A 9:16 player should not span a desktop column. */
+/*
+ * The player is capped too. A 16:9 film at the full width of a 1920px screen
+ * pushes its own title and credits off the bottom; at 900px the whole entry is
+ * one composition.
+ */
 .project__video .player__frame {
   margin-inline: auto;
+  max-inline-size: min(100%, var(--media-wide));
 }
 
 @media (min-width: 700px) {
-  .page--project [data-category='9-16'] .player__frame {
-    max-inline-size: 420px;
+  .page--project[data-category='9-16'] .player__frame {
+    max-inline-size: 360px;
   }
 }
 
-.project__selector-label {
-  margin-block: var(--space-lg) var(--space-sm);
+/* The piece that is playing, named in full under the player. */
+.project__now {
+  margin-block-start: var(--space-md);
+  max-inline-size: min(100%, var(--media-wide));
+  margin-inline: auto;
 }
 
-.selector {
-  display: grid;
-  gap: var(--space-2xs);
-  list-style: none;
-  padding: 0;
+.project__now-title {
   margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  color: var(--fg);
 }
 
-.selector__item {
+.project__now-title[dir='rtl'] {
+  font-family: var(--font-arabic);
+  line-height: var(--leading-arabic);
+}
+
+.project__now-translation {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--step--1);
+  color: var(--fg-dim);
+}
+
+/* ---------- Playlist: the pieces inside one project ---------- */
+
+/*
+ * Two layouts, one markup.
+ *
+ * On a phone it is a horizontal strip that snaps: the next item is deliberately
+ * left part-visible at the right edge, which is what tells a reader it scrolls
+ * without a line of instructions. On a wide screen it becomes a vertical list
+ * in the information column, directly above the technical details and level
+ * with the top of the player.
+ */
+.playlist {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.playlist__head {
+  display: flex;
   align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block-end: var(--space-xs);
+  border-block-end: 1px solid var(--line-strong);
+}
+
+.playlist__heading {
+  margin: 0;
+  color: var(--fg);
+}
+
+.playlist__hint {
+  color: var(--fg-mute);
+  white-space: nowrap;
+}
+
+.playlist__list {
+  display: grid;
+  grid-auto-flow: column;
+  /* Wide enough for two lines of a real title, narrow enough that the next
+     card is always showing at the right edge. */
+  grid-auto-columns: min(78%, 300px);
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0 var(--gutter) var(--space-xs);
+  /* The strip runs to both screen edges while the page keeps its gutter. */
+  margin: 0 calc(var(--gutter) * -1);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.playlist__item {
+  scroll-snap-align: start;
+}
+
+.playlist__button {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: start;
   inline-size: 100%;
-  min-block-size: 48px;
-  padding: var(--space-sm) var(--space-md);
+  block-size: 100%;
+  /* Comfortably over the 44px minimum on every screen. */
+  min-block-size: 64px;
+  padding: var(--space-xs);
   text-align: start;
   background: transparent;
   color: var(--fg-dim);
@@ -201,35 +316,150 @@
     background-color var(--dur-micro) linear;
 }
 
-.selector__item:hover {
+.playlist__button:hover {
   color: var(--fg);
   border-color: var(--line-strong);
 }
 
-.selector__item[aria-current='true'] {
+/* The active state is a filled, bordered, full-contrast item — not a slightly
+   different grey. It has to be readable across the room. */
+.playlist__button[aria-current='true'] {
   color: var(--fg);
   border-color: var(--fg);
-  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+  box-shadow: inset 2px 0 0 var(--fg);
 }
 
-.selector__index {
-  color: inherit;
+.playlist__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--image-ground);
+  border: var(--image-frame);
 }
 
-.selector__label {
+.playlist[data-grouping='reels'] .playlist__thumb {
+  aspect-ratio: 3 / 4;
+}
+
+.playlist__thumb picture,
+.playlist__thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+
+.playlist__playing {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 0.25em 0.4em;
+  font-size: 0.56rem;
+  text-align: center;
+  color: var(--paper);
+  background: color-mix(in srgb, var(--fg) 88%, transparent);
+}
+
+.playlist__text {
+  display: grid;
+  gap: var(--space-2xs);
+  min-inline-size: 0;
+}
+
+.playlist__index {
+  color: var(--fg-mute);
+}
+
+.playlist__button[aria-current='true'] .playlist__index {
+  color: var(--fg);
+}
+
+/*
+ * The published title, clamped rather than truncated to one line: an Arabic
+ * title loses its meaning in six characters and an ellipsis. The complete title
+ * is always available under the player and in the button's accessible name.
+ */
+.playlist__title {
   font-size: var(--step--1);
+  line-height: var(--leading-snug);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
+.playlist__title[dir='rtl'] {
+  font-family: var(--font-arabic);
+  line-height: var(--leading-arabic);
+  letter-spacing: normal;
+}
+
+.playlist__translation {
+  font-size: var(--step--2);
+  line-height: var(--leading-snug);
+  color: var(--fg-mute);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (min-width: 1040px) {
+  /* Vertical list in the information column. */
+  .playlist__list {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    overflow-x: visible;
+    /* A long list scrolls inside itself rather than pushing the details out of
+       reach; five episodes fit without scrolling at all. */
+    max-block-size: min(62svh, 620px);
+    overflow-y: auto;
+    scroll-snap-type: none;
+  }
+
+  .playlist__hint {
+    display: none;
+  }
+
+  .playlist__button {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
+/*
+ * Only a single-video project shows this. A project with a playlist already
+ * carries every published title in the list itself, and repeating them in a
+ * low-contrast paragraph underneath was the redundancy the correction pass
+ * removed.
+ */
 .project__original {
+  display: grid;
+  gap: var(--space-2xs);
   margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--line);
   font-size: var(--step--1);
   color: var(--fg-mute);
 }
 
 .project__original-text {
-  font-family: var(--font-arabic);
   font-size: var(--step-0);
-  color: var(--fg-dim);
+  color: var(--fg);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.project__original-text[dir='rtl'] {
+  font-family: var(--font-arabic);
+  line-height: var(--leading-arabic);
 }
 
 /* ---------- Metadata ---------- */
@@ -265,7 +495,7 @@
 
 .gallery {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   list-style: none;
   padding: 0;
   margin: 0;
@@ -416,8 +646,8 @@
 .project__pager {
   display: grid;
   gap: var(--space-lg);
-  padding-block: var(--space-2xl);
-  margin-block-start: var(--space-xl);
+  padding-block: var(--space-xl);
+  margin-block-start: var(--space-lg);
   border-block-start: 1px solid var(--line);
 }
 
@@ -428,11 +658,11 @@
   padding-block: var(--space-xs);
 }
 
-.project__pager-title {
-  font-size: var(--step-2);
+.title--pager .title__primary {
+  font-size: var(--step-1);
 }
 
-.project__pager-link:hover .project__pager-title {
+.project__pager-link:hover .title__primary {
   text-decoration: underline;
 }
 

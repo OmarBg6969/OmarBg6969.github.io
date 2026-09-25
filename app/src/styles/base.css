@@ -110,6 +110,81 @@ ol[class] {
   padding-inline: var(--gutter);
 }
 
+
+/* ---------- Titles ---------- */
+
+/*
+ * A published title and, under it, its translation.
+ *
+ * The display serif covers Latin only, so a right-to-left title is set in the
+ * Arabic stack at its own size and leading, and none of the Latin display
+ * treatment — uppercase, tight tracking, 0.92 line height — is allowed near it.
+ */
+.title {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.title__eyebrow {
+  color: var(--fg-mute);
+}
+
+.title__eyebrow:empty {
+  display: none;
+}
+
+.title__primary {
+  margin: 0;
+}
+
+.title__primary[dir='rtl'] {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  line-height: var(--leading-arabic);
+  letter-spacing: normal;
+  text-transform: none;
+  /* Arabic sits optically smaller than the serif at the same em size. */
+  font-size: 0.82em;
+}
+
+.title__secondary {
+  margin: 0;
+  color: var(--fg-dim);
+  font-size: var(--step-0);
+  line-height: var(--leading-snug);
+}
+
+/*
+ * Any run of Arabic inside the interface, not only a heading.
+ *
+ * `dir` stays `rtl` so the text is ordered, shaped and punctuated correctly.
+ * The alignment is the page's, not the text's: these titles sit in a
+ * left-to-right column beside left-to-right labels, and letting each one align
+ * to its own end would ragged the left edge of the whole page.
+ */
+[data-script='rtl'] {
+  font-family: var(--font-arabic);
+  line-height: var(--leading-arabic);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+
+/*
+ * Nothing on the page may scroll sideways; media that would is contained.
+ *
+ * Declared here, before the component stylesheets, because this is a floor and
+ * not a ceiling: a listing that deliberately caps a 9:16 frame at 300px must be
+ * able to win against it.
+ */
+.player__frame,
+.index__media,
+.card__media,
+.verticals__media,
+.feature__media {
+  max-inline-size: 100%;
+}
+
 .u-visually-hidden {
   position: absolute;
   inline-size: 1px;

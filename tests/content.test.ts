@@ -16,6 +16,7 @@ import {
   publishedProjects,
   siblings,
 } from '../content/projects/index.ts'
+import { ROLE } from '../content/projects/_helpers.ts'
 import { validateCollection } from '../content/schema.ts'
 import { RESERVED_SLUGS } from '../app/src/lib/routes.ts'
 import type { Project } from '../content/types.ts'
@@ -34,7 +35,7 @@ describe('project schema', () => {
       ...(projects[0] as Project),
       id: 'blank-field',
       slug: 'blank-field',
-      credits: { client: '', roles: [{ en: 'Camera', fr: 'Cadrage' }] },
+      credits: { client: '', roles: [ROLE.camera] },
     }
     expect(validateCollection([bad], { requirePublished: true }).join(' ')).toMatch(/client/)
   })
@@ -47,6 +48,24 @@ describe('project schema', () => {
       internal: { reviewNotes: ['private'] },
     }
     expect(validateCollection([bad], { requirePublished: true }).join(' ')).toMatch(/internal/)
+  })
+
+  it('refuses to guess what several videos are', () => {
+    const source = projects.find((p) => (p.videos?.length ?? 0) > 1) as Project
+    const { mediaGrouping, ...rest } = source
+    expect(mediaGrouping).toBeDefined()
+    const bad: Project = { ...rest, id: 'ungrouped', slug: 'ungrouped' }
+    expect(validateCollection([bad], { requirePublished: true }).join(' ')).toMatch(
+      /episodes, videos, reels or films/,
+    )
+  })
+
+  it('refuses to name Omar the creator of someone else’s production', () => {
+    const source = projects.find((p) => p.credits?.production) as Project
+    const bad: Project = { ...source, id: 'overclaim', slug: 'overclaim', authorship: 'creator' }
+    expect(validateCollection([bad], { requirePublished: true }).join(' ')).toMatch(
+      /cannot also name Omar as its creator/,
+    )
   })
 
   it('rejects an embed URL where a provider id belongs', () => {
@@ -225,6 +244,7 @@ describe('dictionaries', () => {
    */
   const IDENTICAL_BY_DESIGN = new Set([
     'work.formats',
+    'project.collection',
     'project.fields.production',
     'project.fields.client',
     'project.fields.format',

@@ -16,10 +16,15 @@ export const freeshVertical: Project = {
   id: 'freesh-vertical',
   slug: 'freesh-vertical',
   status: 'published',
+  /*
+   * A portfolio grouping, not a published title: these four reels were posted
+   * individually on the Freesh channel and never as one named collection.
+   */
   title: {
     en: 'Freesh — Vertical Films',
     fr: 'Freesh — Films verticaux',
   },
+  titleRole: 'collection',
   description: {
     en: 'Four vertical films for the Freesh channel: short current-affairs pieces built for a phone screen.',
     fr: 'Quatre films verticaux pour la chaîne Freesh : de courts sujets d’actualité conçus pour l’écran d’un téléphone.',
@@ -27,6 +32,8 @@ export const freeshVertical: Project = {
   categories: ['9-16'],
   primaryCategory: '9-16',
   contentKind: 'video',
+  mediaGrouping: 'reels',
+  authorship: 'contributor',
   credits: {
     production: 'Freesh',
     roles: [ROLE.camera, ROLE.lighting, ROLE.editing],

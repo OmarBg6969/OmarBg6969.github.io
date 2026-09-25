@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import {
   CATEGORIES,
   coverImage,
-  pieceCount,
+  mediaCountLabel,
   projectsInCategory,
   publishedProjects,
 } from '@content/projects/index.ts'
@@ -11,9 +11,10 @@ import { seo } from '@content/site.config.ts'
 import type { Project } from '@content/types.ts'
 import { Image } from '@/components/Image.tsx'
 import { PreviewFrame } from '@/components/PreviewFrame.tsx'
+import { ProjectTitle, projectTitle } from '@/components/ProjectTitle.tsx'
 import { SectionHead } from '@/components/SectionHead.tsx'
 import { useHead } from '@/lib/head.tsx'
-import { text, useLocale } from '@/lib/locale.tsx'
+import { useLocale } from '@/lib/locale.tsx'
 import { useReveal } from '@/lib/motion.ts'
 import { path } from '@/lib/routes.ts'
 
@@ -22,7 +23,7 @@ function WorkCard({ project }: { project: Project }) {
   const reveal = useReveal<HTMLElement>()
   const cover = coverImage(project)
   const video = project.videos?.[0]
-  const title = text(project.title, locale) ?? project.slug
+  const title = projectTitle(project, locale)
   const category = t.categories[project.primaryCategory]
 
   return (
@@ -36,15 +37,11 @@ function WorkCard({ project }: { project: Project }) {
           )}
         </div>
         <div className="card__body">
-          <h3 className="card__title u-display">{title}</h3>
+          <ProjectTitle as="h3" title={title} className="title--card" />
           <p className="u-label card__meta">
             <span>{category.label}</span>
             <span aria-hidden="true"> · </span>
-            <span>
-              {project.contentKind === 'photography'
-                ? t.work.photoCount(pieceCount(project))
-                : t.work.pieceCount(pieceCount(project))}
-            </span>
+            <span>{mediaCountLabel(project, t)}</span>
             {project.credits?.production && (
               <>
                 <span aria-hidden="true"> · </span>

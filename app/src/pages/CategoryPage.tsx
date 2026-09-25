@@ -1,10 +1,13 @@
 import { Link, useLocation } from 'react-router-dom'
 
-import { coverImage, pieceCount, projectsInCategory } from '@content/projects/index.ts'
+import { eyebrow } from '@content/attribution.ts'
+import { coverImage, mediaCountLabel, projectsInCategory } from '@content/projects/index.ts'
 import { seo } from '@content/site.config.ts'
+import type { DisplayTitle } from '@content/title.ts'
 import type { Category, Project, VideoMedia } from '@content/types.ts'
 import { Image } from '@/components/Image.tsx'
 import { PreviewFrame } from '@/components/PreviewFrame.tsx'
+import { ProjectTitle, projectTitle } from '@/components/ProjectTitle.tsx'
 import { SectionHead } from '@/components/SectionHead.tsx'
 import { useHead } from '@/lib/head.tsx'
 import { text, useLocale } from '@/lib/locale.tsx'
@@ -25,10 +28,9 @@ function HorizontalIndex({ projects }: { projects: Project[] }) {
     <ol className="index" aria-label={t.a11y.projectList}>
       {projects.map((project, i) => {
         const video = project.videos?.[0]
-        const title = text(project.title, locale) ?? project.slug
+        const title = projectTitle(project, locale)
         const rows = [
-          project.credits?.client ?? project.credits?.production,
-          project.credits?.roles?.map((r) => r[locale]).join(', '),
+          eyebrow(project, locale),
           project.year ? String(project.year) : undefined,
         ].filter(Boolean) as string[]
 
@@ -47,7 +49,7 @@ function IndexRow({
 }: {
   n: number
   project: Project
-  title: string
+  title: DisplayTitle
   rows: string[]
   video: VideoMedia | undefined
 }) {
@@ -73,7 +75,7 @@ function IndexRow({
         </div>
 
         <div className="index__body">
-          <h2 className="index__title u-display">{title}</h2>
+          <ProjectTitle as="h2" title={title} className="title--index" />
           {rows.length > 0 && (
             <p className="index__facts u-label">
               {rows.map((row, i) => (
@@ -84,7 +86,7 @@ function IndexRow({
               ))}
             </p>
           )}
-          <p className="u-label index__count">{t.work.pieceCount(pieceCount(project))}</p>
+          <p className="u-label index__count">{mediaCountLabel(project, t)}</p>
         </div>
       </Link>
     </li>
@@ -113,7 +115,7 @@ function VerticalEntry({ project }: { project: Project }) {
   const { locale, t } = useLocale()
   const reveal = useReveal<HTMLLIElement>()
   const video = project.videos?.[0]
-  const title = text(project.title, locale) ?? project.slug
+  const title = projectTitle(project, locale)
   const description = text(project.description, locale)
 
   return (
@@ -123,8 +125,8 @@ function VerticalEntry({ project }: { project: Project }) {
           {video && <PreviewFrame video={video} locale={locale} sizeKey="vertical" cover />}
         </div>
         <div className="verticals__body">
-          <h2 className="verticals__title u-display">{title}</h2>
-          <p className="u-label verticals__count">{t.work.pieceCount(pieceCount(project))}</p>
+          <ProjectTitle as="h2" title={title} className="title--vertical" />
+          <p className="u-label verticals__count">{mediaCountLabel(project, t)}</p>
           {description && <p className="verticals__note">{description}</p>}
         </div>
       </Link>
@@ -156,7 +158,7 @@ function ShootEntry({ project }: { project: Project }) {
   const gallery = project.gallery ?? []
   const lead = gallery[0]?.image
   const strip = gallery.slice(1, 4)
-  const title = text(project.title, locale) ?? project.slug
+  const title = projectTitle(project, locale)
   const description = text(project.description, locale)
 
   return (
@@ -168,7 +170,7 @@ function ShootEntry({ project }: { project: Project }) {
           </div>
         )}
         <div className="shoots__body">
-          <h2 className="shoots__title u-display">{title}</h2>
+          <ProjectTitle as="h2" title={title} className="title--shoot" />
           <p className="u-label shoots__count">{t.work.photoCount(gallery.length)}</p>
           {description && <p className="shoots__note">{description}</p>}
         </div>
