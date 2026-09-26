@@ -1,21 +1,13 @@
 import { Link, useLocation } from 'react-router-dom'
 
-import { producerOf } from '@content/attribution.ts'
-import {
-  coverImage,
-  featuredProjects,
-  mediaCountLabel,
-  publishedProjects,
-} from '@content/projects/index.ts'
+import { featuredProjects, publishedProjects } from '@content/projects/index.ts'
 import { disciplines, identity, portrait, seo, showreel } from '@content/site.config.ts'
-import type { Project } from '@content/types.ts'
 import { ContactSection } from '@/components/ContactSection.tsx'
 import { FormatSelector } from '@/components/FormatSelector.tsx'
 import { Image } from '@/components/Image.tsx'
 import { Intro } from '@/components/Intro.tsx'
-import { PreviewFrame } from '@/components/PreviewFrame.tsx'
-import { ProjectTitle, projectTitle } from '@/components/ProjectTitle.tsx'
 import { SectionHead } from '@/components/SectionHead.tsx'
+import { SheetEntry } from './WorkPage.tsx'
 import { useHead } from '@/lib/head.tsx'
 import { useLocale } from '@/lib/locale.tsx'
 import { usePointerDepth, useReveal } from '@/lib/motion.ts'
@@ -50,10 +42,12 @@ function Hero() {
 
           <p className="u-label hero__place">{identity.location[locale]}</p>
 
+          {/* Straight to the index. The curated selection is still below,
+              but the fastest path to the range of the work is one click. */}
           <p className="hero__cta">
-            <Link className="button button--solid" to="#selected-work">
-              {t.hero.viewWork}
-              <span aria-hidden="true"> ↓</span>
+            <Link className="button button--solid" to={path.work(locale)}>
+              {t.home.viewAllWork}
+              <span aria-hidden="true"> →</span>
             </Link>
           </p>
         </div>
@@ -70,54 +64,6 @@ function Hero() {
         </div>
       </div>
     </section>
-  )
-}
-
-function FeatureEntry({ project, index }: { project: Project; index: number }) {
-  const { locale, t } = useLocale()
-  const reveal = useReveal<HTMLElement>()
-  const cover = coverImage(project)
-  const video = project.videos?.[0]
-  const title = projectTitle(project, locale)
-  const producer = producerOf(project)
-  const category = t.categories[project.primaryCategory]
-
-  return (
-    <article
-      className="feature"
-      ref={reveal}
-      data-reveal="focus"
-      data-format={project.primaryCategory}
-      data-side={index % 2 ? 'right' : 'left'}
-    >
-      <Link className="feature__link" to={path.project(locale, project.slug)}>
-        <div className="feature__media" data-kind={project.contentKind}>
-          {video ? (
-            <PreviewFrame video={video} locale={locale} sizeKey="feature" cover />
-          ) : (
-            cover && <Image image={cover} locale={locale} sizeKey="feature" />
-          )}
-        </div>
-
-        <div className="feature__body">
-          <p className="u-label feature__index">
-            {String(index + 1).padStart(2, '0')} — {category.label}
-          </p>
-          <ProjectTitle as="h3" title={title} className="title--feature" />
-          {/* What it is and whose it is. The roles belong on the project
-              page, where there is room to read them. */}
-          <p className="u-label feature__count">
-            <span>{mediaCountLabel(project, t)}</span>
-            {producer && (
-              <>
-                <span aria-hidden="true"> · </span>
-                <span>{producer.name}</span>
-              </>
-            )}
-          </p>
-        </div>
-      </Link>
-    </article>
   )
 }
 
@@ -195,10 +141,12 @@ export function HomePage() {
             {t.home.selectedWork}
           </span>
 
-          <div className="selected__list">
-            {featured.map((project, i) => (
-              <FeatureEntry key={project.id} project={project} index={i} />
-            ))}
+          <div className="u-container u-index">
+            <ol className="index-sheet index-sheet--selected" aria-label={t.home.selectedWork}>
+              {featured.map((project, i) => (
+                <SheetEntry key={project.id} project={project} n={i + 1} />
+              ))}
+            </ol>
           </div>
 
           <div className="u-container selected__action">

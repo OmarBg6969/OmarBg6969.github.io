@@ -113,6 +113,42 @@
   border: var(--image-frame);
 }
 
+/*
+ * Crop marks, the same idiom the index numbers its frames with.
+ *
+ * Drawn just outside the player on two corners only — enough to read as a
+ * marked-up frame, not enough to become a border. They are decoration and are
+ * hidden from assistive technology; on a phone there is no room for them and
+ * they are simply not drawn.
+ */
+@media (min-width: 900px) {
+  .project__video .player {
+    position: relative;
+  }
+
+  .project__video .player::before,
+  .project__video .player::after {
+    content: '';
+    position: absolute;
+    inline-size: 14px;
+    block-size: 14px;
+    border: 1px solid var(--line-strong);
+    pointer-events: none;
+  }
+
+  .project__video .player::before {
+    inset-block-start: -7px;
+    inset-inline-start: -7px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .project__video .player::after {
+    inset-block-end: -7px;
+    inset-inline-end: -7px;
+    border-width: 0 1px 1px 0;
+  }
+}
+
 .player__poster {
   position: absolute;
   inset: 0;

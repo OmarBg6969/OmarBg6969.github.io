@@ -29,7 +29,7 @@ if (!existsSync(DIST)) {
  * Directories at the repository root that belong to the built site and are
  * safe to delete before copying. Anything not listed here is never removed.
  */
-const MANAGED_DIRS = ['assets', 'work', 'fr', 'm', 'fonts']
+const MANAGED_DIRS = ['assets', 'work', 'fr', 'm', 'fonts', 'brand']
 const MANAGED_FILES = [
   'index.html',
   '404.html',

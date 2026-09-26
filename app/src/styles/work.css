@@ -6,79 +6,303 @@
  * what stop a single entry from filling a 1920px screen.
  */
 
-.work__formats ul {
+/* ---------- Index header: a line, not a landing page ---------- */
+
+/*
+ * The old header pushed the first tile 361px down the page — an eyebrow, a
+ * display heading, a lead paragraph and a row of chips, each with its own
+ * generous margin, before any work appeared. It is now one short block, and
+ * the work starts where the eye already is.
+ */
+.work__head {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-block: var(--space-md) var(--space-sm);
+}
+
+@media (min-width: 700px) {
+  .work__head {
+    gap: var(--space-xs);
+    padding-block: var(--space-lg) var(--space-md);
+  }
+}
+
+.work__eyebrow {
+  color: var(--fg-mute);
+}
+
+.work__back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.work__back:hover {
+  color: var(--fg);
+}
+
+.work__count {
+  color: var(--fg-mute);
+}
+
+.work__title {
+  font-size: var(--step-2);
+  margin: 0;
+  max-inline-size: var(--measure);
+}
+
+/* ---------- Format filters ---------- */
+
+.filters {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+}
+
+.filters__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  min-block-size: 44px;
+  padding: 0 var(--space-md);
+  /* --line is a hairline for dividers; on paper it left these reading as bare
+     text rather than as controls, so a filter uses the stronger rule. */
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg-dim);
+  align-content: center;
+  flex-wrap: wrap;
+  transition: color var(--dur-micro) linear, border-color var(--dur-micro) linear,
+    background-color var(--dur-micro) linear;
+}
+
+.filters__tab:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+/* The selected filter is filled, not merely a shade lighter: which one is on
+   has to be readable at a glance and in both themes. */
+.filters__tab[aria-current='true'] {
+  color: var(--paper);
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+.filters__count {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+/* The index is the one place that uses the wider width. */
+.u-index {
+  inline-size: min(100%, var(--container-index));
+}
+
+/* ---------- The work index: a contact sheet ---------- */
+
+/*
+ * Density, measured rather than guessed.
+ *
+ * Before: three complete entries at 1920x1080 and none at 1440x900, because
+ * every tile took its height from its own poster — a 9:16 cover made its whole
+ * row 536px tall and left a hole beside the 16:9 one next to it.
+ *
+ * Now every tile is one canvas of one ratio. Posters are cropped into it
+ * deliberately (`cover`, centred) and never stretched; the uncropped video is
+ * what the project page plays. Rows are therefore even, the sheet has no holes,
+ * and how much is in view is a property of the layout rather than of whichever
+ * projects happen to sort first.
+ */
+.index-sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--index-columns), minmax(0, 1fr));
+  gap: var(--index-gap);
   list-style: none;
   padding: 0;
   margin: 0 0 var(--space-2xl);
 }
 
-/* ---------- /work: one grid, mixed formats ---------- */
-
-.grid--work {
-  display: grid;
-  gap: var(--space-xl) var(--space-lg);
-  grid-template-columns: 1fr;
+.sheet__item {
+  min-inline-size: 0;
 }
 
-.card__link {
+.sheet__link {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   text-decoration: none;
+  block-size: 100%;
+  align-content: start;
 }
 
-.card__media {
+.sheet__frame {
+  position: relative;
   overflow: hidden;
+  aspect-ratio: var(--tile-ratio);
   background: var(--image-ground);
   border: var(--image-frame);
-  aspect-ratio: 16 / 9;
+  transition: border-color var(--dur-short) var(--ease-out);
 }
 
-/* Vertical work keeps portrait proportions even in the mixed grid. */
-.card[data-format='9-16'] .card__media {
-  aspect-ratio: 4 / 5;
-}
-
-.card[data-format='photography'] .card__media {
-  aspect-ratio: 5 / 4;
-}
-
-.card__media img,
-.card__media video {
+.sheet__frame img,
+.sheet__frame video,
+.sheet__frame picture {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  /* A deliberate crop of a real poster — never a stretched one. */
+  object-position: center;
   filter: var(--image-filter);
-  transition: scale var(--dur-long) var(--ease-out);
 }
 
-.card__link:hover .card__media img {
+.sheet__frame img {
+  transition: scale var(--dur-long) var(--ease-out), filter var(--dur-med) var(--ease-out);
+}
+
+/*
+ * Exposure, not a glow. Hovering or focusing an entry opens it up a stop and
+ * eases the crop in — the one motion idea this index carries, and the reason
+ * the still frame still looks composed without it.
+ */
+.sheet__link:hover .sheet__frame img,
+.sheet__link:focus-visible .sheet__frame img {
   scale: 1.03;
+  filter: var(--image-filter) brightness(1.06) contrast(1.02);
 }
 
-.card .title__primary {
+.sheet__link:hover .sheet__frame,
+.sheet__link:focus-visible .sheet__frame {
+  border-color: var(--line-strong);
+}
+
+.sheet__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/*
+ * The frame number, set into the corner of the frame like a contact sheet.
+ * Small, monospaced, and never competing with the title.
+ */
+.sheet__number {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  padding: 0.3em 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  color: var(--paper);
+  background: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+
+/* The format, stated where it belongs: on the picture it describes. */
+.sheet__format {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  padding: 0.3em 0.55em;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  color: var(--paper);
+  background: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+
+.sheet__body {
+  display: grid;
+  gap: 0.15em;
+  min-inline-size: 0;
+}
+
+/*
+ * Typographic contrast is doing the work here: the title is the display serif
+ * at reading size, the facts beneath it are small monospace. Before, both were
+ * near the same weight and size and neither read as the important one.
+ */
+.sheet__body .title__primary {
   font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  /* A long French name or an Arabic title wraps; it is never truncated, because
+     it is the only thing identifying the project. */
+  overflow-wrap: anywhere;
 }
 
-.card .title__secondary {
+.sheet__body .title__secondary {
   font-size: var(--step--1);
+  color: var(--fg-dim);
 }
 
-.card__meta {
-  margin-block-start: var(--space-2xs);
+.sheet__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.5em;
+  color: var(--fg-mute);
 }
 
-@media (min-width: 700px) {
-  .grid--work {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.sheet__link:hover .title__primary {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Columns, by real width ---------- */
+
+/*
+ * A square cell on a phone. It crops both orientations symmetrically, and it
+ * is short enough that two rows of work clear the fold even on a 667px-tall
+ * screen — at 4:5 that screen showed two entries.
+ */
+@media (min-width: 360px) {
+  .index-sheet {
+    --index-columns: 2;
+    --tile-ratio: 1 / 1;
+    --index-gap: var(--space-sm);
   }
 }
 
-@media (min-width: 1180px) {
-  .grid--work {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/*
+ * Below 360px two columns stop being readable, so it becomes one — and the
+ * cell turns landscape, because a single 4:5 tile on a 320px screen is taller
+ * than the viewport and shows nothing at all.
+ */
+@media (max-width: 359px) {
+  .index-sheet {
+    --index-columns: 1;
+    --tile-ratio: 3 / 2;
+  }
+}
+
+@media (min-width: 700px) {
+  .index-sheet {
+    /* Landscape screens get a landscape cell: it is what fits two rows of
+       work into a laptop viewport without shrinking the type. */
+    --tile-ratio: 4 / 3;
+    --index-columns: 3;
+    --index-gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 1400px) {
+  .index-sheet {
+    --index-columns: 4;
+  }
+}
+
+/* A short laptop screen: keep three columns, but let the tiles be shallower so
+   a second row still arrives above the fold. */
+@media (min-width: 700px) and (max-height: 940px) {
+  .index-sheet {
+    --tile-ratio: 3 / 2;
   }
 }
 

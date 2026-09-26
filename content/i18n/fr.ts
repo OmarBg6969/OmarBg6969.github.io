@@ -51,7 +51,6 @@ export const fr: Dictionary = {
     switchToDark: 'Passer au thème sombre',
   },
   hero: {
-    viewWork: 'Voir les travaux',
     scroll: 'Défiler',
   },
   home: {

@@ -23,6 +23,12 @@ export const SIZES = {
   index: '(min-width: 1200px) 860px, (min-width: 700px) 62vw, 94vw',
   /** Portrait tiles on /work/9-16. */
   vertical: '(min-width: 1100px) 300px, (min-width: 700px) 34vw, 62vw',
+  /**
+   * A contact-sheet tile. Four columns inside a 1900px index at the top end,
+   * two on a phone — so the file a browser picks tracks the real cell rather
+   * than the viewport.
+   */
+  tile: '(min-width: 2100px) 370px, (min-width: 1400px) 460px, (min-width: 700px) 32vw, 46vw',
   /** Playlist thumbnails beside the player. */
   thumb: '(min-width: 1040px) 140px, 200px',
   /** The project-page player, landscape. Capped at --media-wide. */
@@ -40,7 +46,7 @@ export const SIZES = {
    * real rendered widths from home.css — not a fraction of the viewport.
    */
   portrait:
-    '(min-width: 1440px) 340px, (min-width: 1100px) 300px, (min-width: 700px) 260px, (min-width: 400px) 210px, 190px',
+    '(min-width: 1440px) 270px, (min-width: 1100px) 245px, (min-width: 700px) 215px, (min-width: 400px) 165px, 150px',
 } as const
 
 export type SizeKey = keyof typeof SIZES

@@ -88,31 +88,37 @@
  * measure — which silently collapsed the portrait to 192px. The column is
  * given this value directly instead, so the declared size is the rendered one.
  */
+/*
+ * Smaller again at Omar's request: the portrait was defining the height of the
+ * whole hero, which made it read as the subject of the page rather than as
+ * part of it. The name, the title and the link to the work now lead, and the
+ * portrait sits beside them at an editorial scale.
+ */
 .hero__inner {
-  --portrait-size: 190px;
+  --portrait-size: 150px;
 }
 
 @media (min-width: 400px) {
   .hero__inner {
-    --portrait-size: 210px;
+    --portrait-size: 165px;
   }
 }
 
 @media (min-width: 700px) {
   .hero__inner {
-    --portrait-size: 260px;
+    --portrait-size: 215px;
   }
 }
 
 @media (min-width: 1100px) {
   .hero__inner {
-    --portrait-size: 300px;
+    --portrait-size: 245px;
   }
 }
 
 @media (min-width: 1440px) {
   .hero__inner {
-    --portrait-size: 340px;
+    --portrait-size: 270px;
   }
 }
 
@@ -169,110 +175,44 @@
 
 /* ---------- Selected work ---------- */
 
-.selected__list {
-  display: grid;
-  gap: var(--space-3xl);
-  padding-block: var(--space-lg);
+/*
+ * The same contact sheet as the index, at a larger cell.
+ *
+ * It used to be six alternating full-width compositions, 532px tall each and
+ * eight screens of scrolling for a page whose job is to say "here is the range
+ * of the work". Three columns of the same sheet say it in two rows, and the
+ * homepage and the index now speak one visual language.
+ */
+.selected {
+  padding-block-end: var(--space-xl);
 }
 
-.feature {
-  --feature-span: 1;
+.index-sheet--selected {
+  margin-block: var(--space-lg) var(--space-xl);
 }
 
 /*
- * One entry is one composition: media and title read together at a glance,
- * with the next entry showing at the bottom of the screen. That is what the
- * capped width buys — above roughly 1120px the title and the picture stop
- * being one thing.
+ * Three columns, not the index's four: six entries then read as two even rows
+ * rather than four and a ragged two.
+ *
+ * Doubled class on purpose — work.css is imported after this file, so a single
+ * class here loses to the index's own column rules at the same specificity.
  */
-.feature__link {
-  display: grid;
-  gap: var(--space-md);
-  text-decoration: none;
-  padding-inline: var(--gutter);
-  inline-size: min(100%, var(--container-feature));
-  margin-inline: auto;
+@media (min-width: 700px) {
+  .index-sheet.index-sheet--selected {
+    --index-columns: 3;
+    --tile-ratio: 4 / 3;
+  }
 }
 
-.feature__media {
-  position: relative;
-  overflow: hidden;
-  background: var(--image-ground);
-  border: var(--image-frame);
+@media (min-width: 1400px) {
+  .index-sheet.index-sheet--selected {
+    --index-columns: 3;
+  }
 }
 
-.feature__media img {
-  filter: var(--image-filter);
-  transition: scale var(--dur-long) var(--ease-out);
-}
-
-.feature__link:hover .feature__media img {
-  scale: 1.02;
-}
-
-.feature .title__primary {
+.index-sheet--selected .sheet__body .title__primary {
   font-size: var(--step-2);
-}
-
-.feature .title__secondary {
-  font-size: var(--step--1);
-}
-
-.feature__count {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25em;
-}
-
-.feature__index,
-.feature__count {
-  color: var(--fg-mute);
-}
-
-@media (min-width: 860px) {
-  /* Alternating width and alignment: an editorial rhythm rather than a row of
-     identical cards, while every entry keeps one large click target. */
-  .feature__link {
-    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px);
-    gap: var(--space-lg);
-    align-items: end;
-  }
-
-  .feature[data-side='right'] .feature__link {
-    grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
-  }
-
-  .feature[data-side='right'] .feature__media {
-    order: 2;
-  }
-
-  /* The variation is now inside the reading width rather than across the
-     screen, so the rhythm survives without any entry filling the viewport. */
-  .feature:nth-child(3n + 2) .feature__link {
-    inline-size: min(100%, calc(var(--container-feature) * 0.84));
-  }
-
-  .feature:nth-child(3n + 3) .feature__link {
-    inline-size: min(100%, calc(var(--container-feature) * 0.93));
-  }
-
-}
-
-/*
- * A portrait entry must not become a tower. Above phone width the 9:16 frame is
- * capped outright; on a phone it keeps a share of the column, which is the one
- * place a tall frame actually belongs.
- */
-@media (min-width: 600px) {
-  .feature[data-format='9-16'] .feature__media {
-    max-inline-size: var(--media-tall);
-  }
-}
-
-@media (max-width: 599px) {
-  .feature[data-format='9-16'] .feature__media {
-    max-inline-size: min(100%, 68vw);
-  }
 }
 
 .selected__action {
@@ -587,6 +527,56 @@
 
 .contact__copy:hover {
   color: var(--fg);
+}
+
+/* ---------- Signature mark ---------- */
+
+.contact__sign {
+  margin-block-start: var(--space-xl);
+  padding-block-start: var(--space-lg);
+  border-block-start: 1px solid var(--line);
+}
+
+/*
+ * Painted with currentColor through a mask, so one single-colour file is
+ * correct in both themes and the asset stays replaceable on its own.
+ *
+ * Hidden where masks are unsupported rather than shown as a solid block: it is
+ * a flourish, and the name it draws is already on the page in real text.
+ */
+.signature {
+  display: none;
+  inline-size: min(60%, 210px);
+  background-color: var(--fg-dim);
+  mask-repeat: no-repeat;
+  mask-position: left center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  -webkit-mask-size: contain;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+@supports (mask-size: contain) or (-webkit-mask-size: contain) {
+  .signature {
+    display: block;
+  }
+}
+
+.contact__sign:hover .signature {
+  background-color: var(--fg);
+}
+
+@media (min-width: 900px) {
+  /* Across both columns, so the rule above it closes the whole block rather
+     than leaving the mark stranded in a gap under the shorter column. */
+  .contact__sign {
+    grid-column: 1 / -1;
+  }
+
+  .signature {
+    inline-size: min(100%, 240px);
+  }
 }
 
 @media (min-width: 900px) {

@@ -90,12 +90,17 @@ describe('pages render at their routes', () => {
     const headings = screen.getAllByRole('heading', { level: 1 })
     expect(headings).toHaveLength(1)
     expect(headings[0]?.textContent).toContain('Bougamha')
-    expect(screen.getByRole('link', { name: /view selected work/i })).toBeTruthy()
+    // The hero now goes straight to the index rather than to a scroll position.
+    const hero = document.querySelector('.hero') as HTMLElement
+    const cta = within(hero).getByRole('link', { name: /view all work/i })
+    expect(cta.getAttribute('href')).toBe('/work')
   })
 
   it('renders the French homepage in French', () => {
     at('/fr')
-    expect(screen.getByRole('link', { name: /voir les travaux/i })).toBeTruthy()
+    const hero = document.querySelector('.hero') as HTMLElement
+    const cta = within(hero).getByRole('link', { name: /voir tous les travaux/i })
+    expect(cta.getAttribute('href')).toBe('/fr/work')
   })
 
   it('renders a category page with one h1 and its projects', () => {
@@ -114,13 +119,16 @@ describe('pages render at their routes', () => {
   })
 
   it('omits a metadata row entirely when the fact is unknown', () => {
-    // Omar only cut this film. No camera, lens or lighting was ever recorded
-    // for it, so none of those rows may appear — empty or otherwise.
-    at('/work/sos-childrens-villages')
-    expect(screen.getByText('Editing')).toBeTruthy()
-    expect(screen.queryByText('Lens')).toBeNull()
-    expect(screen.queryByText('Camera')).toBeNull()
-    expect(screen.queryByText('Lighting')).toBeNull()
+    // No lens or lighting was ever recorded for these reels, so neither row
+    // may appear — empty or otherwise.
+    at('/work/padel-reels')
+    // "Camera" is both a row label and the role's value here, so the row is
+    // found by its key rather than by the word.
+    const keys = screen.getAllByRole('term').map((k) => k.textContent)
+    expect(keys).toContain('Camera')
+    expect(keys).not.toContain('Lens')
+    expect(keys).not.toContain('Lighting')
+    expect(keys).not.toContain('Audio')
     expect(screen.queryByText(/coming soon/i)).toBeNull()
   })
 

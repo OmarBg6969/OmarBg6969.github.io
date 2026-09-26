@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 132" role="img" aria-label="Omar Bougamha">
+  <title>Omar Bougamha</title>
+  <!--
+    Omar Bougamha — monoline signature wordmark.
+
+    An original drawing, not a typeface and not a reproduction of anyone's
+    handwriting: it is a brand graphic and must never be presented as an
+    electronic approval or a legal signature.
+
+    It carries no colour of its own. The site paints it with `currentColor`
+    through a CSS mask (see .signature in layout.css), so it is correct in both
+    themes. To replace it, drop a new single-colour SVG at this path with the
+    same viewBox proportions — nothing else changes.
+  -->
+  <g fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 84c-14 0-21-12-17-27 4-16 17-27 30-27 12 0 18 10 15 24-3 16-16 30-28 30z"/>
+    <path d="M74 82c3-14 5-22 6-26 1 6 0 14-2 26 4-16 8-24 13-26 4-2 5 5 3 15-1 6-2 9-3 11 4-16 9-25 14-26 5-1 5 7 3 16-1 5-2 8-2 10"/>
+    <path d="M139 66c-6-4-15 0-19 8-4 9 0 15 6 14 7-1 12-8 15-18-2 9-3 15-1 18 1 2 4 2 7-1"/>
+    <path d="M168 82c2-11 4-17 5-20 2 8 1 13 0 20 3-13 7-20 12-21 3-1 4 1 4 3"/>
+    <path d="M226 84c1-18 3-34 5-52"/>
+    <path d="M231 32c8-1 15 0 19 4 5 5 4 12-2 16-5 4-12 6-19 6"/>
+    <path d="M229 58c10-1 18 1 22 6 5 6 3 14-4 18-6 3-14 4-21 2"/>
+    <path d="M277 82c-7 0-10-6-7-14 3-9 10-14 16-13 5 1 7 7 4 14-3 8-9 13-13 13z"/>
+    <path d="M311 55c-3 12-4 20-3 24 1 3 4 3 7 1 4-3 8-10 11-21-3 12-4 20-3 23"/>
+    <path d="M356 82c-6 1-10-4-8-12 2-9 9-15 15-14 5 1 6 7 4 14-2 8-4 14-6 20-3 9-8 14-14 13-4-1-5-4-3-7"/>
+    <path d="M400 66c-6-4-14 0-18 8-4 9 0 15 6 14 7-1 11-8 14-18-2 9-3 15-1 18 1 2 4 2 7-1"/>
+    <path d="M428 82c3-13 4-20 5-23 1 5 1 12-1 23 4-15 8-22 12-23 4-1 5 5 3 14-1 5-2 8-2 9 4-14 8-22 12-23 4-1 5 6 3 14-1 5-2 8-2 9"/>
+    <path d="M482 84c-3-24-3-42 0-54 2 12 1 30-2 54 4-16 9-25 14-26 4-1 5 6 3 15-1 6-2 9-2 11"/>
+    <path d="M529 66c-6-4-14 0-18 8-4 9 0 15 6 14 7-1 11-8 14-18-2 9-3 15-1 18 1 3 5 3 9 0"/>
+  </g>
+</svg>

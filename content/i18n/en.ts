@@ -42,7 +42,6 @@ export const en = {
     switchToDark: 'Switch to dark theme',
   },
   hero: {
-    viewWork: 'View selected work',
     scroll: 'Scroll',
   },
   home: {

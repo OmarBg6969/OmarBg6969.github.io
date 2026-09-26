@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { contact } from '@content/site.config.ts'
+import { contact, signature } from '@content/site.config.ts'
 import { useLocale } from '@/lib/locale.tsx'
 import { useReveal } from '@/lib/motion.ts'
 
@@ -37,7 +37,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
  * copy offered as a secondary convenience.
  */
 export function ContactSection() {
-  const { t } = useLocale()
+  const { locale, t } = useLocale()
   const reveal = useReveal<HTMLDivElement>()
 
   const channels = [
@@ -107,6 +107,23 @@ export function ContactSection() {
           ))}
         </ul>
 
+        {/*
+          The mark closes the page, where a letter would be signed. It is a
+          brand graphic: its accessible name is simply the name, and it claims
+          nothing about approval or authorship of anything.
+        */}
+        <p className="contact__sign">
+          <span
+            className="signature"
+            role="img"
+            aria-label={signature.alt[locale]}
+            style={{
+              aspectRatio: signature.ratio,
+              maskImage: `url(${signature.src})`,
+              WebkitMaskImage: `url(${signature.src})`,
+            }}
+          />
+        </p>
       </div>
     </section>
   )

@@ -43,6 +43,24 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/in/omar-bougamha-7a3a63234/' as string | undefined,
 }
 
+/**
+ * The signature wordmark.
+ *
+ * An original monoline drawing of the name — a brand graphic, and never a
+ * legal or electronic signature. It carries no colour: the site paints it with
+ * `currentColor` through a CSS mask, so one file serves both themes.
+ *
+ * TO REPLACE: drop a new single-colour SVG at public/brand/signature.svg with
+ * the same viewBox proportions, or point `src` somewhere else. Nothing in
+ * app/ needs touching.
+ */
+export const signature = {
+  src: '/brand/signature.svg',
+  /** viewBox proportions, so the box is reserved before the file arrives. */
+  ratio: '552 / 132',
+  alt: { en: 'Omar Bougamha', fr: 'Omar Bougamha' } satisfies Localized,
+}
+
 export const identity = {
   name: 'Omar Bougamha',
   title: { en: 'Videographer', fr: 'Vidéaste' } satisfies Localized,

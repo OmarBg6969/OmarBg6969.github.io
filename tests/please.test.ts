@@ -291,9 +291,15 @@ describe('running order', () => {
     }
   })
 
-  it('keeps the older featured entries after them', () => {
-    for (const id of ['freesh-hadra-podcast', 'photo-drift', 'freesh-ram-fighting']) {
-      expect(featuredOrder).toContain(id)
+  it('closes the homepage set with the strongest older project', () => {
+    // Six entries, not ten: the homepage is an overview, not the index.
+    expect(featuredOrder).toHaveLength(6)
+    expect(featuredOrder[5]).toBe('freesh-hadra-podcast')
+  })
+
+  it('does not unpublish the projects it stopped featuring', () => {
+    for (const slug of ['drift', 'ram-fighting', 'tunisian-court-stories', 'freesh-vertical']) {
+      expect(findProject(slug), slug).toBeDefined()
     }
   })
 

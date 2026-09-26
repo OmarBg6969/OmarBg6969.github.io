@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { contact, portrait, showreel } from '../content/site.config.ts'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { contact, portrait, showreel, signature } from '../content/site.config.ts'
 import { en } from '../content/i18n/en.ts'
 import { fr } from '../content/i18n/fr.ts'
 import { intake } from '../content/intake.ts'
@@ -294,6 +297,33 @@ describe('dictionaries', () => {
     for (const path of IDENTICAL_BY_DESIGN) {
       expect(flat.get(path), `${path} is exempt but no longer exists`).toBeDefined()
     }
+  })
+})
+
+describe('what actually gets published', () => {
+  /*
+   * The release copies a named list of directories to the repository root,
+   * which is what GitHub Pages serves. A directory the site links to but the
+   * list does not mention is a 404 that only appears once the site is live —
+   * which is exactly how the signature mark was nearly shipped broken.
+   */
+  it('copies every directory the site serves out of public/', () => {
+    const publish = readFileSync('scripts/publish-to-root.mjs', 'utf8')
+    const line = publish.split(String.fromCharCode(10)).find((l) => l.includes("MANAGED_DIRS =")) ?? ""
+    const listed = [...line.matchAll(/'([^']+)'/g)].map((m) => m[1])
+
+    const inPublic = readdirSync('public', { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+
+    for (const dir of inPublic) {
+      expect(listed, `public/${dir} is served but never copied to the root`).toContain(dir)
+    }
+  })
+
+  it('publishes the signature the contact block references', () => {
+    expect(signature.src).toBe('/brand/signature.svg')
+    expect(existsSync(join('public', signature.src))).toBe(true)
   })
 })
 

@@ -89,6 +89,24 @@
    * keeps the header, the hero and every listing on the same left edge.
    */
   --container: 1300px;
+  /*
+   * The work index is wider than the reading width, because scanning is not
+   * reading: at 1300px a 2560px screen showed three tiles in a 1188px column
+   * with half the screen empty. This is the one place the site spends the
+   * extra width.
+   */
+  --container-index: 1900px;
+
+  /* ---- Index density -------------------------------------------------
+   * One row height for every tile, whatever shape its poster is. That is
+   * what removes the holes where a 9:16 cover met a 16:9 one, and it is why
+   * the count of entries in a viewport is now predictable rather than a
+   * function of which projects happen to be first.
+   */
+  --index-columns: 1;
+  --index-gap: var(--space-md);
+  /* Portrait tiles on portrait screens, landscape on landscape ones. */
+  --tile-ratio: 4 / 5;
   /** One selected-work or project composition, inside that. */
   --container-feature: 1180px;
   /** The largest a 16:9 preview or player gets on a desktop. */

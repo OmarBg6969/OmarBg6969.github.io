@@ -8,10 +8,24 @@ import { ROLE, youtube } from './_helpers.ts'
  *
  * Source: legacy/original-site/Gallery.html; YouTube oEmbed, checked 2026-09-24.
  */
+/*
+ * ARCHIVED on 2026-09-26 at Omar's request — he asked for this one film to
+ * come off the visible portfolio.
+ *
+ * Verified before editing: id `freesh-sos-villages`, slug
+ * `sos-childrens-villages`, YouTube `H2bJOsHEuAM`, published under
+ * `قرى أطفال SOS تونس ... شنيا الحالة وشنوا يستحقوا ؟`. It is the only record
+ * matching, and no other Freesh work is touched.
+ *
+ * `archived` is not `deleted`: the video, the credits, the poster and this
+ * record all remain. It simply leaves every listing, the homepage, the
+ * category counts, previous/next, the sitemap and the prerendered routes, and
+ * its URL answers a real 404 in both languages. One word restores it.
+ */
 export const sosChildrensVillages: Project = {
   id: 'freesh-sos-villages',
   slug: 'sos-childrens-villages',
-  status: 'published',
+  status: 'archived',
   officialTitle: official('قرى أطفال SOS تونس ... شنيا الحالة وشنوا يستحقوا ؟'),
   title: {
     en: 'SOS Children’s Villages Tunisia',

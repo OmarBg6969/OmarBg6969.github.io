@@ -69,13 +69,16 @@ export const projects: Project[] = [
  * homepage. A project listed here still only appears if it is `published`,
  * `featured`, and has media — the three conditions are checked, not assumed.
  *
- * The first five are the order Omar asked for, and every one of them has a
- * video that actually plays — a featured project whose player is dead is worse
- * than one fewer featured project.
+ * Six entries, which is what the homepage can show as one compact overview
+ * rather than six screenfuls. The first five are the order Omar asked for, and
+ * every one of them has a video that actually plays — a featured project whose
+ * player is dead is worse than one fewer featured project. HADRA Podcast
+ * closes the set as the strongest of the older work.
  *
- * Selected Stills was removed from this list when it was archived; a retired
- * project must not be left referenced here, or the homepage would quietly drop
- * an entry with no sign of why.
+ * Dropping a project from this list does not unpublish it: the four that came
+ * off keep `featured: true` and stay in the index, and restoring one is a
+ * single line. A retired project, by contrast, must not be left referenced
+ * here at all — a test fails if one is.
  */
 export const featuredOrder: string[] = [
   'please-padel-reels',
@@ -83,12 +86,7 @@ export const featuredOrder: string[] = [
   'please-movenpick-spa',
   'please-safari-voyage',
   'please-castrol',
-
   'freesh-hadra-podcast',
-  'photo-drift',
-  'freesh-court-stories',
-  'freesh-vertical',
-  'freesh-ram-fighting',
 ]
 
 export const CATEGORIES: Category[] = ['16-9', '9-16', 'photography']
