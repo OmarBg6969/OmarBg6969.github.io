@@ -15,10 +15,20 @@ const IPHONE_UMBRELLA = {
   lighting: [ 'Umbrella' ],
 }
 
+/*
+ * ARCHIVED on 2026-09-26 at Omar's request.
+ *
+ * `archived` is not `deleted`: the record, its media and its credits are all
+ * still here and still valid. It is simply no longer public — `isPublic()`
+ * admits only `published`, so the project leaves every listing, the homepage,
+ * the category counts, the sitemap and the prerendered routes at once, and its
+ * URL answers a real 404 rather than a thin page. Setting `status` back to
+ * `published` restores it exactly as it was.
+ */
 export const arbiBougamhaVertical: Project = {
   id: 'arbi-bougamha-vertical',
   slug: 'arbi-bougamha-vertical',
-  status: 'published',
+  status: 'archived',
   title: {
     en: 'Arbi Bougamha — Vertical Films',
     fr: 'Arbi Bougamha — Films verticaux',

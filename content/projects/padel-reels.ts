@@ -8,10 +8,10 @@ import { ROLE, youtube } from './_helpers.ts'
  * players, so there is no single commissioning brand to claim. Please.tn
  * produced them; Omar operated the camera.
  *
- * Two of the four were still being processed by YouTube when this record was
- * written and are held in content/intake.ts under `please-padel-reels-pending`,
- * with their ids and the numbering they will take here. Nothing is lost, and no
- * broken player is published.
+ * All four are published. Two of them finished processing on YouTube a day
+ * after the others and were held privately until they did; they are back at the
+ * numbers Omar gave them, so the running order and the shareable `?video=`
+ * links are the ones he asked for.
  *
  * Source: supplied by Omar with the YouTube links; every dimension below was
  * read off the finished video on YouTube, not assumed from the link shape.
@@ -60,6 +60,19 @@ export const padelReels: Project = {
       credits: { ...CAMERA, roles: [ROLE.camera] },
     }),
     youtube({
+      id: '02',
+      videoId: 'oqMw-M8Wwks',
+      dimensions: { width: 2160, height: 3840 },
+      durationSeconds: 22,
+      posterKey: 'please/padel-02',
+      posterAlt: {
+        en: 'A player in white, seen from behind, striking the ball on an outdoor padel court.',
+        fr: 'Une joueuse en blanc, vue de dos, frappant la balle sur un court de padel extérieur.',
+      },
+      originalTitle: 'padel AMIRA HANDOUS',
+      credits: { ...CAMERA, roles: [ROLE.camera] },
+    }),
+    youtube({
       id: '03',
       videoId: '4REKKbiGPt8',
       dimensions: { width: 1080, height: 1920 },
@@ -70,6 +83,19 @@ export const padelReels: Project = {
         fr: 'Un joueur en plein geste sur un court de padel couvert, la balle en suspension à côté de lui.',
       },
       originalTitle: 'padel MCM X SOCITY',
+      credits: { ...CAMERA, roles: [ROLE.camera] },
+    }),
+    youtube({
+      id: '04',
+      videoId: 'z7YrggFSqSQ',
+      dimensions: { width: 2160, height: 3840 },
+      durationSeconds: 32,
+      posterKey: 'please/padel-04',
+      posterAlt: {
+        en: 'A young player in a red shirt crouched low with a padel racket, waiting to receive.',
+        fr: 'Un jeune joueur en maillot rouge accroupi, raquette de padel en main, prêt à recevoir.',
+      },
+      originalTitle: 'padel MCM x ITF training',
       credits: { ...CAMERA, roles: [ROLE.camera] },
     }),
   ],

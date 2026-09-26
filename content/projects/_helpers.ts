@@ -6,6 +6,7 @@
  */
 import { aspectFor } from '../aspect.ts'
 import { mediaManifest, type MediaKey } from '../media-manifest.ts'
+import { photoManifest, type ShootKey } from '../photo-manifest.ts'
 import { official } from '../title.ts'
 import type {
   Dimensions,
@@ -27,6 +28,35 @@ export function img(key: MediaKey, alt: Localized): ResponsiveImage {
     width: entry.width,
     height: entry.height,
     alt,
+  }
+}
+
+/**
+ * One photograph from the imported masters.
+ *
+ * Its widths and intrinsic size come from the import manifest, which also
+ * records the master filename it was built from — so a project file only
+ * carries what a person knows: which photograph, and what is in it.
+ */
+export function shot(
+  id: string,
+  key: ShootKey,
+  alt: Localized,
+  caption?: LocalizedOptional,
+): PhotoMedia {
+  const entry = photoManifest[key]
+  return {
+    kind: 'photo',
+    id,
+    image: {
+      base: '/m/' + key,
+      widths: [...entry.widths],
+      fallback: entry.fallback,
+      width: entry.width,
+      height: entry.height,
+      alt,
+    },
+    ...(caption ? { caption } : {}),
   }
 }
 
@@ -80,10 +110,58 @@ export function youtube(input: YoutubeInput): VideoMedia {
   }
 }
 
+/**
+ * A video hosted on Vimeo.
+ *
+ * Used where a piece cannot be served from YouTube — two of these edits are cut
+ * to licensed music that YouTube's Content ID blocks worldwide, so the YouTube
+ * upload plays for nobody. The Vimeo id is the public source; the blocked
+ * YouTube id stays in content/intake.ts as provenance rather than as a fallback
+ * link that would send a visitor to an unplayable page.
+ */
+export function vimeo(input: VimeoInput): VideoMedia {
+  return {
+    kind: 'video',
+    id: input.id,
+    provider: 'vimeo',
+    source: input.videoId,
+    watchUrl: 'https://vimeo.com/' + input.videoId,
+    aspect: input.dimensions
+      ? aspectFor(input.dimensions.width, input.dimensions.height)
+      : '16:9',
+    ...(input.dimensions ? { dimensions: input.dimensions } : {}),
+    poster: img(input.posterKey, input.posterAlt),
+    originalTitle:
+      typeof input.originalTitle === 'string' ? official(input.originalTitle) : input.originalTitle,
+    ...(input.durationSeconds ? { durationSeconds: input.durationSeconds } : {}),
+    ...(input.label ? { label: input.label } : {}),
+    ...(input.credits ? { credits: input.credits } : {}),
+  }
+}
+
+interface VimeoInput {
+  id: string
+  /** The numeric Vimeo id, never the share URL. */
+  videoId: string
+  posterKey: MediaKey
+  posterAlt: Localized
+  originalTitle: string | OfficialTitle
+  dimensions?: Dimensions
+  durationSeconds?: number
+  label?: LocalizedOptional
+  credits?: VideoMedia['credits']
+}
+
 interface ReelInput {
   /** Two-digit reel number, matching media/video/reels/reel-NN.mp4. */
   n: string
   posterAlt: Localized
+  /**
+   * The title card burned into the film. These reels were never published on a
+   * platform, so this is the only title they have — and it is the one a reader
+   * sees in the first second of the video.
+   */
+  originalTitle?: string | OfficialTitle
   label?: LocalizedOptional
   durationSeconds?: number
   credits?: VideoMedia['credits']
@@ -99,6 +177,14 @@ export function reel(input: ReelInput): VideoMedia {
     aspect: '9:16',
     poster: img(key, input.posterAlt),
     preview: '/m/reel/reel-' + input.n + '-preview.mp4',
+    ...(input.originalTitle
+      ? {
+          originalTitle:
+            typeof input.originalTitle === 'string'
+              ? official(input.originalTitle)
+              : input.originalTitle,
+        }
+      : {}),
     ...(input.label ? { label: input.label } : {}),
     ...(input.durationSeconds ? { durationSeconds: input.durationSeconds } : {}),
     ...(input.credits ? { credits: input.credits } : {}),

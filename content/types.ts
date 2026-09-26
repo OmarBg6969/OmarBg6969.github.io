@@ -231,6 +231,12 @@ export interface Project {
   videos?: VideoMedia[]
   gallery?: PhotoMedia[]
   /**
+   * Which piece of media represents the project in a listing, by its media id.
+   * Stated rather than assumed, so changing the cover never means reordering
+   * the gallery. Falls back to the first item when absent.
+   */
+  coverId?: string
+  /**
    * Whether this is Omar's own work or someone else's production he worked on.
    * Decides the visible credit line and the Schema.org role. Defaults to
    * `contributor` whenever a production or client is credited, because that is

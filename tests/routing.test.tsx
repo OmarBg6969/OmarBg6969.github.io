@@ -71,10 +71,16 @@ describe('prerendered route table', () => {
     expect(notFound?.indexable).toBe(false)
   })
 
-  it('never lists a draft project', () => {
-    expect(routes.some((r) => r.url.includes('/movenpick-spa'))).toBe(false)
-    expect(routes.some((r) => r.url.includes('/avene-reels'))).toBe(false)
-    expect(routes.some((r) => r.url.includes('/padel-reels-pending'))).toBe(false)
+  it('never lists a draft or archived project', () => {
+    for (const slug of [
+      'btk-photography',
+      'castrol-advertisement-youtube-source',
+      'arbi-bougamha-vertical',
+      'thabet-academy-vertical',
+      'selected-stills',
+    ]) {
+      expect(routes.some((r) => r.url.endsWith('/' + slug)), slug).toBe(false)
+    }
   })
 })
 
@@ -132,7 +138,7 @@ describe('pages render at their routes', () => {
   })
 
   it('renders a 404 for a draft slug rather than a thin page', () => {
-    at('/work/movenpick-spa')
+    at('/work/btk-photography')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/not found/i)
   })
 
@@ -314,11 +320,20 @@ describe('contact', () => {
     )
   })
 
-  it('prefills the CV request rather than exposing a file', () => {
+  it('no longer offers a CV request, in either language', () => {
+    for (const url of ['/', '/fr']) {
+      const { container, unmount } = at(url)
+      expect(screen.queryByRole('link', { name: /request my cv/i }), url).toBeNull()
+      expect(screen.queryByRole('link', { name: /demander mon cv/i }), url).toBeNull()
+      // And nothing left behind: no empty wrapper where the button stood.
+      expect(container.querySelector('.contact__cv'), url).toBeNull()
+      unmount()
+    }
+  })
+
+  it('still offers the real contact channels', () => {
     at('/')
-    const href = screen.getByRole('link', { name: /request my cv/i }).getAttribute('href') ?? ''
-    expect(href.startsWith('mailto:omar.bougamha@gmail.com?subject=')).toBe(true)
-    expect(decodeURIComponent(href)).toContain('CV Request — Omar Bougamha')
-    expect(href).not.toMatch(/\.pdf/i)
+    expect(screen.getByRole('link', { name: /omar.bougamha@gmail.com/i })).toBeTruthy()
+    expect(screen.getAllByRole('link', { name: /linkedin/i }).length).toBeGreaterThan(0)
   })
 })

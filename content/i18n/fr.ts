@@ -164,10 +164,6 @@ export const fr: Dictionary = {
     linkedin: 'LinkedIn',
     copy: 'Copier',
     copied: 'Copié',
-    requestCv: 'Demander mon CV',
-    cvSubject: 'CV Request — Omar Bougamha',
-    cvBody:
-      'Bonjour Omar,\n\nJ’ai découvert votre portfolio et je souhaiterais recevoir votre CV.\n\n— ',
   },
   notFound: {
     title: 'Page introuvable',

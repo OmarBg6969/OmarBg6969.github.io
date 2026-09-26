@@ -1,0 +1,591 @@
+{
+  "source": "F:/Portfolio media/PHOTOGRAPHY",
+  "checked": "2026-09-26",
+  "inventory": [
+    {
+      "collection": "padel",
+      "source": "060326_44.jpg",
+      "bytes": 3072004,
+      "width": 1870,
+      "height": 2800,
+      "id": "padel-01",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC00070.jpg",
+      "bytes": 6226753,
+      "width": 4842,
+      "height": 6052,
+      "id": "padel-02",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC00488.jpg",
+      "bytes": 1155619,
+      "width": 2832,
+      "height": 4240,
+      "id": "padel-03",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC00534.jpg",
+      "bytes": 1364057,
+      "width": 2832,
+      "height": 4240,
+      "id": "padel-04",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC00867.jpg",
+      "bytes": 1862827,
+      "width": 2832,
+      "height": 4240,
+      "id": "padel-05",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC06347.jpg",
+      "bytes": 2396349,
+      "width": 5304,
+      "height": 7952,
+      "id": "padel-06",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC06367.jpg",
+      "bytes": 2647539,
+      "width": 5304,
+      "height": 7952,
+      "id": "padel-07",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC06383.jpg",
+      "bytes": 2492024,
+      "width": 5304,
+      "height": 7952,
+      "id": "padel-08",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC06389.jpg",
+      "bytes": 2107776,
+      "width": 5039,
+      "height": 7554,
+      "id": "padel-09",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC09609.jpg",
+      "bytes": 2156843,
+      "width": 3316,
+      "height": 4145,
+      "id": "padel-10",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC09987 (1).jpg",
+      "bytes": 6314148,
+      "width": 5304,
+      "height": 6630,
+      "id": "padel-11",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "DSC09990 (1).jpg",
+      "bytes": 5261575,
+      "width": 5304,
+      "height": 6630,
+      "id": "padel-12",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous12.png",
+      "bytes": 8218489,
+      "width": 1884,
+      "height": 3350,
+      "id": "padel-13",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous13.png",
+      "bytes": 8794205,
+      "width": 2160,
+      "height": 3840,
+      "id": "padel-14",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous2.png",
+      "bytes": 7694783,
+      "width": 1791,
+      "height": 3136,
+      "id": "padel-15",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous4.png",
+      "bytes": 6649687,
+      "width": 1822,
+      "height": 3240,
+      "id": "padel-16",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous5.png",
+      "bytes": 3840841,
+      "width": 1254,
+      "height": 2228,
+      "id": "padel-17",
+      "decision": "published",
+      "widths": [
+        480,
+        960
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous7.png",
+      "bytes": 9209401,
+      "width": 1861,
+      "height": 3308,
+      "id": "padel-18",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "padel",
+      "source": "ferdaous9.png",
+      "bytes": 11404598,
+      "width": 2160,
+      "height": 3840,
+      "id": "padel-19",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00101.jpg",
+      "bytes": 5448230,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-01",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00106.jpg",
+      "bytes": 5117499,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-02",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00289.jpg",
+      "bytes": 6885340,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-03",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00433.jpg",
+      "bytes": 5583453,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-04",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00495.jpg",
+      "bytes": 2667045,
+      "width": 2240,
+      "height": 2800,
+      "id": "events-05",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00600.jpg",
+      "bytes": 3401133,
+      "width": 2240,
+      "height": 2800,
+      "id": "events-06",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00623.jpg",
+      "bytes": 3342085,
+      "width": 2240,
+      "height": 2800,
+      "id": "events-07",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00729.jpg",
+      "bytes": 2703233,
+      "width": 2240,
+      "height": 2800,
+      "id": "events-08",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC00843.jpg",
+      "bytes": 2537452,
+      "width": 2240,
+      "height": 2800,
+      "id": "events-09",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC01188.jpg",
+      "bytes": 2678828,
+      "width": 2240,
+      "height": 2800,
+      "id": "events-10",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC03169.jpg",
+      "bytes": 3747689,
+      "width": 2800,
+      "height": 1868,
+      "id": "events-11",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC04752.jpg",
+      "bytes": 1398879,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-12",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC04765.jpg",
+      "bytes": 1265531,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-13",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05252.jpg",
+      "bytes": 1784959,
+      "width": 7952,
+      "height": 5304,
+      "id": "events-14",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05297.jpg",
+      "bytes": 1510178,
+      "width": 6948,
+      "height": 4634,
+      "id": "events-15",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05329.jpg",
+      "bytes": 1690215,
+      "width": 7631,
+      "height": 5090,
+      "id": "events-16",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05475.jpg",
+      "bytes": 3901025,
+      "width": 5773,
+      "height": 3851,
+      "id": "events-17",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05510.jpg",
+      "bytes": 4220229,
+      "width": 3851,
+      "height": 5773,
+      "id": "events-18",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05541.jpg",
+      "bytes": 3865542,
+      "width": 3851,
+      "height": 5773,
+      "id": "events-19",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05679.jpg",
+      "bytes": 4316721,
+      "width": 7474,
+      "height": 4985,
+      "id": "events-20",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    },
+    {
+      "collection": "events",
+      "source": "DSC05704.jpg",
+      "bytes": 3475170,
+      "width": 7023,
+      "height": 4684,
+      "id": "events-21",
+      "decision": "published",
+      "widths": [
+        480,
+        960,
+        1600,
+        2400
+      ]
+    }
+  ]
+}

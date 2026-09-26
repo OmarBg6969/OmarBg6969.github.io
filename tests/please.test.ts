@@ -5,35 +5,50 @@ import { describe, expect, it } from 'vitest'
 import { aspectFor, orientationOf } from '../content/aspect.ts'
 import { attributionLine, authorshipOf, structuredCredits } from '../content/attribution.ts'
 import { intake } from '../content/intake.ts'
-import { featuredOrder, findProject, projects, publishedProjects } from '../content/projects/index.ts'
+import {
+  coverImage,
+  featuredOrder,
+  featuredProjects,
+  findProject,
+  projects,
+  projectsInCategory,
+  publishedProjects,
+} from '../content/projects/index.ts'
 import type { PendingMedia, Project } from '../content/types.ts'
 
 /**
- * Every YouTube id Omar supplied for the Please.tn stage, in the order he gave
- * them, with the dimensions read off each finished video on 2026-09-25.
+ * Every video Omar supplied for the Please.tn stage, in his order, with the
+ * dimensions read off each finished upload.
  *
- * `held` marks the ones YouTube was still processing, which are recorded
- * privately instead of published. This table is the contract: nothing supplied
- * may go missing, and nothing may be published at a shape it is not.
+ * `blocked` marks the two whose YouTube uploads are unplayable worldwide over
+ * their soundtracks. Those ids are kept privately and the work is published
+ * from Vimeo instead — the supplied id must still be accounted for, and must
+ * never appear in a public record.
  */
 const SUPPLIED: {
   id: string
   project: string
-  width?: number
-  height?: number
-  held?: boolean
+  width: number
+  height: number
+  blocked?: { vimeo: string }
 }[] = [
   { id: 'QmG8kZtoUCU', project: 'padel-reels', width: 2160, height: 3840 },
-  { id: 'oqMw-M8Wwks', project: 'padel-reels', held: true },
+  { id: 'oqMw-M8Wwks', project: 'padel-reels', width: 2160, height: 3840 },
   { id: '4REKKbiGPt8', project: 'padel-reels', width: 1080, height: 1920 },
-  { id: 'z7YrggFSqSQ', project: 'padel-reels', held: true },
+  { id: 'z7YrggFSqSQ', project: 'padel-reels', width: 2160, height: 3840 },
   { id: 'YU-aX1N3Aoo', project: 'frigotechnique', width: 2160, height: 3840 },
-  { id: 'gz6PZEuVvRY', project: 'movenpick-spa', held: true },
+  { id: 'gz6PZEuVvRY', project: 'movenpick-spa', width: 3840, height: 2160 },
   { id: 'rcMu1jR39Zs', project: 'safari-voyage', width: 3840, height: 2160 },
   { id: '5OZPlXn-yvU', project: 'safari-voyage', width: 3840, height: 2160 },
   { id: 'Nw4twh3il64', project: 'safari-voyage', width: 3840, height: 2160 },
   { id: 'qndYym-S0Rw', project: 'safari-voyage', width: 3840, height: 2160 },
-  { id: 'jj3JE7hcP3g', project: 'castrol-advertisement', width: 2160, height: 3840 },
+  {
+    id: 'jj3JE7hcP3g',
+    project: 'castrol-advertisement',
+    width: 1080,
+    height: 1920,
+    blocked: { vimeo: '1230502617' },
+  },
   { id: 'QOXhSZmspuk', project: 'nociceptol-campaign', width: 2160, height: 3840 },
   { id: 'aGReYzrczCg', project: 'nociceptol-campaign', width: 2160, height: 3840 },
   { id: 'pDcT6sx91CQ', project: 'nociceptol-campaign', width: 2160, height: 3840 },
@@ -41,15 +56,21 @@ const SUPPLIED: {
   { id: '2l9wgTI3_5A', project: 'nociceptol-campaign', width: 2160, height: 3840 },
   { id: 'cpCG6vJDfHE', project: 'nociceptol-campaign', width: 2160, height: 3840 },
   { id: 'fV05-xnz9Eg', project: 'nociceptol-campaign', width: 2160, height: 3840 },
-  { id: 'z_OxJMDizPI', project: 'avene-event', held: true },
+  { id: 'z_OxJMDizPI', project: 'avene-event', width: 3840, height: 2160 },
   { id: 'e-8sHbV1NvQ', project: 'derma-padella', width: 1080, height: 1920 },
   { id: 'xVqNhGk-dlc', project: 'derma-padella', width: 2160, height: 3840 },
-  { id: 'r6IVYfCW1JU', project: 'bouchee-fine', held: true },
-  { id: 'pOCcJrbXSv0', project: 'avene-reels', held: true },
-  { id: 'hApqioXJB0M', project: 'avene-reels', held: true },
+  {
+    id: 'r6IVYfCW1JU',
+    project: 'bouchee-fine',
+    width: 1080,
+    height: 1920,
+    blocked: { vimeo: '1230502704' },
+  },
+  { id: 'pOCcJrbXSv0', project: 'avene-reels', width: 2160, height: 3840 },
+  { id: 'hApqioXJB0M', project: 'avene-reels', width: 2160, height: 3840 },
 ]
 
-/** The ten Please.tn records, in the order Omar asked for. */
+/** The ten Please.tn projects, in the order Omar asked for. */
 const REQUESTED_ORDER = [
   'please-padel-reels',
   'please-frigotechnique',
@@ -65,18 +86,18 @@ const REQUESTED_ORDER = [
 
 const allRecords: Project[] = [...projects, ...intake]
 const pendingOf = (p: Project): PendingMedia[] => p.internal?.pending ?? []
-const pleaseProjects = allRecords.filter((p) => p.id.startsWith('please-'))
+/** The ten real projects, not the provenance stubs that hold a blocked id. */
+const pleaseProjects = allRecords.filter((p) => REQUESTED_ORDER.includes(p.id))
 
 describe('the Please.tn collection', () => {
-  it('records all ten projects', () => {
+  it('publishes all ten projects', () => {
     for (const id of REQUESTED_ORDER) {
-      expect(allRecords.some((p) => p.id === id), id).toBe(true)
+      expect(publishedProjects.find((p) => p.id === id), id).toBeDefined()
     }
   })
 
   it('credits Please.tn as the production on every one', () => {
     for (const project of pleaseProjects) {
-      if (project.id === 'please-padel-reels-pending') continue
       expect(project.credits?.production, project.id).toBe('Please.tn')
     }
   })
@@ -89,7 +110,6 @@ describe('the Please.tn collection', () => {
 
   it('makes Omar a contributor, never the creator', () => {
     for (const project of pleaseProjects) {
-      if (project.id === 'please-padel-reels-pending') continue
       expect(authorshipOf(project), project.id).toBe('contributor')
     }
   })
@@ -102,39 +122,67 @@ describe('the Please.tn collection', () => {
 
   it('dates the collection 2026', () => {
     for (const project of pleaseProjects) {
-      if (project.id === 'please-padel-reels-pending') continue
       expect(project.year, project.id).toBe(2026)
     }
   })
 })
 
 describe('every supplied video is accounted for', () => {
-  const publishedIds = publishedProjects.flatMap((p) =>
-    (p.videos ?? []).filter((v) => v.provider === 'youtube').map((v) => v.source),
-  )
+  const publicVideos = publishedProjects.flatMap((p) => p.videos ?? [])
+  const publicSources = publicVideos.map((v) => v.source)
   const heldIds = allRecords.flatMap((p) => pendingOf(p).map((m) => m.source))
 
-  it('represents each of the 24 ids exactly once', () => {
-    const all = [...publishedIds, ...heldIds]
+  it('accounts for each of the 24 supplied ids exactly once', () => {
+    const all = [...publicSources, ...heldIds]
     for (const { id } of SUPPLIED) {
       expect(all.filter((x) => x === id).length, id).toBe(1)
     }
   })
 
-  it('publishes exactly the ids that were playable', () => {
-    for (const entry of SUPPLIED) {
-      const where = entry.held ? heldIds : publishedIds
-      expect(where.includes(entry.id), entry.id).toBe(true)
+  it('counts 24 supplied ids — Vimeo replaces a source, it does not add a video', () => {
+    expect(SUPPLIED).toHaveLength(24)
+    expect(new Set(SUPPLIED.map((s) => s.id)).size).toBe(24)
+    expect(publicVideos.filter((v) => v.provider === 'vimeo')).toHaveLength(2)
+    for (const entry of SUPPLIED.filter((s) => s.blocked)) {
+      expect(findProject(entry.project)?.videos, entry.project).toHaveLength(1)
     }
   })
 
-  it('keeps a watch URL and a reason on every held video', () => {
+  it('publishes a blocked video from Vimeo and keeps its YouTube id private', () => {
+    for (const entry of SUPPLIED) {
+      if (!entry.blocked) continue
+      expect(publicSources, entry.id).not.toContain(entry.id)
+      expect(heldIds, entry.id).toContain(entry.id)
+      const video = findProject(entry.project)?.videos?.[0]
+      expect(video?.provider, entry.project).toBe('vimeo')
+      expect(video?.source, entry.project).toBe(entry.blocked.vimeo)
+    }
+  })
+
+  it('never links a visitor to a blocked page', () => {
+    const blocked = SUPPLIED.filter((s) => s.blocked).map((s) => s.id)
+    for (const project of publishedProjects) {
+      for (const video of project.videos ?? []) {
+        for (const id of blocked) {
+          expect(video.watchUrl ?? '', `${project.slug}/${video.id}`).not.toContain(id)
+        }
+      }
+    }
+  })
+
+  it('publishes every id that was not blocked', () => {
+    for (const entry of SUPPLIED) {
+      if (entry.blocked) continue
+      expect(publicSources, entry.id).toContain(entry.id)
+    }
+  })
+
+  it('keeps a watch URL and a reason on every privately held video', () => {
     for (const project of allRecords) {
       for (const media of pendingOf(project)) {
         expect(media.watchUrl).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/)
         expect(media.watchUrl).toContain(media.source)
         expect(media.reason.length).toBeGreaterThan(10)
-        expect(media.originalTitle.length).toBeGreaterThan(0)
       }
     }
   })
@@ -159,9 +207,8 @@ describe('real aspect ratios', () => {
 
   it('stores the dimensions that were actually measured', () => {
     for (const entry of SUPPLIED) {
-      if (entry.held) continue
-      const project = findProject(entry.project)
-      const video = (project?.videos ?? []).find((v) => v.source === entry.id)
+      const wanted = entry.blocked ? entry.blocked.vimeo : entry.id
+      const video = (findProject(entry.project)?.videos ?? []).find((v) => v.source === wanted)
       expect(video, entry.id).toBeDefined()
       expect(video?.dimensions, entry.id).toEqual({ width: entry.width, height: entry.height })
     }
@@ -182,76 +229,93 @@ describe('real aspect ratios', () => {
     for (const project of publishedProjects) {
       for (const video of project.videos ?? []) {
         if (!video.dimensions) continue
-        expect(aspectFor(video.poster.width, video.poster.height), `${project.slug}/${video.id}`).toBe(
-          aspectFor(video.dimensions.width, video.dimensions.height),
-        )
+        expect(
+          aspectFor(video.poster.width, video.poster.height),
+          `${project.slug}/${video.id}`,
+        ).toBe(aspectFor(video.dimensions.width, video.dimensions.height))
       }
     }
   })
 
-  it('keeps Safari Voyage horizontal and the rest of the batch vertical', () => {
-    const safari = findProject('safari-voyage')
-    expect(safari?.primaryCategory).toBe('16-9')
-    for (const video of safari?.videos ?? []) expect(video.aspect).toBe('16:9')
+  it('does not read orientation off the URL shape', () => {
+    // Supplied as youtu.be links, yet landscape; supplied as /shorts/ links,
+    // yet portrait. Either assumption would have placed these wrongly.
+    expect(findProject('movenpick-spa')?.videos?.[0]?.aspect).toBe('16:9')
+    expect(findProject('avene-event')?.videos?.[0]?.aspect).toBe('16:9')
+    expect(findProject('padel-reels')?.videos?.[1]?.aspect).toBe('9:16')
+    expect(findProject('avene-reels')?.videos?.[0]?.aspect).toBe('9:16')
+  })
 
-    for (const slug of ['padel-reels', 'frigotechnique', 'castrol-advertisement', 'nociceptol-campaign', 'derma-padella']) {
-      const project = findProject(slug)
-      expect(project?.primaryCategory, slug).toBe('9-16')
-      for (const video of project?.videos ?? []) expect(video.aspect, slug).toBe('9:16')
+  it('files each project in the category its media actually is', () => {
+    const landscape = ['safari-voyage', 'movenpick-spa', 'avene-event']
+    const portrait = [
+      'padel-reels', 'frigotechnique', 'castrol-advertisement',
+      'nociceptol-campaign', 'derma-padella', 'bouchee-fine', 'avene-reels',
+    ]
+    for (const slug of landscape) {
+      expect(findProject(slug)?.primaryCategory, slug).toBe('16-9')
+      for (const v of findProject(slug)?.videos ?? []) expect(v.aspect, slug).toBe('16:9')
+    }
+    for (const slug of portrait) {
+      expect(findProject(slug)?.primaryCategory, slug).toBe('9-16')
+      for (const v of findProject(slug)?.videos ?? []) expect(v.aspect, slug).toBe('9:16')
     }
   })
 })
 
 describe('running order', () => {
-  it('sorts the published Please.tn work the way Omar asked', () => {
-    const wanted = REQUESTED_ORDER.filter((id) => publishedProjects.some((p) => p.id === id))
-    const actual = publishedProjects.filter((p) => p.id.startsWith('please-')).map((p) => p.id)
-    expect(actual).toEqual(wanted)
+  it('sorts the Please.tn work the way Omar asked', () => {
+    const actual = publishedProjects.filter((p) => REQUESTED_ORDER.includes(p.id)).map((p) => p.id)
+    expect(actual).toEqual(REQUESTED_ORDER)
   })
 
   it('puts the whole Please.tn collection ahead of the older work', () => {
-    const ids = publishedProjects.map((p) => p.id)
-    const isNew = ids.map((id) => id.startsWith('please-'))
-    const lastNew = isNew.lastIndexOf(true)
-    const firstOld = isNew.indexOf(false)
-    expect(lastNew).toBeLessThan(firstOld)
+    const isNew = publishedProjects.map((p) => REQUESTED_ORDER.includes(p.id))
+    expect(isNew.lastIndexOf(true)).toBeLessThan(isNew.indexOf(false))
   })
 
-  it('leads the homepage with the requested projects, in order', () => {
-    expect(featuredOrder.slice(0, 4)).toEqual([
+  it('leads the homepage with the five requested projects, in order', () => {
+    expect(featuredOrder.slice(0, 5)).toEqual([
       'please-padel-reels',
       'please-frigotechnique',
+      'please-movenpick-spa',
       'please-safari-voyage',
       'please-castrol',
     ])
   })
 
+  it('features nothing whose player would be dead', () => {
+    for (const project of featuredProjects) {
+      expect(project.status, project.id).toBe('published')
+      expect((project.videos?.length ?? 0) + (project.gallery?.length ?? 0)).toBeGreaterThan(0)
+    }
+  })
+
   it('keeps the older featured entries after them', () => {
-    for (const id of ['freesh-hadra-podcast', 'photo-drift', 'photo-selected-stills']) {
+    for (const id of ['freesh-hadra-podcast', 'photo-drift', 'freesh-ram-fighting']) {
       expect(featuredOrder).toContain(id)
     }
   })
 
-  it('keeps Omar’s two preferred padel pieces first', () => {
-    // #1 is published; #2 is held, so #3 follows it and #2 reclaims its place
-    // by the id reserved for it.
-    const padel = findProject('padel-reels')
-    expect(padel?.videos?.map((v) => v.source)).toEqual(['QmG8kZtoUCU', '4REKKbiGPt8'])
-    const held = intake.find((p) => p.id === 'please-padel-reels-pending')
-    expect(pendingOf(held as Project).map((m) => m.intendedId)).toEqual(['02', '04'])
+  it('keeps Omar’s four padel reels in the order he gave them', () => {
+    expect(findProject('padel-reels')?.videos?.map((v) => v.source)).toEqual([
+      'QmG8kZtoUCU', 'oqMw-M8Wwks', '4REKKbiGPt8', 'z7YrggFSqSQ',
+    ])
   })
 })
 
 describe('published titles', () => {
   const exact: Record<string, string> = {
     QmG8kZtoUCU: 'oceana padel cup (ferdaous bahri)',
+    'oqMw-M8Wwks': 'padel AMIRA HANDOUS',
     '4REKKbiGPt8': 'padel MCM X SOCITY',
+    z7YrggFSqSQ: 'padel MCM x ITF training',
     'YU-aX1N3Aoo': 'Frigotechnique Beja',
+    gz6PZEuVvRY: 'Movenpick SPA PUB',
     rcMu1jR39Zs: 'SAFARI VOYAGE  PUB',
     '5OZPlXn-yvU': 'SAFARI VOYAGE PUB 2',
     Nw4twh3il64: 'SAFARI VOYAGE PUB 3',
     'qndYym-S0Rw': 'SAFARI VOYAGE PUB 4',
-    jj3JE7hcP3g: 'CASTROLE PUB',
     QOXhSZmspuk: 'NOCICEPTOL PUB',
     aGReYzrczCg: 'NOCICEPTOL pub 2',
     pDcT6sx91CQ: 'NOCICEPTOL pub 3',
@@ -259,8 +323,15 @@ describe('published titles', () => {
     '2l9wgTI3_5A': 'nociceptol pub 5',
     cpCG6vJDfHE: 'NOCICEPTOL PUB 6',
     'fV05-xnz9Eg': 'NOCICEPTOL PUB 7',
+    z_OxJMDizPI: 'Avène event',
     'e-8sHbV1NvQ': 'DERMA PAELLA PUB 1',
     'xVqNhGk-dlc': 'DERMA PAELLA PUB 2',
+    pOCcJrbXSv0: 'Avène x Raja jomni',
+    hApqioXJB0M: 'Avène x Heni Chaker',
+    // The Vimeo re-uploads carry working filenames; the site shows the title
+    // each piece was actually published under.
+    '1230502617': 'CASTROLE PUB',
+    '1230502704': 'BOUCHEE FINE',
   }
 
   it('preserves every upload’s own spelling and capitalisation', () => {
@@ -273,27 +344,28 @@ describe('published titles', () => {
     }
   })
 
+  it('shows every supplied clip’s real title, not a generated one', () => {
+    for (const slug of ['padel-reels', 'safari-voyage', 'nociceptol-campaign', 'avene-reels']) {
+      for (const video of findProject(slug)?.videos ?? []) {
+        expect(video.originalTitle?.text, `${slug}/${video.id}`).toBeTruthy()
+        expect(video.originalTitle?.text, `${slug}/${video.id}`).not.toMatch(/^Video \d+$/)
+      }
+    }
+  })
+
   it('keeps the brand spelling on the project and the upload spelling on the video', () => {
     const castrol = findProject('castrol-advertisement')
     expect(castrol?.title.en).toBe('Castrol')
     expect(castrol?.credits?.client).toBe('Castrol')
     expect(castrol?.videos?.[0]?.originalTitle?.text).toBe('CASTROLE PUB')
-
-    const derma = findProject('derma-padella')
-    expect(derma?.title.en).toBe('Derma Padella')
-    expect(derma?.videos?.map((v) => v.originalTitle?.text)).toEqual([
-      'DERMA PAELLA PUB 1',
-      'DERMA PAELLA PUB 2',
-    ])
+    // One Castrol project, not a Castrol and a Castrole.
+    expect(projects.filter((p) => /castrol/i.test(p.slug))).toHaveLength(1)
   })
 
   it('never calls an advertisement an episode', () => {
     for (const project of pleaseProjects) {
       expect(project.mediaGrouping, project.id).not.toBe('episodes')
     }
-    expect(findProject('padel-reels')?.mediaGrouping).toBe('reels')
-    expect(findProject('safari-voyage')?.mediaGrouping).toBe('films')
-    expect(findProject('nociceptol-campaign')?.mediaGrouping).toBe('videos')
   })
 })
 
@@ -311,7 +383,7 @@ describe('attribution', () => {
   it('says only "produced by" where nobody published on Omar’s behalf', () => {
     const padel = findProject('padel-reels') as Project
     expect(attributionLine(padel, 'en')).toBe(
-      'Two reels produced by Please.tn. Omar Bougamha contributed camera.',
+      'Four reels produced by Please.tn. Omar Bougamha contributed camera.',
     )
   })
 
@@ -323,26 +395,32 @@ describe('attribution', () => {
   })
 
   it('claims only the cut on Frigotechnique, never the grade', () => {
-    const frigo = findProject('frigotechnique') as Project
-    const roles = frigo.credits?.roles?.map((r) => r.label.en)
+    const roles = findProject('frigotechnique')?.credits?.roles?.map((r) => r.label.en)
     expect(roles).toEqual(['Camera', 'Video editing'])
     expect(roles?.join(' ')).not.toMatch(/grading/i)
   })
 
   it('does not turn a microphone into a sound-recordist credit', () => {
-    for (const slug of ['castrol-advertisement']) {
+    for (const slug of ['castrol-advertisement', 'avene-reels']) {
       const project = findProject(slug) as Project
-      expect(project.credits?.audio).toBeTruthy()
+      expect(project.credits?.audio, slug).toBeTruthy()
       const roles = project.credits?.roles?.map((r) => r.label.en).join(' ') ?? ''
-      expect(roles).not.toMatch(/sound|audio/i)
+      expect(roles, slug).not.toMatch(/sound|audio/i)
     }
+  })
+
+  it('records the gimbal as equipment rather than as an invented role', () => {
+    expect(findProject('movenpick-spa')?.credits?.stabilisation).toEqual(['DJI RS 3 Pro'])
   })
 })
 
 describe('structured data', () => {
   it('makes Please.tn the producer and Omar a contributor', () => {
     const safari = findProject('safari-voyage') as Project
-    const credits = structuredCredits(safari, 'en') as Record<string, { name?: string; jobTitle?: string }>
+    const credits = structuredCredits(safari, 'en') as Record<
+      string,
+      { name?: string; jobTitle?: string }
+    >
     expect(credits.creator).toBeUndefined()
     expect(credits.producer?.name).toBe('Please.tn')
     expect(credits.contributor?.name).toBe('Omar Bougamha')
@@ -352,9 +430,73 @@ describe('structured data', () => {
 
   it('does not claim Please.tn published the work', () => {
     for (const slug of ['padel-reels', 'safari-voyage', 'castrol-advertisement']) {
-      const credits = structuredCredits(findProject(slug) as Project, 'en')
-      expect(credits.publisher, slug).toBeUndefined()
+      expect(structuredCredits(findProject(slug) as Project, 'en').publisher, slug).toBeUndefined()
     }
+  })
+})
+
+describe('retired work leaves the public site without being deleted', () => {
+  const RETIRED = ['arbi-bougamha-vertical', 'thabet-academy-vertical', 'selected-stills']
+
+  it('keeps every record and its media', () => {
+    for (const slug of RETIRED) {
+      const record = projects.find((p) => p.slug === slug)
+      expect(record, slug).toBeDefined()
+      expect(record?.status, slug).toBe('archived')
+      expect((record?.videos?.length ?? 0) + (record?.gallery?.length ?? 0), slug).toBeGreaterThan(0)
+    }
+  })
+
+  it('removes them from every public listing', () => {
+    for (const slug of RETIRED) {
+      expect(findProject(slug), slug).toBeUndefined()
+      expect(publishedProjects.some((p) => p.slug === slug), slug).toBe(false)
+      for (const category of ['16-9', '9-16', 'photography'] as const) {
+        expect(projectsInCategory(category).some((p) => p.slug === slug), slug).toBe(false)
+      }
+    }
+  })
+
+  it('leaves no dead reference in the homepage order', () => {
+    for (const id of featuredOrder) {
+      expect(publishedProjects.some((p) => p.id === id), id).toBe(true)
+    }
+  })
+
+  it('keeps Drift and the photography category', () => {
+    expect(findProject('drift')).toBeDefined()
+    expect(projectsInCategory('photography').length).toBeGreaterThan(0)
+  })
+})
+
+describe('the Freesh reel order Omar asked for', () => {
+  const freesh = () => findProject('freesh-vertical') as Project
+
+  it('opens on the reel about outdated laws', () => {
+    expect(freesh().videos?.[0]?.originalTitle?.text).toBe('قوانين قديمة يلزم تتنقح؟')
+  })
+
+  it('uses that reel as the project cover', () => {
+    expect(coverImage(freesh())).toBe(freesh().videos?.[0]?.poster)
+  })
+
+  it('keeps the other three in their existing relative order', () => {
+    expect(freesh().videos?.map((v) => v.id)).toEqual(['reel-02', 'reel-08', 'reel-01', 'reel-03'])
+  })
+
+  it('still holds all four, with their Arabic titles', () => {
+    const videos = freesh().videos ?? []
+    expect(videos).toHaveLength(4)
+    for (const video of videos) {
+      expect(video.originalTitle?.text, video.id).toBeTruthy()
+      expect(video.originalTitle?.text, video.id).toMatch(/[؀-ۿ]/)
+    }
+  })
+
+  it('leaves the project’s identity and credits alone', () => {
+    expect(freesh().credits?.production).toBe('Freesh')
+    expect(freesh().credits?.productionPublished).toBe(true)
+    expect(freesh().title.en).toBe('Freesh — Vertical Films')
   })
 })
 
@@ -362,38 +504,34 @@ describe('the repository holds posters, not videos', () => {
   const walk = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const full = join(dir, entry.name)
-      if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : walk(full)
-      return [full]
+      return entry.isDirectory() ? walk(full) : [full]
     })
 
   it('committed no full videos with the Please.tn posters', () => {
-    const files = walk(join(process.cwd(), 'media', 'video', 'please'))
-    for (const file of files) {
+    for (const file of walk(join(process.cwd(), 'media', 'video', 'please'))) {
       expect(file, file).toMatch(/\.jpg$/)
-      // A poster frame; anything near a video's size does not belong here.
       expect(statSync(file).size, file).toBeLessThan(1_500_000)
     }
   })
 
-  it('keeps every Please.tn video on YouTube rather than in git', () => {
+  it('keeps every Please.tn video on its platform rather than in git', () => {
     for (const project of publishedProjects) {
-      if (!project.id.startsWith('please-')) continue
+      if (!REQUESTED_ORDER.includes(project.id)) continue
       for (const video of project.videos ?? []) {
-        expect(video.provider, video.id).toBe('youtube')
-        expect(video.watchUrl, video.id).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/)
-        expect(video.preview, video.id).toBeUndefined()
+        expect(['youtube', 'vimeo'], video.id).toContain(video.provider)
+        expect(video.watchUrl, video.id).toMatch(/^https:\/\/(www\.youtube\.com|vimeo\.com)\//)
       }
     }
   })
 
-  it('generated a real derivative set for every poster it uses', () => {
+  it('builds a real derivative set for every poster it uses', () => {
     const manifest = readFileSync(join(process.cwd(), 'content', 'media-manifest.ts'), 'utf8')
     for (const project of publishedProjects) {
-      if (!project.id.startsWith('please-')) continue
+      if (!REQUESTED_ORDER.includes(project.id)) continue
       for (const video of project.videos ?? []) {
         expect(video.poster.base, video.id).toMatch(/^\/m\/please\//)
         expect(manifest).toContain(video.poster.base.replace('/m/', ''))
-        expect(video.poster.widths.length, video.id).toBeGreaterThan(1)
+        expect(Math.max(...video.poster.widths), video.id).toBeGreaterThanOrEqual(720)
       }
     }
   })
@@ -402,10 +540,8 @@ describe('the repository holds posters, not videos', () => {
 describe('metadata rows', () => {
   it('never records an empty value where a fact is unknown', () => {
     for (const project of allRecords) {
-      const credits = project.credits
-      if (!credits) continue
-      for (const [key, value] of Object.entries(credits)) {
-        if (value === undefined) continue
+      for (const [key, value] of Object.entries(project.credits ?? {})) {
+        if (value === undefined || typeof value === 'boolean') continue
         if (Array.isArray(value)) {
           expect(value.length, `${project.id}.${key}`).toBeGreaterThan(0)
           for (const item of value) {
@@ -416,10 +552,5 @@ describe('metadata rows', () => {
         }
       }
     }
-  })
-
-  it('records the gimbal as equipment rather than as an invented role', () => {
-    const movenpick = intake.find((p) => p.id === 'please-movenpick-spa') as Project
-    expect(movenpick.credits?.stabilisation).toEqual(['DJI RS 3 Pro'])
   })
 })

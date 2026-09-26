@@ -175,10 +175,6 @@ export const en = {
     linkedin: 'LinkedIn',
     copy: 'Copy',
     copied: 'Copied',
-    requestCv: 'Request my CV',
-    cvSubject: 'CV Request — Omar Bougamha',
-    cvBody:
-      "Hello Omar,\n\nI came across your portfolio and I'd like to receive your CV.\n\n— ",
   },
   notFound: {
     title: 'Page not found',

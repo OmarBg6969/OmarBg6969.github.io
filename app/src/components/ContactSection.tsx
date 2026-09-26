@@ -40,10 +40,6 @@ export function ContactSection() {
   const { t } = useLocale()
   const reveal = useReveal<HTMLDivElement>()
 
-  const cvHref = contact.email
-    ? `mailto:${contact.email}?subject=${encodeURIComponent(t.contact.cvSubject)}&body=${encodeURIComponent(t.contact.cvBody)}`
-    : undefined
-
   const channels = [
     contact.email && {
       key: 'email',
@@ -111,16 +107,6 @@ export function ContactSection() {
           ))}
         </ul>
 
-        {/* No CV file is published anywhere; the request goes straight to Omar.
-            With no verified email address this control is not rendered at all,
-            rather than rendered dead. */}
-        {cvHref && (
-          <p className="contact__cv">
-            <a className="button button--solid" href={cvHref}>
-              {t.contact.requestCv}
-            </a>
-          </p>
-        )}
       </div>
     </section>
   )

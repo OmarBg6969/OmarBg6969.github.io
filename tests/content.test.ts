@@ -148,15 +148,16 @@ describe('urls', () => {
     }
   })
 
-  it('keeps the Padel video and photography records separate', () => {
-    // The video project is published; the photography shoot and the two held
-    // reels are not. All three stay distinct records.
-    expect(findProject('padel-reels')).toBeDefined()
-    const padelDrafts = intake.filter((p) => p.slug.includes('padel'))
-    expect(padelDrafts.map((p) => p.id).sort()).toEqual([
-      'photo-padel',
-      'please-padel-reels-pending',
-    ])
+  it('keeps the Padel video and photography projects separate', () => {
+    // Both are published now. They stay two records: a shared word is not
+    // evidence that the reels and the photographs are one commission.
+    const reels = findProject('padel-reels')
+    const photos = findProject('padel-photography')
+    expect(reels?.contentKind).toBe('video')
+    expect(photos?.contentKind).toBe('photography')
+    expect(reels?.id).not.toBe(photos?.id)
+    expect(photos?.videos).toBeUndefined()
+    expect(reels?.gallery).toBeUndefined()
   })
 })
 
@@ -254,7 +255,6 @@ describe('dictionaries', () => {
     'project.fields.client',
     'project.fields.format',
     'contact.linkedin',
-    'contact.cvSubject',
     'categories.16-9.label',
     'categories.16-9.short',
     'categories.9-16.label',

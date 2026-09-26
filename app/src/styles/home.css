@@ -596,7 +596,4 @@
     gap: var(--space-4xl);
   }
 
-  .contact__cv {
-    grid-column: 2;
-  }
 }

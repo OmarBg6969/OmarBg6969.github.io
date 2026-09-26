@@ -12,6 +12,9 @@
 import type { Category, Locale, MediaGrouping, Project } from '../types.ts'
 
 import { arbiBougamhaVertical } from './arbi-bougamha-vertical.ts'
+import { aveneEvent } from './avene-event.ts'
+import { aveneReels } from './avene-reels.ts'
+import { boucheeFine } from './bouchee-fine.ts'
 import { castrolAdvertisement } from './castrol-advertisement.ts'
 import { dermaPadella } from './derma-padella.ts'
 import { drift } from './drift.ts'
@@ -19,10 +22,13 @@ import { esperanceDeTunis } from './esperance-de-tunis.ts'
 import { freeshVertical } from './freesh-vertical.ts'
 import { frigotechnique } from './frigotechnique.ts'
 import { hadraPodcast } from './hadra-podcast.ts'
+import { movenpickSpa } from './movenpick-spa.ts'
 import { nociceptolCampaign } from './nociceptol-campaign.ts'
+import { padelPhotography } from './padel-photography.ts'
 import { padelReels } from './padel-reels.ts'
 import { ramFighting } from './ram-fighting.ts'
 import { safariVoyage } from './safari-voyage.ts'
+import { selectedEventPhotography } from './selected-event-photography.ts'
 import { selectedStills } from './selected-stills.ts'
 import { sosChildrensVillages } from './sos-childrens-villages.ts'
 import { thabetAcademyVertical } from './thabet-academy-vertical.ts'
@@ -33,10 +39,18 @@ export const projects: Project[] = [
   // without renumbering anything that was already here.
   padelReels,
   frigotechnique,
+  movenpickSpa,
   safariVoyage,
   castrolAdvertisement,
   nociceptolCampaign,
+  aveneEvent,
   dermaPadella,
+  boucheeFine,
+  aveneReels,
+
+  // Photography imported from Omar's masters, ahead of the older shoots.
+  padelPhotography,
+  selectedEventPhotography,
 
   hadraPodcast,
   tunisianCourtStories,
@@ -55,15 +69,18 @@ export const projects: Project[] = [
  * homepage. A project listed here still only appears if it is `published`,
  * `featured`, and has media — the three conditions are checked, not assumed.
  *
- * The first entries are the order Omar asked for. Mövenpick Spa belongs third
- * and is missing only because YouTube is still processing its single video;
- * the line is left in place, commented, so restoring it is one edit once the
- * record moves out of intake.
+ * The first five are the order Omar asked for, and every one of them has a
+ * video that actually plays — a featured project whose player is dead is worse
+ * than one fewer featured project.
+ *
+ * Selected Stills was removed from this list when it was archived; a retired
+ * project must not be left referenced here, or the homepage would quietly drop
+ * an entry with no sign of why.
  */
 export const featuredOrder: string[] = [
   'please-padel-reels',
   'please-frigotechnique',
-  // 'please-movenpick-spa',  <- third, as soon as its video is playable
+  'please-movenpick-spa',
   'please-safari-voyage',
   'please-castrol',
 
@@ -72,7 +89,6 @@ export const featuredOrder: string[] = [
   'freesh-court-stories',
   'freesh-vertical',
   'freesh-ram-fighting',
-  'photo-selected-stills',
 ]
 
 export const CATEGORIES: Category[] = ['16-9', '9-16', 'photography']
@@ -152,10 +168,19 @@ export function mediaCountLabel(
 }
 
 /**
- * The cover image for a project in a listing. Photography projects lead with
- * their first photograph, video projects with their first poster.
+ * The cover image for a project in a listing.
+ *
+ * An explicit `coverId` wins, so the strongest frame can represent a shoot
+ * without being dragged to the front of the gallery. Otherwise a project leads
+ * with its first piece of media — the first photograph, or the first poster.
  */
 export function coverImage(project: Project) {
+  if (project.coverId) {
+    const photo = project.gallery?.find((g) => g.id === project.coverId)
+    if (photo) return photo.image
+    const video = project.videos?.find((v) => v.id === project.coverId)
+    if (video) return video.poster
+  }
   if (project.contentKind === 'photography') return project.gallery?.[0]?.image
   return project.videos?.[0]?.poster ?? project.gallery?.[0]?.image
 }

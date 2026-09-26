@@ -11,10 +11,20 @@ import { ROLE, reel } from './_helpers.ts'
  *
  * Source: legacy/original-site/Gallery.html (REELS_DATA reel-6).
  */
+/*
+ * ARCHIVED on 2026-09-26 at Omar's request.
+ *
+ * `archived` is not `deleted`: the record, its media and its credits are all
+ * still here and still valid. It is simply no longer public — `isPublic()`
+ * admits only `published`, so the project leaves every listing, the homepage,
+ * the category counts, the sitemap and the prerendered routes at once, and its
+ * URL answers a real 404 rather than a thin page. Setting `status` back to
+ * `published` restores it exactly as it was.
+ */
 export const thabetAcademyVertical: Project = {
   id: 'thabet-academy-vertical',
   slug: 'thabet-academy-vertical',
-  status: 'published',
+  status: 'archived',
   title: {
     en: 'Thabet Academy — Vertical Films',
     fr: 'Thabet Academy — Films verticaux',

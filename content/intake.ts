@@ -15,7 +15,6 @@
  * `unverified` until the actual files are in hand. None of it is asserted
  * anywhere a visitor can see.
  */
-import { ROLE } from './projects/_helpers.ts'
 import type { Project } from './types.ts'
 
 export const intake: Project[] = [
@@ -43,155 +42,64 @@ export const intake: Project[] = [
   },
 
   // ---------------------------------------------------------------------
-  // Please.tn, 2026. Held back only because YouTube had not finished
-  // processing the video when the record was written: there is no playable
-  // stream, no real dimensions and no frame to take a poster from, and
-  // publishing any of those as a guess would be worse than waiting.
+  // Provenance for two published projects whose public source had to move.
   //
-  // Each record below is otherwise complete. To publish one: re-check the
-  // watch URL, read the finished dimensions, fetch its poster into
-  // media/video/please/, run `npm run media`, move the record into its own
-  // content/projects/<slug>.ts with the `order` noted on it, drop `internal`,
-  // and register it in content/projects/index.ts.
+  // Both edits are cut to licensed music, and YouTube's Content ID blocks both
+  // uploads worldwide — the pages load, the players do not. The work is
+  // published from Vimeo instead; these records keep the original YouTube ids
+  // so the history is not lost, and keep them OUT of the public pages so no
+  // visitor is ever sent to a video that will not play.
+  //
+  // Nothing here is a fallback link. A fallback to a blocked page is worse
+  // than no fallback.
   // ---------------------------------------------------------------------
   {
-    id: 'please-padel-reels-pending',
-    slug: 'padel-reels-pending',
-    status: 'draft',
-    title: { en: 'Padel Reels — held pieces' },
+    id: 'please-castrol-youtube-source',
+    slug: 'castrol-advertisement-youtube-source',
+    status: 'archived',
+    title: { en: 'Castrol — blocked YouTube source' },
     categories: ['9-16'],
     primaryCategory: '9-16',
     contentKind: 'video',
-    order: 120,
+    order: 130,
     internal: {
-      source: 'Supplied by Omar with the YouTube links; checked 2026-09-25.',
+      source: 'Supplied by Omar 2026-09-25; re-checked 2026-09-26.',
       confidence: 'verified',
       reviewNotes: [
-        'These two belong to the published project content/projects/padel-reels.ts, which already carries the other two.',
-        'Add each one back at the id noted below so Omar’s running order and the shareable ?video= links both stay as he gave them.',
+        'Belongs to the published project content/projects/castrol-advertisement.ts, which now plays from Vimeo 1230502617.',
+        'Checked 2026-09-25: playable, 2160x3840. Re-checked 2026-09-26: "Video unavailable" — blocked over the soundtrack.',
+        'Do not restore this as a public source or a fallback link unless YouTube clears the claim. The edit is cut to its music and must not be re-cut.',
+        'The Vimeo upload is titled after a working file, "CASTROLE,vf7". The site shows the published title "CASTROLE PUB" instead; renaming it on Vimeo would make the two agree.',
       ],
       pending: [
         {
           provider: 'youtube',
-          source: 'oqMw-M8Wwks',
-          watchUrl: 'https://www.youtube.com/watch?v=oqMw-M8Wwks',
-          originalTitle: 'padel AMIRA HANDOUS',
-          intendedId: '02',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
-        },
-        {
-          provider: 'youtube',
-          source: 'z7YrggFSqSQ',
-          watchUrl: 'https://www.youtube.com/watch?v=z7YrggFSqSQ',
-          originalTitle: 'padel MCM x ITF training',
-          intendedId: '04',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
-        },
-      ],
-    },
-  },
-  {
-    id: 'please-movenpick-spa',
-    slug: 'movenpick-spa',
-    status: 'draft',
-    title: { en: 'Mövenpick Spa' },
-    categories: ['16-9'],
-    primaryCategory: '16-9',
-    contentKind: 'video',
-    mediaGrouping: 'films',
-    authorship: 'contributor',
-    credits: {
-      client: 'Mövenpick Spa',
-      production: 'Please.tn',
-      roles: [ROLE.cameraGimbal],
-      camera: ['Sony FX3'],
-      stabilisation: ['DJI RS 3 Pro'],
-    },
-    year: 2026,
-    order: 121,
-    internal: {
-      source: 'Supplied by Omar; watch page checked 2026-09-25.',
-      confidence: 'probable',
-      reviewNotes: [
-        'Third in Omar’s homepage order. The commented line is already in featuredOrder; publish with order -80 and featured: true.',
-        'The category above is a PLACEHOLDER, not a finding: the finished dimensions could not be read while the video was processing. Read them before publishing and let the aspect follow them.',
-      ],
-      pending: [
-        {
-          provider: 'youtube',
-          source: 'gz6PZEuVvRY',
-          watchUrl: 'https://www.youtube.com/watch?v=gz6PZEuVvRY',
-          originalTitle: 'Movenpick SPA PUB',
+          source: 'jj3JE7hcP3g',
+          watchUrl: 'https://www.youtube.com/watch?v=jj3JE7hcP3g',
+          originalTitle: 'CASTROLE PUB',
           intendedId: '01',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+          reason: 'Blocked worldwide by a music claim (checked 2026-09-26). Replaced publicly by Vimeo 1230502617.',
         },
       ],
     },
   },
   {
-    id: 'please-avene-event',
-    slug: 'avene-event',
-    status: 'draft',
-    title: { en: 'Avène Event' },
-    categories: ['16-9'],
-    primaryCategory: '16-9',
-    contentKind: 'video',
-    mediaGrouping: 'videos',
-    authorship: 'contributor',
-    credits: {
-      client: 'Avène',
-      production: 'Please.tn',
-      roles: [ROLE.camera],
-      camera: ['Sony FX3'],
-    },
-    year: 2026,
-    order: 122,
-    internal: {
-      source: 'Supplied by Omar; watch page checked 2026-09-25.',
-      confidence: 'probable',
-      reviewNotes: [
-        'Publish with order -40, featured: false.',
-        'The category above is a PLACEHOLDER. Read the finished dimensions before publishing.',
-        '“Avène Event” is a grouping label, not a published title — set titleRole: \'collection\' when publishing.',
-      ],
-      pending: [
-        {
-          provider: 'youtube',
-          source: 'z_OxJMDizPI',
-          watchUrl: 'https://www.youtube.com/watch?v=z_OxJMDizPI',
-          originalTitle: 'Avène event',
-          intendedId: '01',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
-        },
-      ],
-    },
-  },
-  {
-    id: 'please-bouchee-fine',
-    slug: 'bouchee-fine',
-    status: 'draft',
-    title: { en: 'Bouchée Fine' },
+    id: 'please-bouchee-fine-youtube-source',
+    slug: 'bouchee-fine-youtube-source',
+    status: 'archived',
+    title: { en: 'Bouchée Fine — blocked YouTube source' },
     categories: ['9-16'],
     primaryCategory: '9-16',
     contentKind: 'video',
-    mediaGrouping: 'videos',
-    authorship: 'contributor',
-    credits: {
-      client: 'Bouchée Fine',
-      production: 'Please.tn',
-      roles: [ROLE.camera, ROLE.lighting],
-      camera: ['Sony FX3'],
-      lighting: ['Amaran'],
-    },
-    year: 2026,
-    order: 123,
+    order: 131,
     internal: {
-      source: 'Supplied by Omar; watch page checked 2026-09-25.',
-      confidence: 'probable',
+      source: 'Supplied by Omar 2026-09-25; re-checked 2026-09-26.',
+      confidence: 'verified',
       reviewNotes: [
-        'Publish with order -20, featured: false.',
-        'Intended 9:16, but the link is a Shorts URL and that proves nothing about the finished file. Read the real dimensions before publishing.',
-        'One video only. An earlier intake note guessed four; that guess is withdrawn.',
+        'Belongs to the published project content/projects/bouchee-fine.ts, which now plays from Vimeo 1230502704.',
+        'Never became playable on YouTube: "processing" on 2026-09-25, "Video unavailable" on 2026-09-26.',
+        'Do not restore this as a public source or a fallback link unless YouTube clears the claim. The edit is cut to its music and must not be re-cut.',
+        'The Vimeo upload is titled after a working file, "BOUCHEE FINE_V2". The site shows the published title "BOUCHEE FINE" instead.',
       ],
       pending: [
         {
@@ -200,141 +108,21 @@ export const intake: Project[] = [
           watchUrl: 'https://www.youtube.com/watch?v=r6IVYfCW1JU',
           originalTitle: 'BOUCHEE FINE',
           intendedId: '01',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
-        },
-      ],
-    },
-  },
-  {
-    id: 'please-avene-reels',
-    slug: 'avene-reels',
-    status: 'draft',
-    title: { en: 'Avène Reels' },
-    categories: ['9-16'],
-    primaryCategory: '9-16',
-    contentKind: 'video',
-    mediaGrouping: 'reels',
-    authorship: 'contributor',
-    credits: {
-      client: 'Avène',
-      production: 'Please.tn',
-      roles: [ROLE.camera, ROLE.lighting],
-      camera: ['Sony FX3'],
-      lighting: ['Amaran tube light', 'Amaran lights'],
-      audio: ['RØDE microphone'],
-    },
-    year: 2026,
-    order: 124,
-    internal: {
-      source: 'Supplied by Omar; watch pages checked 2026-09-25.',
-      confidence: 'probable',
-      reviewNotes: [
-        'Publish with order -10, featured: false.',
-        'Both videos are unavailable, so the whole project is held rather than published half-empty.',
-        '“Avène Reels” is a grouping label, not a published title — set titleRole: \'collection\' when publishing.',
-        'The microphone model was not supplied; “RØDE microphone” is all that is known and nothing more should be written.',
-      ],
-      pending: [
-        {
-          provider: 'youtube',
-          source: 'pOCcJrbXSv0',
-          watchUrl: 'https://www.youtube.com/watch?v=pOCcJrbXSv0',
-          originalTitle: 'Avène x Raja jomni',
-          intendedId: '01',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
-        },
-        {
-          provider: 'youtube',
-          source: 'hApqioXJB0M',
-          watchUrl: 'https://www.youtube.com/watch?v=hApqioXJB0M',
-          originalTitle: 'Avène x Heni Chaker',
-          intendedId: '02',
-          reason: 'YouTube: “We’re processing this video. Check back later.” (2026-09-25)',
+          reason: 'Blocked worldwide by a music claim (checked 2026-09-26). Replaced publicly by Vimeo 1230502704.',
         },
       ],
     },
   },
 
   // ---------------------------------------------------------------------
-  // Photography shoots named by Omar. No files supplied yet.
+  // Photography. Omar's masters are now imported as two published projects —
+  // Padel Photography and Selected Event Photography — straight from the two
+  // folders he curates by hand.
+  //
+  // The five per-event placeholders that used to sit here (BTK, Avène, Padel,
+  // Tennis, Mantu) are gone deliberately. The event photographs Omar selected
+  // are mixed together in one folder with nothing recording which job each
+  // frame came from, so splitting them into per-client projects would mean
+  // guessing, and a guessed client is a wrong credit on a real company.
   // ---------------------------------------------------------------------
-  {
-    id: 'photo-btk',
-    slug: 'btk-photography',
-    status: 'draft',
-    title: { en: 'BTK' },
-    categories: ['photography'],
-    primaryCategory: 'photography',
-    contentKind: 'photography',
-    order: 110,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: ['Confirm what BTK stands for and whether it is the client or the shoot.'],
-    },
-  },
-  {
-    id: 'photo-avene',
-    slug: 'avene-photography',
-    status: 'draft',
-    title: { en: 'Avène' },
-    categories: ['photography'],
-    primaryCategory: 'photography',
-    contentKind: 'photography',
-    order: 111,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: [
-        'Avène is a skincare brand. Confirm whether the commission came from the brand, a distributor, or an agency before naming a client.',
-      ],
-    },
-  },
-  {
-    id: 'photo-padel',
-    slug: 'padel-photography',
-    status: 'draft',
-    title: { en: 'Padel' },
-    categories: ['photography'],
-    primaryCategory: 'photography',
-    contentKind: 'photography',
-    order: 112,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: [
-        'Deliberately a separate id and slug from the Padel video project. Merge into one mixed project only if the files show a single commission — a shared word is not evidence.',
-      ],
-    },
-  },
-  {
-    id: 'photo-tennis',
-    slug: 'tennis-photography',
-    status: 'draft',
-    title: { en: 'Tennis' },
-    categories: ['photography'],
-    primaryCategory: 'photography',
-    contentKind: 'photography',
-    order: 113,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: ['Confirm whether this is a club, a tournament, or a personal series.'],
-    },
-  },
-  {
-    id: 'photo-mantu',
-    slug: 'mantu-photography',
-    status: 'draft',
-    title: { en: 'Mantu' },
-    categories: ['photography'],
-    primaryCategory: 'photography',
-    contentKind: 'photography',
-    order: 114,
-    internal: {
-      source: 'Named by Omar, 2026-09-24',
-      confidence: 'unverified',
-      reviewNotes: ['Confirm the spelling and who Mantu is.'],
-    },
-  },
 ]

@@ -148,13 +148,19 @@ for (const [n, posterFile] of Object.entries(REEL_POSTER)) {
  */
 console.log('please.tn posters')
 const PLEASE = [
-  'padel-01', 'padel-03',
+  'padel-01', 'padel-02', 'padel-03', 'padel-04',
   'frigotechnique-01',
+  'movenpick-01',
   'safari-01', 'safari-02', 'safari-03', 'safari-04',
+  // Castrol's poster is the Vimeo frame, because the Vimeo upload is what
+  // plays: its YouTube original is blocked worldwide.
   'castrol-01',
   'nociceptol-01', 'nociceptol-02', 'nociceptol-03', 'nociceptol-04',
   'nociceptol-05', 'nociceptol-06', 'nociceptol-07',
+  'avene-event-01',
   'derma-padella-01', 'derma-padella-02',
+  'bouchee-fine-01',
+  'avene-reels-01', 'avene-reels-02',
 ]
 for (const name of PLEASE) {
   const src = join(ROOT, 'media', 'video', 'please', name + '.jpg')

@@ -123,6 +123,7 @@ export const projectSchema = z.object({
   mediaGrouping: z.enum(['episodes', 'videos', 'reels', 'films']).optional(),
   videos: z.array(videoMedia).min(1).optional(),
   gallery: z.array(photoMedia).min(1).optional(),
+  coverId: nonEmpty.optional(),
   authorship: z.enum(['creator', 'contributor']).optional(),
   credits: credits.optional(),
   year: z.number().int().min(2000).max(2100).optional(),
@@ -154,6 +155,14 @@ export const publishedProjectSchema = projectSchema.superRefine((p, ctx) => {
       code: 'custom',
       path: ['internal'],
       message: 'published projects must not carry internal notes — they would ship to the browser',
+    })
+  }
+
+  if (p.coverId && ![...videos, ...gallery].some((m) => m.id === p.coverId)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['coverId'],
+      message: `coverId "${p.coverId}" is not one of this project's media ids`,
     })
   }
 

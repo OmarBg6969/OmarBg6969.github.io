@@ -304,6 +304,16 @@ export const mediaManifest = {
     "width": 1080,
     "height": 1920
   },
+  "please/padel-02": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/padel-02-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
   "please/padel-03": {
     "widths": [
       360,
@@ -311,6 +321,16 @@ export const mediaManifest = {
       1080
     ],
     "fallback": "/m/please/padel-03-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/padel-04": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/padel-04-fallback.jpg",
     "width": 1080,
     "height": 1920
   },
@@ -323,6 +343,15 @@ export const mediaManifest = {
     "fallback": "/m/please/frigotechnique-01-fallback.jpg",
     "width": 1080,
     "height": 1920
+  },
+  "please/movenpick-01": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/movenpick-01-fallback.jpg",
+    "width": 1280,
+    "height": 720
   },
   "please/safari-01": {
     "widths": [
@@ -440,6 +469,15 @@ export const mediaManifest = {
     "width": 1080,
     "height": 1920
   },
+  "please/avene-event-01": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/avene-event-01-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "please/derma-padella-01": {
     "widths": [
       360,
@@ -457,6 +495,36 @@ export const mediaManifest = {
       1080
     ],
     "fallback": "/m/please/derma-padella-02-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/bouchee-fine-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/bouchee-fine-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/avene-reels-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/avene-reels-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/avene-reels-02": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/avene-reels-02-fallback.jpg",
     "width": 1080,
     "height": 1920
   },

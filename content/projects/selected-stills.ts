@@ -14,10 +14,20 @@ import { ROLE, photo } from './_helpers.ts'
  * The original site's item 13 has no source file anywhere in the repository or
  * its history.
  */
+/*
+ * ARCHIVED on 2026-09-26 at Omar's request.
+ *
+ * `archived` is not `deleted`: the record, its media and its credits are all
+ * still here and still valid. It is simply no longer public — `isPublic()`
+ * admits only `published`, so the project leaves every listing, the homepage,
+ * the category counts, the sitemap and the prerendered routes at once, and its
+ * URL answers a real 404 rather than a thin page. Setting `status` back to
+ * `published` restores it exactly as it was.
+ */
 export const selectedStills: Project = {
   id: 'photo-selected-stills',
   slug: 'selected-stills',
-  status: 'published',
+  status: 'archived',
   title: { en: 'Selected Stills', fr: 'Photographies choisies' },
   titleRole: 'collection',
   description: {
@@ -31,7 +41,7 @@ export const selectedStills: Project = {
   credits: {
     roles: [ROLE.photography],
   },
-  featured: true,
+  featured: false,
   order: 2,
   gallery: [
     photo('01', 'photo/stills-courtyard-facade', {

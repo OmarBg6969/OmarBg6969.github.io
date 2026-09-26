@@ -23,7 +23,18 @@ function embedUrl(video: VideoMedia): string | null {
     return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.source)}?${params}`
   }
   if (video.provider === 'vimeo') {
-    return `https://player.vimeo.com/video/${encodeURIComponent(video.source)}?autoplay=1&dnt=1`
+    /*
+     * Deliberately no autoplay here, where YouTube above has it.
+     *
+     * The two players behave differently while they buffer: YouTube keeps its
+     * own thumbnail on screen, Vimeo in autoplay mode clears to black. On a
+     * slow connection that black frame reads as a broken player, so Vimeo is
+     * left to open on its own first frame with its own play control — one more
+     * tap, and never a void. It also means nothing here can start audio on its
+     * own.
+     */
+    const params = new URLSearchParams({ dnt: '1', title: '0', byline: '0', portrait: '0' })
+    return `https://player.vimeo.com/video/${encodeURIComponent(video.source)}?${params}`
   }
   return null
 }

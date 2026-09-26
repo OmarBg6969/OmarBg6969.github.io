@@ -1,5 +1,5 @@
 import type { Project } from '../types.ts'
-import { ROLE, youtube } from './_helpers.ts'
+import { ROLE, vimeo } from './_helpers.ts'
 
 /**
  * One vertical advertising film for Castrol, produced by Please.tn.
@@ -13,7 +13,12 @@ import { ROLE, youtube } from './_helpers.ts'
  * shoot — it does not make Omar the sound recordist, and no such role is
  * claimed.
  *
- * Source: supplied by Omar; dimensions and duration read off YouTube.
+ * The public source is Vimeo. The YouTube upload of this edit is blocked
+ * worldwide over its soundtrack, so it plays for nobody; it is kept as
+ * provenance in content/intake.ts rather than linked from here, because a
+ * fallback link to an unplayable page is worse than no fallback at all.
+ *
+ * Source: supplied by Omar; dimensions and duration read off the Vimeo upload.
  */
 export const castrolAdvertisement: Project = {
   id: 'please-castrol',
@@ -36,16 +41,18 @@ export const castrolAdvertisement: Project = {
   featured: true,
   order: -60,
   videos: [
-    youtube({
+    vimeo({
       id: '01',
-      videoId: 'jj3JE7hcP3g',
-      dimensions: { width: 2160, height: 3840 },
+      videoId: '1230502617',
+      dimensions: { width: 1080, height: 1920 },
       durationSeconds: 88,
       posterKey: 'please/castrol-01',
       posterAlt: {
-        en: 'An oil-stained hand lifting a green Castrol CRB Turbomax container by its handle.',
-        fr: 'Une main tachée d’huile soulevant un bidon vert Castrol CRB Turbomax par sa poignée.',
+        en: 'A man speaking to camera beside a white truck cab, a green Castrol CRB Turbomax container in front of him.',
+        fr: 'Un homme s’adressant à la caméra à côté de la cabine d’un camion blanc, un bidon vert Castrol CRB Turbomax devant lui.',
       },
+      // The title it was published under. The Vimeo upload is named after a
+      // working file ("CASTROLE,vf7"), which is not a title anyone wrote.
       originalTitle: 'CASTROLE PUB',
     }),
   ],
