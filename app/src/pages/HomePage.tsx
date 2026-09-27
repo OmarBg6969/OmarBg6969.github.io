@@ -4,6 +4,7 @@ import { featuredProjects, publishedProjects } from '@content/projects/index.ts'
 import { disciplines, identity, portrait, seo, showreel } from '@content/site.config.ts'
 import { ContactSection } from '@/components/ContactSection.tsx'
 import { FormatSelector } from '@/components/FormatSelector.tsx'
+import { HeroVisual } from '@/components/HeroVisual.tsx'
 import { Image } from '@/components/Image.tsx'
 import { Intro } from '@/components/Intro.tsx'
 import { SectionHead } from '@/components/SectionHead.tsx'
@@ -13,6 +14,20 @@ import { useLocale } from '@/lib/locale.tsx'
 import { usePointerDepth, useReveal } from '@/lib/motion.ts'
 import { path } from '@/lib/routes.ts'
 
+/**
+ * The hero: who, what it is made with, and who made it.
+ *
+ * Three roles standing side by side on a desktop — the identity and the way
+ * into the work on the left, a drawn lens in the middle, the portrait at the
+ * end — rather than one enormous name filling the screen. It is sized so that
+ * at 1920x1080 all three, the View all work action, and the first row of real
+ * projects are in the first viewport together.
+ *
+ * On a phone the three roles collapse to two: the name and the small round
+ * portrait sit on one line, so identity is one glance rather than two screens,
+ * and the lens is dropped entirely below 700px — it is an accent, and an
+ * accent is not worth a screen of scrolling on the way to the work.
+ */
 function Hero() {
   const { locale, t } = useLocale()
   const depthRef = usePointerDepth<HTMLDivElement>(9)
@@ -52,15 +67,16 @@ function Hero() {
           </p>
         </div>
 
+        {/* Decorative, and dropped on narrow screens — see HeroVisual. */}
+        <HeroVisual />
+
         {/*
-          The portrait is the anchor, and it is a plain <img> with dimensions:
-          if it fails or is slow, the hero is still a complete, readable page.
+          The portrait is a plain <img> with dimensions inside a round frame:
+          if it fails or is slow the circle is still drawn, so the hero stays a
+          complete composition rather than collapsing to two columns.
         */}
         <div className="hero__portrait" ref={depthRef}>
           <Image image={portrait} locale={locale} sizeKey="portrait" priority />
-          <span className="u-label hero__frame-mark" aria-hidden="true">
-            01 — Portrait
-          </span>
         </div>
       </div>
     </section>
@@ -72,7 +88,9 @@ function Context() {
   const reveal = useReveal<HTMLDivElement>()
 
   return (
-    <section className="context" id="about" aria-labelledby="context-title">
+    // tabIndex so the router can put focus here after scrolling; it is not in
+    // the tab order, it is only a landing pad for the About link.
+    <section className="context" id="about" tabIndex={-1} aria-labelledby="context-title">
       <div className="u-container context__inner" ref={reveal} data-reveal>
         <p className="u-label">04</p>
         <h2 className="context__title u-display" id="context-title">
@@ -132,6 +150,12 @@ export function HomePage() {
       <Intro />
       <Hero />
 
+      {/*
+        Selected work and the formats are one section, not two.
+        They were separated by a section heading, a lead line and roughly two
+        screens of space, which meant a visitor met "Select format" before they
+        had finished meeting the work it was offering to filter.
+      */}
       {featured.length > 0 && (
         <section className="selected" id="selected-work" aria-labelledby="selected-title">
           <div className="u-container">
@@ -141,7 +165,7 @@ export function HomePage() {
             {t.home.selectedWork}
           </span>
 
-          <div className="u-container u-index">
+          <div className="u-container">
             <ol className="index-sheet index-sheet--selected" aria-label={t.home.selectedWork}>
               {featured.map((project, i) => (
                 <SheetEntry key={project.id} project={project} n={i + 1} />
@@ -158,20 +182,13 @@ export function HomePage() {
               {t.work.projectCount(publishedProjects.length)}
             </p>
           </div>
+
+          <div className="u-container selected__formats">
+            <h3 className="u-label selected__formats-title">{t.home.selectFormat}</h3>
+            <FormatSelector />
+          </div>
         </section>
       )}
-
-      <section className="formats-section" aria-labelledby="formats-title">
-        <div className="u-container">
-          <SectionHead index="03" title={t.home.selectFormat} note={t.home.selectFormatHint} />
-        </div>
-        <span className="u-visually-hidden" id="formats-title">
-          {t.home.selectFormat}
-        </span>
-        <div className="u-container">
-          <FormatSelector />
-        </div>
-      </section>
 
       <Context />
 

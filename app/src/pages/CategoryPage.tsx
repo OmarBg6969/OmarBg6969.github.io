@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { projectsInCategory } from '@content/projects/index.ts'
 import { seo } from '@content/site.config.ts'
 import type { Category } from '@content/types.ts'
+import { FormatSelector } from '@/components/FormatSelector.tsx'
 import { useHead } from '@/lib/head.tsx'
 import { useLocale } from '@/lib/locale.tsx'
 import { path } from '@/lib/routes.ts'
@@ -15,6 +16,9 @@ import { SheetEntry } from './WorkPage.tsx'
  * above it. They were handsome and they were slow to scan: entering a format
  * showed one or two projects. The sheet shows the whole category at once, and
  * the dedicated routes still exist for anyone who has one bookmarked.
+ *
+ * The three format cards repeat at the foot of the page. Without them, leaving
+ * 16:9 for 9:16 meant going back to the homepage to find the selector again.
  */
 export function CategoryPage({ category }: { category: Category }) {
   const { locale, t } = useLocale()
@@ -55,6 +59,11 @@ export function CategoryPage({ category }: { category: Category }) {
             ))}
           </ol>
         )}
+      </div>
+
+      <div className="u-container u-index category__formats">
+        <h2 className="u-label selected__formats-title">{t.home.selectFormat}</h2>
+        <FormatSelector />
       </div>
     </div>
   )

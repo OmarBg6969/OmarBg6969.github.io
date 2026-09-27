@@ -73,7 +73,14 @@ export function VideoPlayer({ video, locale, title, className }: Props) {
   const ratio = aspectFromFormat(video.aspect)
 
   return (
-    <div className={['player', className].filter(Boolean).join(' ')} ref={frameRef}>
+    // The aspect is carried on the outer element as well as the frame, so
+    // the width caps — and the crop marks that hang off them — can be applied
+    // to the box that is actually the width of the film.
+    <div
+      className={['player', className].filter(Boolean).join(' ')}
+      ref={frameRef}
+      data-aspect={video.aspect}
+    >
       <div className="player__frame" data-aspect={video.aspect} style={{ aspectRatio: ratio }}>
         {!activated && (
           <>

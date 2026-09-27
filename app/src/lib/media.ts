@@ -29,7 +29,11 @@ export const SIZES = {
    * than the viewport.
    */
   tile: '(min-width: 2100px) 370px, (min-width: 1400px) 460px, (min-width: 700px) 32vw, 46vw',
-  /** Playlist thumbnails beside the player. */
+  /**
+   * Playlist thumbnails beside the player, and the 44-68px frames on the three
+   * format cards. The cards are the smallest use, so the hint stays modest and
+   * the playlist — the larger of the two — sets the numbers.
+   */
   thumb: '(min-width: 1040px) 140px, 200px',
   /** The project-page player, landscape. Capped at --media-wide. */
   player: '(min-width: 1040px) 900px, 96vw',
@@ -37,16 +41,18 @@ export const SIZES = {
   playerTall: '(min-width: 700px) 360px, 92vw',
   /** Photography gallery, two to three across. */
   gallery: '(min-width: 1100px) 44vw, (min-width: 700px) 48vw, 94vw',
-  /** Small preview stage on the homepage format selector. */
-  stage: '(min-width: 1100px) 40vw, 80vw',
   /** Lightbox. */
   lightbox: '(min-width: 1100px) 88vw, 100vw',
   /**
-   * The portrait. It is deliberately a supporting element, so these are the
-   * real rendered widths from home.css — not a fraction of the viewport.
+   * The portrait, now a small circle. These are the real rendered widths from
+   * home.css — not a fraction of the viewport — so a phone fetches the 480px
+   * file for an 88px frame rather than the 1200px one. Doubling for a 2x
+   * screen is the browser's job and it does it from these numbers.
+   *
+   * Keep in step with the --portrait-size ladder in home.css.
    */
   portrait:
-    '(min-width: 1440px) 270px, (min-width: 1100px) 245px, (min-width: 700px) 215px, (min-width: 400px) 165px, 150px',
+    '(min-width: 1440px) 190px, (min-width: 1100px) 172px, (min-width: 700px) 150px, (min-width: 400px) 104px, 88px',
 } as const
 
 export type SizeKey = keyof typeof SIZES

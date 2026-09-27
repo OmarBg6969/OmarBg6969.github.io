@@ -282,6 +282,44 @@ block, and register it in `index.ts`.
 Nothing else changes. The hero, the social preview image and the preload hint
 all read from `content/site.config.ts`.
 
+The portrait is shown as a circle, cropped on the face rather than on the
+middle of the frame (`object-position: 50% 20%` in `app/src/styles/home.css`).
+If a new photograph sits differently in its frame, that one number is what to
+change. The sizes it is shown at — 88px on a small phone up to 190px on a large
+desktop — are the `--portrait-size` ladder in the same file; if you change them,
+change `SIZES.portrait` in `app/src/lib/media.ts` to match, or the browser will
+download a file far larger than it needs.
+
+---
+
+## Put the real camera in the hero
+
+The middle of the hero is currently a **drawing** — a lens seen down its own
+axis, drawn in `app/src/components/HeroVisual.tsx`. It is not a photograph, it
+is marked decorative so screen readers skip it, and it deliberately carries no
+model name, no lens name and no exposure numbers. It says "this is a
+cinematographer's site"; it does not claim to be Omar's equipment.
+
+It is a drawing because the repository has no usable photograph of the real
+camera. The only camera photograph in `media/` belongs to the archived Selected
+Stills project and shows a table of film bodies that are not Omar's; a
+manufacturer's press render would be someone else's licensed image; and a
+generated camera would be a picture of equipment presented as his.
+
+To replace it with the real thing:
+
+1. Photograph the camera — plain or cut-out background, lit from one side,
+   roughly square, large enough for 840px.
+2. Save it as `media/hero/camera.jpeg`.
+3. Run `npm run media`.
+4. In `content/site.config.ts`, change `heroVisual.image` from `null` to the
+   generated entry; the shape to use is written out in the comment directly
+   above it.
+
+The hero swaps to the photograph on its own — no component needs editing, and
+the drawing stays in the file in case it is ever wanted back. If you describe
+the lens in the `alt` text, describe only what the photograph actually shows.
+
 ---
 
 ## Edit contact details

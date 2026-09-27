@@ -23,7 +23,7 @@
 @media (min-width: 700px) {
   .work__head {
     gap: var(--space-xs);
-    padding-block: var(--space-lg) var(--space-md);
+    padding-block: var(--space-md) var(--space-sm);
   }
 }
 
@@ -137,7 +137,7 @@
 
 .sheet__link {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   text-decoration: none;
   block-size: 100%;
   align-content: start;
@@ -221,7 +221,7 @@
 
 .sheet__body {
   display: grid;
-  gap: 0.15em;
+  gap: 0.05em;
   min-inline-size: 0;
 }
 
@@ -231,7 +231,7 @@
  * near the same weight and size and neither read as the important one.
  */
 .sheet__body .title__primary {
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   line-height: var(--leading-snug);
   /* A long French name or an Arabic title wraps; it is never truncated, because
      it is the only thing identifying the project. */
@@ -262,47 +262,62 @@
  * is short enough that two rows of work clear the fold even on a 667px-tall
  * screen — at 4:5 that screen showed two entries.
  */
-@media (min-width: 360px) {
+/*
+ * Two columns on every phone, 320px included.
+ *
+ * One column at 320px meant a 269x179 poster and a 238px row, which is one
+ * entry per screen and nine screens of scrolling for eighteen projects — the
+ * widest tiles on the site on the narrowest screen. Two 4:3 cells are 137px
+ * wide, which is small but is a photograph you can recognise, and it halves
+ * the scrolling. The gap tightens with the screen so the tiles keep the width.
+ */
+@media (min-width: 320px) {
   .index-sheet {
     --index-columns: 2;
-    --tile-ratio: 1 / 1;
+    /* Flatter than the 4:3 the wider phones get: at 131px a cell plus its two
+       lines of caption has to clear a 568px screen, and 3:2 is the shape that
+       does it without dropping to one tile per screen. */
+    --tile-ratio: 3 / 2;
+    --index-gap: var(--space-xs);
+  }
+}
+
+@media (min-width: 380px) {
+  .index-sheet {
+    --tile-ratio: 4 / 3;
     --index-gap: var(--space-sm);
   }
 }
 
-/*
- * Below 360px two columns stop being readable, so it becomes one — and the
- * cell turns landscape, because a single 4:5 tile on a 320px screen is taller
- * than the viewport and shows nothing at all.
- */
-@media (max-width: 359px) {
+/* Under 320px there is no honest second column left. */
+@media (max-width: 319px) {
   .index-sheet {
     --index-columns: 1;
     --tile-ratio: 3 / 2;
   }
 }
 
+/*
+ * Landscape screens get a landscape cell.
+ *
+ * 4/3 made a 429px-wide poster 322px tall, so a row cost 400px of screen and
+ * two rows were the most a 1080px viewport could hold. The cell is now the
+ * same 16:9 the films themselves are cut in — a 241px poster, a 320px row —
+ * which is what puts two full rows of four above the fold at 1920x1080 and
+ * three at 2560x1440, with the subject of every frame still readable.
+ */
 @media (min-width: 700px) {
   .index-sheet {
-    /* Landscape screens get a landscape cell: it is what fits two rows of
-       work into a laptop viewport without shrinking the type. */
-    --tile-ratio: 4 / 3;
+    --tile-ratio: var(--tile-ratio-wide);
     --index-columns: 3;
-    --index-gap: var(--space-lg);
+    --index-gap: var(--space-md);
   }
 }
 
 @media (min-width: 1400px) {
   .index-sheet {
     --index-columns: 4;
-  }
-}
-
-/* A short laptop screen: keep three columns, but let the tiles be shallower so
-   a second row still arrives above the fold. */
-@media (min-width: 700px) and (max-height: 940px) {
-  .index-sheet {
-    --tile-ratio: 3 / 2;
+    --index-gap: var(--space-lg);
   }
 }
 
@@ -330,6 +345,13 @@
     --tile-ratio: 16 / 9;
     --index-gap: var(--space-sm);
   }
+}
+
+/* The same three cards as the homepage, closing a category page so the next
+   format is one click away rather than a trip back to the homepage. */
+.category__formats {
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--line);
 }
 
 /* ---------- 16:9 — editorial index ---------- */

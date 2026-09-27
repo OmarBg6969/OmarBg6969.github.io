@@ -54,7 +54,15 @@
   --step-3: clamp(1.7rem, 1.35rem + 1.5vw, 2.7rem);
   --step-4: clamp(2.1rem, 1.5rem + 2.6vw, 3.9rem);
   --step-5: clamp(2.6rem, 1.5rem + 4.7vw, 5.8rem);
-  --step-hero: clamp(2.9rem, 0.9rem + 8.6vw, 9.5rem);
+  /*
+   * The hero name.
+   *
+   * It was clamped at 9.5rem, which set two 152px lines — 280px of type —
+   * at the top of every desktop screen and pushed the work clean off it. The
+   * hero is now three things standing side by side rather than one headline,
+   * so the name is sized to lead that composition instead of being all of it.
+   */
+  --step-hero: clamp(2.5rem, 1.15rem + 4.5vw, 5.25rem);
 
   --tracking-tight: -0.02em;
   --tracking-normal: 0;
@@ -107,13 +115,34 @@
   --index-gap: var(--space-md);
   /* Portrait tiles on portrait screens, landscape on landscape ones. */
   --tile-ratio: 4 / 5;
+  /*
+   * The desktop cell, measured rather than guessed.
+   *
+   * At 4/3 in the 1900px sheet a poster came out 435px tall and one row of
+   * three filled a 1080px screen. The same sheet at 16/9 gives a 241px poster,
+   * which is what puts two rows of four above the fold at 1920x1080 — dense
+   * enough to read as a body of work, still large enough that the subject of
+   * each frame is recognisable.
+   */
+  --tile-ratio-wide: 16 / 9;
   /** One selected-work or project composition, inside that. */
   --container-feature: 1180px;
   /** The largest a 16:9 preview or player gets on a desktop. */
   --media-wide: 900px;
+  /*
+   * How far below the sticky header an anchor target lands.
+   *
+   * Without this, /#about scrolled the heading to y=0 — directly underneath
+   * the 64px header — and the section appeared to open on its second line.
+   */
+  --header-height: 64px;
   /** The largest a 9:16 preview gets. */
   --media-tall: 300px;
   --container-narrow: 940px;
+  /** The drawn lens in the middle of the hero. */
+  --hero-visual-size: 210px;
+  /** The circular portrait at the end of it. */
+  --portrait-size: 96px;
 
   /* ---- Shape ---- */
   --radius-none: 0;

@@ -77,8 +77,8 @@
  */
 .project__body {
   display: grid;
-  gap: var(--space-lg);
-  padding-block: var(--space-md);
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
 }
 
 @media (min-width: 1040px) {
@@ -243,9 +243,43 @@
  * pushes its own title and credits off the bottom; at 900px the whole entry is
  * one composition.
  */
-.project__video .player__frame {
+/*
+ * The width caps live on .player, not on .player__frame.
+ *
+ * The frame is the thing with `overflow: hidden`, so the crop marks have to
+ * hang off its parent — and while that parent was the full width of the
+ * column, the marks sat at the corners of the column instead of the corners of
+ * the film. A 360px vertical film had its crop marks 300px away from it. The
+ * capped box and the marked box are now the same box.
+ */
+.project__video .player {
   margin-inline: auto;
   max-inline-size: min(100%, var(--media-wide));
+}
+
+/*
+ * On a 27-inch display the 900px cap was leaving the film small in the middle
+ * of a very wide page. The frame is allowed more room there — and it is still
+ * a cap, so the film never simply stretches to the width of the screen and
+ * pushes its own title and credits off the bottom.
+ */
+/*
+ * Bounded by height as well as by width.
+ *
+ * The 900px cap alone is a width cap, and a wide-but-short window — a laptop
+ * at 1600x700, a window dragged to half a screen — could still put a 16:9 film
+ * taller than the space left under the header, pushing its own clip list and
+ * title below the fold. Deriving a second cap back from the viewport height
+ * keeps the whole entry, film and controls together, on one screen.
+ *
+ * The page column stays 1300px on the largest displays rather than widening
+ * with them: the film is then 764px beside its clip list and the project page
+ * keeps the same left edge as the header and every other page on the site.
+ */
+@media (min-width: 1040px) {
+  .project__video .player[data-aspect='16:9'] {
+    max-inline-size: min(100%, var(--media-wide), calc(72svh * 16 / 9));
+  }
 }
 
 /*
@@ -260,15 +294,15 @@
    * from filling a 768px-tall laptop from the header to below the fold — the
    * width is derived back from the height so the frame keeps its shape.
    */
-  .project__video .player__frame[data-aspect='9:16'] {
+  .project__video .player[data-aspect='9:16'] {
     max-inline-size: min(360px, calc(62svh * 9 / 16));
   }
 
-  .project__video .player__frame[data-aspect='4:5'] {
+  .project__video .player[data-aspect='4:5'] {
     max-inline-size: min(420px, calc(62svh * 4 / 5));
   }
 
-  .project__video .player__frame[data-aspect='1:1'] {
+  .project__video .player[data-aspect='1:1'] {
     max-inline-size: min(560px, 62svh);
   }
 }
@@ -311,9 +345,17 @@
  * in the information column, directly above the technical details and level
  * with the top of the player.
  */
+/*
+ * The clip list.
+ *
+ * On a phone it is directly under the player — close enough that choosing clip
+ * 3 is a glance and a tap rather than a scroll — and on a wide screen the grid
+ * lifts it into the column beside the player. Markup order is player, clips,
+ * details, which is both the reading order and the tab order.
+ */
 .playlist {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
 }
 
 .playlist__head {
@@ -339,8 +381,10 @@
   display: grid;
   grid-auto-flow: column;
   /* Wide enough for two lines of a real title, narrow enough that the next
-     card is always showing at the right edge. */
-  grid-auto-columns: min(78%, 300px);
+     card is always showing at the right edge. At 78% only a sliver of the
+     second card appeared, which read as a ragged edge rather than as more
+     clips; at 62% half of it shows and the strip explains itself. */
+  grid-auto-columns: min(62%, 260px);
   gap: var(--space-sm);
   list-style: none;
   padding: 0 var(--gutter) var(--space-xs);
@@ -384,6 +428,8 @@
 /* The active state is a filled, bordered, full-contrast item — not a slightly
    different grey. It has to be readable across the room. */
 .playlist__button[aria-current='true'] {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
   color: var(--fg);
   border-color: var(--fg);
   background: color-mix(in srgb, var(--fg) 12%, transparent);

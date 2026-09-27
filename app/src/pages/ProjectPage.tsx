@@ -331,24 +331,16 @@ function ProjectView({ project }: { project: Project }) {
       </div>
 
       {/*
-        Three blocks, in mobile reading order: what is in the project, the
-        player, then the details of the piece playing. On a wide screen the grid
-        puts the player on the left and stacks the list and the details beside
-        it — see project.css.
+        Three blocks, in one order for reading, tabbing and layout: the player,
+        the clips in it, then the details of the piece playing. On a wide screen
+        the grid lifts the clips and the details into a column beside the player
+        without moving anything in the markup — see project.css.
+
+        The clips used to come first on a phone, which put a strip of thumbnails
+        above a film nobody had seen yet. Directly under the player they are
+        still met immediately, and clip 3 is a glance and a tap away.
       */}
       <div className="u-container project__body">
-        {videos.length > 1 && (
-          <div className="project__playlist">
-            <MediaPlaylist
-              videos={videos}
-              grouping={grouping}
-              index={activeIndex}
-              locale={locale}
-              onSelect={selectVideo}
-            />
-          </div>
-        )}
-
         <div className="project__main">
           {activeVideo && (
             <VideoSection
@@ -360,6 +352,18 @@ function ProjectView({ project }: { project: Project }) {
           )}
           {gallery.length > 0 && <GallerySection gallery={gallery} />}
         </div>
+
+        {videos.length > 1 && (
+          <div className="project__playlist">
+            <MediaPlaylist
+              videos={videos}
+              grouping={grouping}
+              index={activeIndex}
+              locale={locale}
+              onSelect={selectVideo}
+            />
+          </div>
+        )}
 
         {(rows.length > 0 || showPublishedRow) && (
           <aside className="project__aside" aria-label={t.project.details}>

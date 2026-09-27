@@ -13,6 +13,19 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /*
+   * Anchors land below the sticky header, not underneath it.
+   *
+   * Without this, /#about and /#contact scrolled the heading to y=0 — directly
+   * behind the 64px header — so a section opened on its second line and the
+   * heading a visitor had just asked for was the one thing they could not see.
+   *
+   * Declared on the scroll container only. `scroll-padding` here and
+   * `scroll-margin` on each target both apply, and they add up: with both, a
+   * section landed 160px down instead of 80px, a visible gap of blank page
+   * above the heading.
+   */
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-md));
 }
 
 body {

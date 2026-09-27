@@ -3,7 +3,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
 import { App } from '../app/src/App.tsx'
-import { publishedProjects } from '../content/projects/index.ts'
+import { projectsInCategory, publishedProjects } from '../content/projects/index.ts'
+import { heroVisual } from '../content/site.config.ts'
 import { routesToPrerender } from '../app/src/lib/prerender-routes.ts'
 import { absolute, localeFromPath, path, translatePath } from '../app/src/lib/routes.ts'
 
@@ -314,6 +315,89 @@ describe('third-party players stay unloaded until asked for', () => {
     const link = screen.getByRole('link', { name: /watch on youtube/i })
     expect(link.getAttribute('href')).toBe('https://www.youtube.com/watch?v=-Ok3x5VtmPo')
     expect(link.getAttribute('rel')).toContain('noopener')
+  })
+})
+
+describe('the three formats are reachable without hovering', () => {
+  /*
+   * The format section used to be a full-height stage: an option had to be
+   * hovered to preview it and then a separate ENTER control clicked to go in,
+   * which is two steps a touch screen cannot make and a screen reader cannot
+   * see the point of. Each format is now one link, and this fails if that ever
+   * turns back into a button plus a stage.
+   */
+  it('renders one link per category, straight to its route', () => {
+    at('/')
+    for (const [name, href] of [
+      [/16:9/, '/work/16-9'],
+      [/9:16/, '/work/9-16'],
+      [/photography/i, '/work/photography'],
+    ] as const) {
+      const link = screen
+        .getAllByRole('link')
+        .find((a) => a.className.includes('formats__card') && name.test(a.textContent ?? ''))
+      expect(link, String(name)).toBeTruthy()
+      expect(link?.getAttribute('href')).toBe(href)
+    }
+  })
+
+  it('carries the same three links in French, to the French routes', () => {
+    at('/fr')
+    const cards = document.querySelectorAll('.formats__card')
+    expect(cards.length).toBe(3)
+    expect([...cards].map((a) => a.getAttribute('href'))).toEqual([
+      '/fr/work/16-9',
+      '/fr/work/9-16',
+      '/fr/work/photography',
+    ])
+  })
+
+  it('repeats them on a category page, so the next format is one click away', () => {
+    at('/work/9-16')
+    expect(document.querySelectorAll('.formats__card').length).toBe(3)
+  })
+
+  it('states a real count on each, not a decorative number', () => {
+    at('/')
+    const cards = [...document.querySelectorAll('.formats__card')]
+    const counts = cards.map((c) => c.querySelector('.formats__count')?.textContent ?? '')
+    for (const [i, category] of (['16-9', '9-16', 'photography'] as const).entries()) {
+      expect(counts[i]).toContain(String(projectsInCategory(category).length))
+    }
+  })
+})
+
+describe('the hero', () => {
+  it('shows the portrait, and does not claim a camera it cannot show', () => {
+    const { container } = at('/')
+
+    // The portrait is a real <img> with dimensions, so a slow or failed load
+    // leaves a composed hero rather than a collapsed column.
+    const portrait = container.querySelector('.hero__portrait img') as HTMLImageElement | null
+    expect(portrait).toBeTruthy()
+    expect(portrait?.getAttribute('alt')).toBeTruthy()
+
+    // While heroVisual.image is null the centre of the hero is a drawing. It is
+    // decorative, and it must never be described as, or mistaken for, a
+    // photograph of Omar's equipment.
+    const visual = container.querySelector('.hero__visual')
+    expect(visual).toBeTruthy()
+    if (heroVisual.image === null) {
+      expect(visual?.getAttribute('aria-hidden')).toBe('true')
+      expect(visual?.querySelector('svg')).toBeTruthy()
+      expect(visual?.querySelector('img')).toBeNull()
+      // No model name, no lens name, no exposure numbers anywhere in it.
+      const text = visual?.textContent ?? ''
+      expect(text.trim()).toBe('')
+      const markup = visual?.innerHTML ?? ''
+      expect(/fx3|sony|24-70|f\/?[0-9]|mm\b/i.test(markup)).toBe(false)
+    }
+  })
+
+  it('keeps the way into the work in the hero itself', () => {
+    const { container } = at('/')
+    const cta = container.querySelector('.hero__cta a')
+    expect(cta?.getAttribute('href')).toBe('/work')
   })
 })
 

@@ -271,6 +271,10 @@
   min-block-size: 46px;
   padding: 0 var(--space-lg);
   font-size: var(--step--1);
+  /* A label like VIEW ALL WORK broke onto two lines inside the pill at 320px,
+     which made the button taller than it is wide and read as a paragraph in a
+     box. It keeps one line; the padding gives way instead. */
+  white-space: nowrap;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
@@ -289,6 +293,12 @@
 .button--solid:hover {
   background: transparent;
   color: var(--fg);
+}
+
+@media (max-width: 359px) {
+  .button {
+    padding: 0 var(--space-md);
+  }
 }
 
 .button--line {
@@ -368,14 +378,46 @@
 
 /* ---------- Section heads ---------- */
 
+/*
+ * A section heading is a line, not a landing.
+ *
+ * "02 / Selected work" was 174px tall at 1920px — 56px of padding above it,
+ * 36px below, a 62px display title and a gap — which is most of the distance
+ * between Omar's name and the first project poster. At 90px the same heading
+ * still reads as a heading, and the second row of work clears the fold.
+ */
 .section-head {
   display: grid;
-  gap: var(--space-md);
-  padding-block: var(--space-2xl) var(--space-xl);
+  gap: var(--space-2xs);
+  padding-block: var(--space-md) var(--space-xs);
+}
+
+/*
+ * The section number sits on the heading's own baseline rather than on a line
+ * of its own — "02 — Selected work", the way a frame is numbered on a contact
+ * sheet. It is the same information in half the height.
+ */
+.section-head__text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 var(--space-sm);
+}
+
+.section-head__index {
+  color: var(--fg-mute);
+}
+
+.section-head__index::after {
+  content: ' —';
 }
 
 .section-head__title {
-  font-size: var(--step-4);
+  font-size: var(--step-3);
+}
+
+.section-head__note {
+  flex-basis: 100%;
 }
 
 .section-head__note {

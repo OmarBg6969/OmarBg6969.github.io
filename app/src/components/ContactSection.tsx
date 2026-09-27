@@ -74,7 +74,8 @@ export function ContactSection() {
   if (channels.length === 0) return null
 
   return (
-    <section className="contact" id="contact" aria-labelledby="contact-title">
+    // tabIndex so the router can put focus here after scrolling; see Layout.
+    <section className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
       <div className="u-container contact__inner" ref={reveal} data-reveal>
         <div className="contact__head">
           <p className="u-label">05</p>
