@@ -220,7 +220,6 @@
   z-index: var(--z-nav-panel);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: var(--space-xl);
   padding: var(--space-2xl) var(--gutter)
     calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
@@ -249,15 +248,6 @@
   letter-spacing: var(--tracking-tight);
   text-decoration: none;
   border-block-end: 1px solid var(--line);
-}
-
-.mobile-nav__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding-block-start: var(--space-lg);
-  border-block-start: 1px solid var(--line);
 }
 
 @media (min-width: 860px) {

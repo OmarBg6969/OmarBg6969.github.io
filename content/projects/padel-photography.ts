@@ -31,9 +31,15 @@ export const padelPhotography: Project = {
   contentKind: 'photography',
   authorship: 'creator',
   credits: { roles: [ROLE.photography] },
-  featured: false,
-  /* Ahead of the older photography, behind the Please.tn video work. */
-  order: -6,
+  featured: true,
+  /*
+   * Third overall, between Frigotechnique and Mövenpick Spa — Omar wants the
+   * photography read as part of the main body of work rather than as an
+   * appendix to it. Being a photography project it only appears in that
+   * category, so the 16:9 and 9:16 pages are unaffected; within Photography
+   * this number also puts it first.
+   */
+  order: -85,
   /* The strongest frame, and one that survives being cropped to a card. */
   coverId: '02',
   gallery: [

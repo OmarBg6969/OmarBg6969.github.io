@@ -72,10 +72,20 @@ export function renderHeadTags(meta: HeadMeta): string {
   const tags = [
     `<title>${escape(meta.title)}</title>`,
     `<meta name="description" content="${escape(meta.description)}">`,
-    `<link rel="canonical" href="${canonical}">`,
-    `<link rel="alternate" hreflang="en" href="${enHref}">`,
-    `<link rel="alternate" hreflang="fr" href="${frHref}">`,
-    `<link rel="alternate" hreflang="x-default" href="${enHref}">`,
+    /*
+     * A page that says "do not index me" must not also nominate itself as the
+     * canonical version of anything, or advertise a translated alternate. The
+     * 404 is the only such page, and both of the URLs it was naming — /404 and
+     * /fr/404 — are not real routes at all.
+     */
+    ...(meta.noindex
+      ? []
+      : [
+          `<link rel="canonical" href="${canonical}">`,
+          `<link rel="alternate" hreflang="en" href="${enHref}">`,
+          `<link rel="alternate" hreflang="fr" href="${frHref}">`,
+          `<link rel="alternate" hreflang="x-default" href="${enHref}">`,
+        ]),
     `<meta property="og:type" content="${meta.ogType ?? 'website'}">`,
     `<meta property="og:title" content="${escape(meta.title)}">`,
     `<meta property="og:description" content="${escape(meta.description)}">`,
@@ -138,11 +148,22 @@ export function useHead(meta: HeadMeta) {
       () => Object.assign(document.createElement('meta'), { name: 'description' }),
       (el) => el.setAttribute('content', description),
     )
-    set(
-      'link[rel="canonical"]',
-      () => Object.assign(document.createElement('link'), { rel: 'canonical' }),
-      (el) => el.setAttribute('href', absolute(SITE_URL, pathname)),
-    )
+    /*
+     * Navigating to a 404 in the browser must take the canonical link away
+     * again, the same way the prerendered 404 never emits one. Otherwise the
+     * previous page's canonical would be left pointing at an address the
+     * visitor is no longer on.
+     */
+    const existingCanonical = document.head.querySelector('link[rel="canonical"]')
+    if (noindex) {
+      existingCanonical?.remove()
+    } else {
+      set(
+        'link[rel="canonical"]',
+        () => Object.assign(document.createElement('link'), { rel: 'canonical' }),
+        (el) => el.setAttribute('href', absolute(SITE_URL, pathname)),
+      )
+    }
     set(
       'meta[property="og:title"]',
       () => {

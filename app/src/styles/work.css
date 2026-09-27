@@ -306,6 +306,32 @@
   }
 }
 
+/*
+ * A phone held sideways. There are only ~390px of height, and the standing
+ * header plus the index heading were eating all of it — the sheet showed no
+ * complete entry at all. The heading shrinks to a line and the cell flattens,
+ * which puts a full row back above the fold.
+ */
+@media (max-height: 520px) and (orientation: landscape) {
+  .work__head {
+    gap: 0;
+    padding-block: var(--space-sm) var(--space-xs);
+  }
+
+  .work__title {
+    font-size: var(--step-1);
+  }
+
+  .work__eyebrow {
+    display: none;
+  }
+
+  .index-sheet {
+    --tile-ratio: 16 / 9;
+    --index-gap: var(--space-sm);
+  }
+}
+
 /* ---------- 16:9 — editorial index ---------- */
 
 .index {

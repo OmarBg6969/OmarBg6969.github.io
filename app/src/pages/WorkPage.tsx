@@ -72,6 +72,10 @@ export function SheetEntry({ project, n }: { project: Project; n: number }) {
  * real URL a visitor can keep, and "All" is simply the absence of one. The
  * dedicated /work/16-9 style routes still exist and still prerender — this is
  * a faster way through the same work, not a replacement for them.
+ *
+ * Each choice pushes a history entry rather than replacing one: the URL changes
+ * visibly, so Back has to undo the filter. Replacing meant Back left /work
+ * altogether, which is not what a visitor who just narrowed a list expects.
  */
 function FormatFilter({
   active,
@@ -101,7 +105,6 @@ function FormatFilter({
             className="filters__tab"
             to={option.key ? `?format=${option.key}` : '.'}
             aria-current={selected ? 'true' : undefined}
-            replace
           >
             <span className="filters__label">{option.label}</span>
             <span className="filters__count">{option.count}</span>

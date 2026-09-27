@@ -279,6 +279,240 @@
     "width": 720,
     "height": 1280
   },
+  "please/padel-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/padel-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/padel-02": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/padel-02-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/padel-03": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/padel-03-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/padel-04": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/padel-04-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/frigotechnique-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/frigotechnique-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/movenpick-01": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/movenpick-01-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "please/safari-01": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/safari-01-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "please/safari-02": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/safari-02-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "please/safari-03": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/safari-03-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "please/safari-04": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/safari-04-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "please/castrol-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/castrol-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-02": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-02-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-03": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-03-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-04": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-04-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-05": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-05-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-06": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-06-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/nociceptol-07": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/nociceptol-07-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/avene-event-01": {
+    "widths": [
+      640,
+      1280
+    ],
+    "fallback": "/m/please/avene-event-01-fallback.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "please/derma-padella-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/derma-padella-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/derma-padella-02": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/derma-padella-02-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/bouchee-fine-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/bouchee-fine-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/avene-reels-01": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/avene-reels-01-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
+  "please/avene-reels-02": {
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "fallback": "/m/please/avene-reels-02-fallback.jpg",
+    "width": 1080,
+    "height": 1920
+  },
   "portrait/omar": {
     "widths": [
       480,

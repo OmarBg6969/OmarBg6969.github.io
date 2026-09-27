@@ -70,10 +70,11 @@ export const projects: Project[] = [
  * `featured`, and has media — the three conditions are checked, not assumed.
  *
  * Six entries, which is what the homepage can show as one compact overview
- * rather than six screenfuls. The first five are the order Omar asked for, and
- * every one of them has a video that actually plays — a featured project whose
- * player is dead is worse than one fewer featured project. HADRA Podcast
- * closes the set as the strongest of the older work.
+ * rather than six screenfuls, and in the order Omar asked for — with the padel
+ * photography third, among the films rather than after them.
+ *
+ * Every entry here has media that actually plays or displays; a featured
+ * project whose player is dead is worse than one fewer featured project.
  *
  * Dropping a project from this list does not unpublish it: the four that came
  * off keep `featured: true` and stay in the index, and restoring one is a
@@ -83,10 +84,10 @@ export const projects: Project[] = [
 export const featuredOrder: string[] = [
   'please-padel-reels',
   'please-frigotechnique',
+  'photo-padel-shoot',
   'please-movenpick-spa',
   'please-safari-voyage',
   'please-castrol',
-  'freesh-hadra-podcast',
 ]
 
 export const CATEGORIES: Category[] = ['16-9', '9-16', 'photography']

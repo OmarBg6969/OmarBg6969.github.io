@@ -68,13 +68,42 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return
+
+    /*
+     * The panel is a full-screen sheet, so it is a modal and has to behave like
+     * one: the page behind it neither scrolls nor takes focus. It used to do
+     * only the first of those — thirty controls stayed tabbable behind a sheet
+     * that covered them, which is how a keyboard reader gets lost.
+     */
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      toggleRef.current?.focus()
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const panel = panelRef.current
+      if (!panel) return
+      const focusable = [...panel.querySelectorAll<HTMLElement>('a[href], button')].filter(
+        (el) => el.offsetParent !== null,
+      )
+      if (focusable.length === 0) return
+      const first = focusable[0]!
+      const last = focusable[focusable.length - 1]!
+      const active = document.activeElement
+
+      // Tab off either end wraps, and anything outside is pulled back in.
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
     }
+
     document.addEventListener('keydown', onKeyDown)
-    // The panel covers the page on a phone; stop the page behind it scrolling.
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     panelRef.current?.querySelector<HTMLElement>('a')?.focus()
@@ -91,7 +120,8 @@ export function Header() {
   ]
 
   return (
-    <header className="header">
+    <>
+      <header className="header">
       <a className="header__skip" href="#main">
         {t.nav.skipToContent}
       </a>
@@ -141,11 +171,14 @@ export function Header() {
           </button>
         </div>
       </div>
+      </header>
 
       {/*
-        Not a shrunken desktop header: a full-height sheet with large targets,
-        its own typographic scale, and the language and theme controls kept in
-        reach rather than hidden behind another tap.
+        Not a shrunken desktop header: a full-height sheet with large targets
+        and its own typographic scale. It deliberately does not repeat the
+        language and theme controls — the header row sits above the sheet and
+        keeps showing them, and two controls with the same name on one screen
+        is a worse answer than one.
       */}
       <div
         id="mobile-nav"
@@ -153,6 +186,9 @@ export function Header() {
         data-open={open || undefined}
         ref={panelRef}
         hidden={!open}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.nav.menu}
       >
         <nav aria-label={t.nav.menu}>
           <ul className="mobile-nav__links">
@@ -166,11 +202,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="mobile-nav__foot">
-          <LanguageSwitch />
-          <ThemeToggle />
-        </div>
       </div>
-    </header>
+    </>
   )
 }

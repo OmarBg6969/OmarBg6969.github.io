@@ -269,19 +269,57 @@ describe('running order', () => {
     expect(actual).toEqual(REQUESTED_ORDER)
   })
 
-  it('puts the whole Please.tn collection ahead of the older work', () => {
-    const isNew = publishedProjects.map((p) => REQUESTED_ORDER.includes(p.id))
+  it('puts all of the new work ahead of the older work', () => {
+    // "New" is the Please.tn collection plus the photography imported with it.
+    // Padel Photography sits inside that run by design, so the Please.tn ids
+    // are no longer contiguous — what must hold is that nothing older gets in.
+    const NEW = [...REQUESTED_ORDER, 'photo-padel-shoot', 'photo-selected-events']
+    const isNew = publishedProjects.map((p) => NEW.includes(p.id))
     expect(isNew.lastIndexOf(true)).toBeLessThan(isNew.indexOf(false))
   })
 
-  it('leads the homepage with the five requested projects, in order', () => {
-    expect(featuredOrder.slice(0, 5)).toEqual([
+  it('leads the homepage with the six requested projects, in order', () => {
+    // Padel Photography sits third, among the films rather than after them.
+    expect(featuredOrder).toEqual([
       'please-padel-reels',
       'please-frigotechnique',
+      'photo-padel-shoot',
       'please-movenpick-spa',
       'please-safari-voyage',
       'please-castrol',
     ])
+  })
+
+  it('opens the global index in the same editorial order', () => {
+    expect(publishedProjects.slice(0, 6).map((p) => p.slug)).toEqual([
+      'padel-reels',
+      'frigotechnique',
+      'padel-photography',
+      'movenpick-spa',
+      'safari-voyage',
+      'castrol-advertisement',
+    ])
+  })
+
+  it('keeps the padel photography out of the video categories', () => {
+    for (const category of ['16-9', '9-16'] as const) {
+      expect(
+        projectsInCategory(category).some((p) => p.slug === 'padel-photography'),
+        category,
+      ).toBe(false)
+    }
+    // And first within its own.
+    expect(projectsInCategory('photography')[0]?.slug).toBe('padel-photography')
+  })
+
+  it('does not fold the padel photography into the padel reels', () => {
+    const photos = findProject('padel-photography') as Project
+    const reels = findProject('padel-reels') as Project
+    expect(photos.id).not.toBe(reels.id)
+    expect(photos.gallery).toHaveLength(19)
+    expect(reels.videos).toHaveLength(4)
+    expect(photos.videos).toBeUndefined()
+    expect(reels.gallery).toBeUndefined()
   })
 
   it('features nothing whose player would be dead', () => {
@@ -291,14 +329,16 @@ describe('running order', () => {
     }
   })
 
-  it('closes the homepage set with the strongest older project', () => {
-    // Six entries, not ten: the homepage is an overview, not the index.
+  it('keeps the homepage to six entries', () => {
+    // An overview, not the index.
     expect(featuredOrder).toHaveLength(6)
-    expect(featuredOrder[5]).toBe('freesh-hadra-podcast')
+    expect(featuredProjects).toHaveLength(6)
   })
 
   it('does not unpublish the projects it stopped featuring', () => {
-    for (const slug of ['drift', 'ram-fighting', 'tunisian-court-stories', 'freesh-vertical']) {
+    for (const slug of [
+      'drift', 'ram-fighting', 'tunisian-court-stories', 'freesh-vertical', 'hadra-podcast',
+    ]) {
       expect(findProject(slug), slug).toBeDefined()
     }
   })

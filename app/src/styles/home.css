@@ -515,8 +515,9 @@
   justify-self: start;
   background: transparent;
   border: 0;
-  padding: var(--space-2xs) 0;
-  min-block-size: 36px;
+  /* A real control on a phone, not a 36px line of text beside a 44px link. */
+  padding: var(--space-xs) 0;
+  min-block-size: 44px;
   font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: var(--tracking-label);
